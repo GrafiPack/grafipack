@@ -3,10 +3,191 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grafipack</title>
+  <title>Grafipack — Inicio</title>
+  <!-- [COMPLETAR] meta description y favicon -->
+  <meta name="description" content="[COMPLETAR] Descripción de la página">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/main.js"></script>
 </head>
 <body>
-  <h1>Grafipack</h1>
-  <p>Sitio en construcción.</p>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- [COMPLETAR] Logo de Grafipack -->
+      <a class="brand" href="index.html" aria-label="Grafipack, ir al inicio">Grafipack</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menú</button>
+      <nav id="site-nav" class="site-nav" aria-label="Principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="trabajos.html">Trabajos</a></li>
+          <li><a href="herramientas.html">Herramientas</a></li>
+          <li><a href="preguntas.html">Preguntas</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+        <a class="btn btn--primary" href="presupuesto.html">Pedir presupuesto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <div class="container">
+        <h1>Grafipack</h1>
+        <p class="hero__lead"><span class="completar">[COMPLETAR] Presentación de Grafipack: qué hace y para quién</span></p>
+        <div class="hero__entries grid grid--2">
+          <a class="entry" href="trabajos.html#industria">
+            <span class="entry__title">Industria</span>
+            <span class="entry__text"><span class="completar">[COMPLETAR] Qué ofrece Grafipack a la industria</span></span>
+            <span class="entry__more">Ver trabajos para industria →</span>
+          </a>
+          <a class="entry" href="trabajos.html#particulares">
+            <span class="entry__title">Particulares</span>
+            <span class="entry__text"><span class="completar">[COMPLETAR] Qué ofrece Grafipack a particulares</span></span>
+            <span class="entry__more">Ver trabajos para particulares →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="destacados">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="destacados">Trabajos destacados</h2>
+          <p><span class="completar">[COMPLETAR] Frase introductoria de los trabajos</span></p>
+        </div>
+        <div class="grid grid--4">
+          <article class="card">
+            <figure class="card__media">
+              <img src="img/muestra-1.svg" width="800" height="600" alt="Imagen de muestra. [COMPLETAR] descripción de la imagen" loading="lazy">
+            </figure>
+            <div class="card__body">
+              <h3><span class="completar">[COMPLETAR] Nombre del trabajo</span></h3>
+              <p><span class="completar">[COMPLETAR] Descripción breve: tipo de trabajo, material, tirada</span></p>
+            </div>
+          </article>
+          <article class="card">
+            <figure class="card__media">
+              <img src="img/muestra-2.svg" width="800" height="600" alt="Imagen de muestra. [COMPLETAR] descripción de la imagen" loading="lazy">
+            </figure>
+            <div class="card__body">
+              <h3><span class="completar">[COMPLETAR] Nombre del trabajo</span></h3>
+              <p><span class="completar">[COMPLETAR] Descripción breve: tipo de trabajo, material, tirada</span></p>
+            </div>
+          </article>
+          <article class="card">
+            <figure class="card__media">
+              <img src="img/muestra-3.svg" width="800" height="600" alt="Imagen de muestra. [COMPLETAR] descripción de la imagen" loading="lazy">
+            </figure>
+            <div class="card__body">
+              <h3><span class="completar">[COMPLETAR] Nombre del trabajo</span></h3>
+              <p><span class="completar">[COMPLETAR] Descripción breve: tipo de trabajo, material, tirada</span></p>
+            </div>
+          </article>
+          <article class="card">
+            <figure class="card__media">
+              <img src="img/muestra-4.svg" width="800" height="600" alt="Imagen de muestra. [COMPLETAR] descripción de la imagen" loading="lazy">
+            </figure>
+            <div class="card__body">
+              <h3><span class="completar">[COMPLETAR] Nombre del trabajo</span></h3>
+              <p><span class="completar">[COMPLETAR] Descripción breve: tipo de trabajo, material, tirada</span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="herramientas">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="herramientas">Herramientas</h2>
+          <p><span class="completar">[COMPLETAR] Frase introductoria de las herramientas</span></p>
+        </div>
+        <div class="grid grid--2">
+          <article class="card card--tool">
+            <div class="card__body">
+              <h3>Calculadora de pliego</h3>
+              <p><span class="completar">[COMPLETAR] Para qué sirve la calculadora de pliego</span></p>
+              <a class="link-more" href="herramientas.html#calculadora-pliego">Ir a la calculadora →</a>
+            </div>
+          </article>
+          <article class="card card--tool">
+            <div class="card__body">
+              <h3>Tamaño de impresión</h3>
+              <p><span class="completar">[COMPLETAR] Para qué sirve la herramienta de tamaño de impresión</span></p>
+              <a class="link-more" href="herramientas.html#tamano-impresion">Ir a la herramienta →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" aria-labelledby="faq-adelanto">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="faq-adelanto">Preguntas frecuentes</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary><span class="completar">[COMPLETAR] Pregunta frecuente 1</span></summary>
+            <div class="faq__answer"><p><span class="completar">[COMPLETAR] Respuesta</span></p></div>
+          </details>
+          <details>
+            <summary><span class="completar">[COMPLETAR] Pregunta frecuente 2</span></summary>
+            <div class="faq__answer"><p><span class="completar">[COMPLETAR] Respuesta</span></p></div>
+          </details>
+          <details>
+            <summary><span class="completar">[COMPLETAR] Pregunta frecuente 3</span></summary>
+            <div class="faq__answer"><p><span class="completar">[COMPLETAR] Respuesta</span></p></div>
+          </details>
+        </div>
+        <p class="faq-more"><a class="link-more" href="preguntas.html">Ver todas las preguntas →</a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="presupuesto">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2 id="presupuesto">¿Tiene un trabajo en mente?</h2>
+            <p><span class="completar">[COMPLETAR] Texto breve que invite a pedir presupuesto</span></p>
+          </div>
+          <a class="btn btn--primary btn--lg" href="presupuesto.html">Pedir presupuesto</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Grafipack</h2>
+          <p><span class="completar">[COMPLETAR] Descripción breve de la empresa</span></p>
+        </div>
+        <div>
+          <h2>Navegación</h2>
+          <ul class="footer-list">
+            <li><a href="trabajos.html">Trabajos</a></li>
+            <li><a href="herramientas.html">Herramientas</a></li>
+            <li><a href="preguntas.html">Preguntas frecuentes</a></li>
+            <li><a href="presupuesto.html">Pedir presupuesto</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <ul class="footer-list">
+            <li><span class="completar">[COMPLETAR] Teléfono</span></li>
+            <li><span class="completar">[COMPLETAR] Correo electrónico</span></li>
+            <li><span class="completar">[COMPLETAR] Dirección</span></li>
+            <li><span class="completar">[COMPLETAR] Horario de atención</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">© Grafipack. <span class="completar">[COMPLETAR] Datos legales / razón social</span></p>
+    </div>
+  </footer>
 </body>
 </html>

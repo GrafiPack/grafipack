@@ -1,0 +1,96 @@
+/* ==========================================================================
+   base.css — Variables, reinicio y tipografía
+   Capa de PRESENTACIÓN. Todos los valores de identidad (colores, tipografía)
+   están aquí como variables PROVISORIAS: al cambiarlas se actualiza todo el sitio.
+   ========================================================================== */
+
+:root {
+  /* Colores provisorios (neutros) — reemplazar por la identidad de Grafipack */
+  --color-texto: #1f2933;
+  --color-texto-suave: #52606d;
+  --color-fondo: #ffffff;
+  --color-fondo-alt: #f5f7fa;
+  --color-borde: #e1e5ea;
+  --color-acento: #2f5d8a;
+  --color-acento-oscuro: #244a70;
+  --color-acento-suave: #e8eff6;
+  --color-sobre-acento: #ffffff;
+
+  /* Marcador visual de textos [COMPLETAR] (se elimina al completar el contenido) */
+  --color-completar-fondo: #fff4cc;
+  --color-completar-texto: #6b4e00;
+
+  /* Tipografía provisoria: fuentes del sistema (no requiere descargas) */
+  --fuente-base: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Medidas */
+  --ancho-max: 70rem;
+  --radio: 0.75rem;
+  --sombra: 0 1px 2px rgba(31, 41, 51, 0.06), 0 4px 12px rgba(31, 41, 51, 0.06);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-base);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3, p, ul, ol, figure, dl, dd {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+h3 { font-size: 1.125rem; }
+
+ul, ol { padding: 0; list-style: none; }
+
+a {
+  color: var(--color-acento);
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--color-acento-oscuro); }
+
+:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* Texto pendiente de completar */
+.completar {
+  background: var(--color-completar-fondo);
+  color: var(--color-completar-texto);
+  border-radius: 0.25rem;
+  padding: 0 0.25em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

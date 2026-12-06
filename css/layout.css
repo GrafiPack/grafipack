@@ -1,0 +1,167 @@
+/* ==========================================================================
+   layout.css — Estructura: contenedor, cabecera, navegación, pie y rejillas
+   Mobile-first: lo base es celular; los @media amplían hacia pantallas mayores.
+   ========================================================================== */
+
+.container {
+  width: min(100% - 2rem, var(--ancho-max));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
+  border-radius: 0.5rem;
+}
+.skip-link:focus { top: 0.5rem; }
+
+/* ---------- Cabecera y navegación ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-fondo);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block: 0.75rem;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+.brand:hover { color: var(--color-texto); }
+
+.nav-toggle { display: none; } /* solo se muestra si hay JavaScript */
+
+.site-nav {
+  flex-basis: 100%;
+  padding-block: 0.5rem 0.75rem;
+}
+.site-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+.site-nav li a {
+  display: block;
+  padding: 0.6rem 0.25rem;
+  color: var(--color-texto);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.site-nav li a:hover { color: var(--color-acento); }
+.site-nav li a[aria-current="page"] {
+  color: var(--color-acento);
+  font-weight: 600;
+}
+
+/* Con JavaScript: el menú se pliega en celular */
+.js .nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.js .site-nav { display: none; }
+.js .site-nav.is-open { display: block; }
+
+/* ---------- Secciones ---------- */
+.section { padding-block: 3rem; }
+.section--alt { background: var(--color-fondo-alt); }
+
+.section__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.section__head p { color: var(--color-texto-suave); max-width: 40rem; }
+
+.page-header {
+  padding-block: 2.5rem 1.5rem;
+  background: var(--color-fondo-alt);
+  border-bottom: 1px solid var(--color-borde);
+}
+.page-header p { margin-top: 0.75rem; color: var(--color-texto-suave); max-width: 40rem; }
+
+/* ---------- Rejillas ---------- */
+.grid { display: grid; gap: 1rem; }
+
+/* ---------- Pie de página ---------- */
+.site-footer {
+  margin-top: 0;
+  padding-block: 3rem 1.5rem;
+  background: var(--color-texto);
+  color: #d9dee4;
+}
+.site-footer a { color: #ffffff; }
+.site-footer h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  color: #ffffff;
+}
+.footer-grid { display: grid; gap: 2rem; }
+.footer-list { display: grid; gap: 0.4rem; }
+.footer-bottom {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.875rem;
+}
+.site-footer .completar { background: transparent; color: #ffe08a; padding: 0; }
+
+/* ---------- Pantallas medianas (≥ 40rem) ---------- */
+@media (min-width: 40rem) {
+  .grid--2,
+  .grid--3,
+  .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+}
+
+/* ---------- Pantallas grandes (≥ 56rem) ---------- */
+@media (min-width: 56rem) {
+  .section { padding-block: 5rem; }
+  .grid { gap: 1.5rem; }
+  .grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+  .header-inner { flex-wrap: nowrap; }
+
+  /* Menú horizontal permanente; el botón desaparece */
+  .js .nav-toggle { display: none; }
+  .site-nav,
+  .js .site-nav {
+    display: flex;
+    flex-basis: auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding-block: 0;
+  }
+  .site-nav ul { flex-direction: row; gap: 1.25rem; margin-bottom: 0; }
+  .site-nav li a { padding: 0.25rem 0; }
+  .site-nav li a[aria-current="page"] { border-bottom-color: var(--color-acento); }
+}
