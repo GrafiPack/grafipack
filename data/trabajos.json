@@ -1,0 +1,346 @@
+[
+    {
+        "id":  "corporeas-letra-a",
+        "titulo":  "Letras corpóreas rojas y blancas",
+        "sector":  "particulares",
+        "categoria":  "corporeas",
+        "queEs":  "Letras corpóreas en rojo y blanco.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/corporeas/letra-a/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/corporeas/letra-a/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/corporeas/letra-a/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/corporeas/letra-a/portada-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "corporeas-letra-r",
+        "titulo":  "Letra corpórea R",
+        "sector":  "particulares",
+        "categoria":  "corporeas",
+        "queEs":  "Letra corpórea blanca.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/corporeas/letra-r/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/corporeas/letra-r/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/corporeas/letra-r/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/corporeas/letra-r/portada-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "corporeas-letras-adam",
+        "titulo":  "Nombre corpóreo \"Adam\"",
+        "sector":  "particulares",
+        "categoria":  "corporeas",
+        "queEs":  "Nombre corpóreo con colores y relieve.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/corporeas/letras-adam/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/corporeas/letras-adam/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/corporeas/letras-adam/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/corporeas/letras-adam/portada-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "corporeas-letras-caja",
+        "titulo":  "Letras corpóreas \"Caja\"",
+        "sector":  "particulares",
+        "categoria":  "corporeas",
+        "queEs":  "Letras corpóreas blancas sobre fondo oscuro.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/corporeas/letras-caja/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/corporeas/letras-caja/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/corporeas/letras-caja/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/corporeas/letras-caja/portada-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "corporeas-letras-clara",
+        "titulo":  "Nombre corpóreo \"Clara\"",
+        "sector":  "particulares",
+        "categoria":  "corporeas",
+        "queEs":  "Nombre corpóreo blanco sobre fondo rojo.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/corporeas/letras-clara/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/corporeas/letras-clara/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/corporeas/letras-clara/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/corporeas/letras-clara/portada-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "corporeas-letras-tu",
+        "titulo":  "Letras corpóreas negras",
+        "sector":  "particulares",
+        "categoria":  "corporeas",
+        "queEs":  "Letras corpóreas negras.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/corporeas/letras-tu/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/corporeas/letras-tu/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/corporeas/letras-tu/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/corporeas/letras-tu/portada-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "corporeas-letras-valentina",
+        "titulo":  "Nombre corpóreo \"Valentina\"",
+        "sector":  "particulares",
+        "categoria":  "corporeas",
+        "queEs":  "Nombre corpóreo en color rosa.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/corporeas/letras-valentina/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/corporeas/letras-valentina/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/corporeas/letras-valentina/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/corporeas/letras-valentina/portada-600.jpg"
+                      },
+                      {
+                          "grande":  "imagenes/trabajos/corporeas/letras-valentina/foto-02.jpg",
+                          "miniatura":  "imagenes/trabajos/corporeas/letras-valentina/foto-02-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "decoracion-vinilo-decorativo-cocina",
+        "titulo":  "Vinilo decorativo para cocina",
+        "sector":  "particulares",
+        "categoria":  "Decoracion",
+        "queEs":  "Vinilo decorativo recortado, colocado en la pared de una cocina.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/decoracion/vinilo-decorativo-cocina/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/decoracion/vinilo-decorativo-cocina/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/decoracion/vinilo-decorativo-cocina/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/decoracion/vinilo-decorativo-cocina/portada-600.jpg"
+                      },
+                      {
+                          "grande":  "imagenes/trabajos/decoracion/vinilo-decorativo-cocina/foto-02.jpg",
+                          "miniatura":  "imagenes/trabajos/decoracion/vinilo-decorativo-cocina/foto-02-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "esmerilados-esmerilado-bambu",
+        "titulo":  "Esmerilado con diseño de bambú",
+        "sector":  "particulares",
+        "categoria":  "esmerilados",
+        "queEs":  "Vinilo esmerilado con diseño de bambú en una ventana.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/esmerilados/esmerilado-bambu/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/esmerilados/esmerilado-bambu/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/esmerilados/esmerilado-bambu/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/esmerilados/esmerilado-bambu/portada-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "esmerilados-esmerilado-franjas",
+        "titulo":  "Esmerilado con franjas en vidrio",
+        "sector":  "particulares",
+        "categoria":  "esmerilados",
+        "queEs":  "Vinilo esmerilado con franjas en puertas de vidrio.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/esmerilados/esmerilado-franjas/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/esmerilados/esmerilado-franjas/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/esmerilados/esmerilado-franjas/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/esmerilados/esmerilado-franjas/portada-600.jpg"
+                      },
+                      {
+                          "grande":  "imagenes/trabajos/esmerilados/esmerilado-franjas/foto-02.jpg",
+                          "miniatura":  "imagenes/trabajos/esmerilados/esmerilado-franjas/foto-02-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "esmerilados-esmerilado-ornamento",
+        "titulo":  "Esmerilado con ornamento",
+        "sector":  "particulares",
+        "categoria":  "esmerilados",
+        "queEs":  "Vinilo esmerilado con diseño ornamental en una ventana.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/esmerilados/esmerilado-ornamento/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/esmerilados/esmerilado-ornamento/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/esmerilados/esmerilado-ornamento/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/esmerilados/esmerilado-ornamento/portada-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "industrial-calcos-seguridad-pileta",
+        "titulo":  "Calcos de seguridad en pileta",
+        "sector":  "industria",
+        "categoria":  "industrial",
+        "queEs":  "Calcos con pictogramas de uso obligatorio de elementos de protección, colocados en una pileta.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/industrial/calcos-seguridad-pileta/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/industrial/calcos-seguridad-pileta/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/industrial/calcos-seguridad-pileta/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/industrial/calcos-seguridad-pileta/portada-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "industrial-rotulado-cabina",
+        "titulo":  "Rotulado de cabina industrial",
+        "sector":  "industria",
+        "categoria":  "industrial",
+        "queEs":  "Gráfica en vinilo sobre una cabina metálica roja.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/industrial/rotulado-cabina/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/industrial/rotulado-cabina/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/industrial/rotulado-cabina/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/industrial/rotulado-cabina/portada-600.jpg"
+                      },
+                      {
+                          "grande":  "imagenes/trabajos/industrial/rotulado-cabina/foto-02.jpg",
+                          "miniatura":  "imagenes/trabajos/industrial/rotulado-cabina/foto-02-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "industrial-rotulado-camion",
+        "titulo":  "Rotulado de camión",
+        "sector":  "industria",
+        "categoria":  "industrial",
+        "queEs":  "Gráfica en vinilo sobre un camión blanco.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/industrial/rotulado-camion/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/industrial/rotulado-camion/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/industrial/rotulado-camion/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/industrial/rotulado-camion/portada-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "industrial-rotulado-grua",
+        "titulo":  "Rotulado de brazo de grúa",
+        "sector":  "industria",
+        "categoria":  "industrial",
+        "queEs":  "Rotulado con nombre y carga máxima sobre el brazo de una grúa.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/industrial/rotulado-grua/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/industrial/rotulado-grua/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/industrial/rotulado-grua/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/industrial/rotulado-grua/portada-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "microperforado-vinilo-impreso-container",
+        "titulo":  "Vinilo impreso en container de obra",
+        "sector":  "industria",
+        "categoria":  "microperforado",
+        "queEs":  "Vinilo impreso sobre las aberturas de un container de obra.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/microperforado/vinilo-impreso-container/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/microperforado/vinilo-impreso-container/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/microperforado/vinilo-impreso-container/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/microperforado/vinilo-impreso-container/portada-600.jpg"
+                      },
+                      {
+                          "grande":  "imagenes/trabajos/microperforado/vinilo-impreso-container/foto-02.jpg",
+                          "miniatura":  "imagenes/trabajos/microperforado/vinilo-impreso-container/foto-02-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "portabanner-portabanner",
+        "titulo":  "Portabanner",
+        "sector":  "particulares",
+        "categoria":  "Portabanner",
+        "queEs":  "Portabanner con gráfica impresa.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/portabanner/portabanner/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/portabanner/portabanner/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/portabanner/portabanner/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/portabanner/portabanner/portada-600.jpg"
+                      }
+                  ]
+    },
+    {
+        "id":  "varios-figura-robot",
+        "titulo":  "Figura de robot",
+        "sector":  "particulares",
+        "categoria":  "varios",
+        "queEs":  "Figura decorativa de un robot.",
+        "comoSeHizo":  "[COMPLETAR]",
+        "portada":  {
+                        "grande":  "imagenes/trabajos/varios/figura-robot/portada.jpg",
+                        "miniatura":  "imagenes/trabajos/varios/figura-robot/portada-600.jpg"
+                    },
+        "fotos":  [
+                      {
+                          "grande":  "imagenes/trabajos/varios/figura-robot/portada.jpg",
+                          "miniatura":  "imagenes/trabajos/varios/figura-robot/portada-600.jpg"
+                      }
+                  ]
+    }
+]

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="rayo" d="M70 12C62 28 48 48 33 67C32 69 33 71 36 71L55 70C52 82 48 96 44 108C45 110 47 110 49 108C63 92 78 72 90 54C91 52 90 50 88 50L67 51C70 38 73 25 74 15C74 12 72 10 70 12Z"/>
+  </defs>
+  <use href="#rayo" x="5" y="5" fill="#333" stroke="#333" stroke-width="13" opacity=".2"/>
+  <use href="#rayo" fill="#333" stroke="#333" stroke-width="14"/>
+  <use href="#rayo" fill="#fff" stroke="#fff" stroke-width="11"/>
+  <use href="#rayo" fill="#f97805" stroke="#333" stroke-width="2.2"/>
+  <path d="M66 28C60 40 52 52 44 62" stroke="#fff" stroke-width="2.8"/>
+</svg>

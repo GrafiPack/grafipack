@@ -1,0 +1,58 @@
+{
+  "_nota": "Los pliegos, márgenes y medianiles de calculadoraPliego son provisorios: Sergio debe definir los reales por tipo de impresión o material. Todo lo que dice [COMPLETAR] falta que lo escriba Sergio.",
+  "sitio": {
+    "nombre": "Grafipack",
+    "menu": [
+      { "texto": "Inicio", "href": "index.html" },
+      { "texto": "Productos", "href": "productos.html" },
+      { "texto": "Trabajos", "href": "trabajos.html" },
+      { "texto": "Herramientas", "href": "herramientas.html" },
+      { "texto": "Vendo auto", "href": "vendo-auto.html", "soloPie": true },
+      { "texto": "Contacto", "href": "contacto.html" },
+      { "texto": "Preguntas", "href": "preguntas.html", "soloPie": true },
+      { "texto": "Mi presupuesto", "href": "presupuesto.html", "destacado": true, "carrito": true }
+    ]
+  },
+  "contacto": {
+    "whatsapp": "5492994224621",
+    "whatsappVisible": "299 4224621",
+    "mail": "grafipack@gmail.com",
+    "redes": "grafipack",
+    "zona": "Neuquén capital y alrededores",
+    "direccionLocal": "[COMPLETAR]",
+    "horarios": "[COMPLETAR]"
+  },
+  "calculadoraPliego": {
+    "unidad": "cm",
+    "margenes": { "arriba": 1, "derecha": 1, "abajo": 1, "izquierda": 1 },
+    "medianiles": { "horizontal": 0.3, "vertical": 0.3 },
+    "pliegos": [
+      { "nombre": "Pliego de ejemplo (provisorio)", "ancho": 70, "alto": 100 }
+    ]
+  },
+  "tamanoImpresion": {
+    "dpi": [300, 150]
+  },
+  "preguntasFrecuentes": [
+    {
+      "pregunta": "¿Hasta qué ancho imprimen?",
+      "respuesta": "Imprimimos hasta 160 cm de ancho. Los materiales vienen en distintos anchos y los trabajos más grandes se dividen en paneles."
+    },
+    {
+      "pregunta": "¿Cómo pido un presupuesto?",
+      "respuesta": "[COMPLETAR: explicar el paso a paso para pedir presupuesto]"
+    },
+    {
+      "pregunta": "¿Cuánto tarda un trabajo?",
+      "respuesta": "[COMPLETAR: tiempos de entrega]"
+    },
+    {
+      "pregunta": "¿Hacen envíos fuera de Neuquén?",
+      "respuesta": "[COMPLETAR: envíos y zonas]"
+    },
+    {
+      "pregunta": "¿Qué archivo tengo que mandar para imprimir?",
+      "respuesta": "[COMPLETAR: formatos y requisitos de los archivos]"
+    }
+  ]
+}

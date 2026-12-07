@@ -1,0 +1,52 @@
+/*
+  Estilos de herramientas.html. Los colores generales (tinta, fondo, líneas, enlaces)
+  vienen de css/base.css; acá solo quedan los del dibujo del pliego.
+  Colores PROVISORIOS: se reemplazan en la etapa 1 (Identidad).
+*/
+:root {
+  --pieza: #bcd8f5;
+  --pieza-girada: #f5d9a8;
+  --margen: #e1e1e6;
+}
+
+.cabecera, .bloque { max-width: 64rem; margin: 0 auto; padding: 1rem; }
+.cabecera nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.bloque { border-top: 1px solid var(--linea); }
+
+/* Calculadora de pliego: una columna en celular, dos en pantallas grandes */
+.calculadora { display: grid; gap: 1rem; }
+@media (min-width: 52rem) { .calculadora { grid-template-columns: 22rem 1fr; } }
+
+.formulario { display: grid; gap: .75rem; }
+fieldset { border: 1px solid var(--linea); border-radius: .5rem; padding: .5rem .75rem .75rem; margin: 0; }
+fieldset > label, fieldset div > label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .4rem; }
+fieldset input[type="text"] { width: 6rem; padding: .4rem; font: inherit; }
+.casilla { justify-content: flex-start; }
+
+.vista svg {
+  width: 100%;
+  max-height: 32rem;
+  aspect-ratio: 7 / 10;
+  background: var(--suave);
+  display: block;
+  margin: 0 auto;
+}
+svg .pliego { fill: #fff; stroke: var(--tinta); stroke-width: .3; vector-effect: non-scaling-stroke; }
+svg .margen { fill: var(--margen); }
+svg .pieza { fill: var(--pieza); stroke: var(--tinta); stroke-width: .5; vector-effect: non-scaling-stroke; }
+svg .pieza-girada { fill: var(--pieza-girada); }
+
+.resultado { margin-top: .75rem; }
+
+/* Tamaño de impresión */
+#tamano-impresion img { max-width: 100%; max-height: 16rem; display: block; margin-top: .75rem; }
+
+/* Materiales */
+.tabla-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 36rem; }
+th, td { border: 1px solid var(--linea); padding: .5rem; text-align: left; }
+th { background: var(--suave); }
+
+/* Preguntas frecuentes */
+details { border-bottom: 1px solid var(--linea); padding: .5rem 0; }
+summary { cursor: pointer; font-weight: 600; }

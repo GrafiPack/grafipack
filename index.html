@@ -3,10 +3,115 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grafipack</title>
+  <meta name="description" content="Grafipack: cartelería y calcos de seguridad para la industria, stickers y más para particulares. Neuquén capital.">
+  <title>Grafipack – Inicio</title>
+  <link rel="icon" href="imagenes/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <script type="module" src="js/frontend/sitio.js"></script>
+  <script type="module" src="js/frontend/inicio.js"></script>
 </head>
 <body>
-  <h1>Grafipack</h1>
-  <p>Sitio en construcción.</p>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="sitio-cabecera" id="sitio-cabecera"></header>
+
+  <main id="contenido">
+    <!-- Presentación y las dos entradas -->
+    <section class="hero">
+      <div class="contenedor">
+        <h1>Gráfica para industria y particulares</h1>
+        <p class="lead">
+          Hacemos trabajos reales en Neuquén capital: cartelería y calcos de seguridad para la industria,
+          y stickers y otros trabajos para particulares.
+          <mark class="completar">[COMPLETAR: confirmar la frase de presentación]</mark>
+        </p>
+        <div class="entradas">
+          <a class="entrada entrada--industria" href="trabajos.html?sector=industria">
+            <h2>Industria</h2>
+            <p>Cartelería y calcos de seguridad para empresas, plantas y máquinas.</p>
+            <span class="ir">Ver trabajos de industria →</span>
+          </a>
+          <a class="entrada entrada--particulares" href="trabajos.html?sector=particulares">
+            <span class="mascota">[COMPLETAR] mascota de Grafipack</span>
+            <h2>Particulares</h2>
+            <p>Stickers y otros trabajos para vos.</p>
+            <span class="ir">Ver trabajos para particulares →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Productos -->
+    <section class="seccion seccion--suave">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <h2>Qué hacemos</h2>
+          <a class="enlace-flecha" href="productos.html">Ver todos los productos →</a>
+        </div>
+        <div class="rejilla-productos" id="productos-lista"></div>
+      </div>
+    </section>
+
+    <!-- Trabajos destacados -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <h2>Trabajos destacados</h2>
+          <a class="enlace-flecha" href="trabajos.html">Ver todos los trabajos →</a>
+        </div>
+        <p class="aviso" id="aviso-muestra" hidden>Imágenes y textos de muestra: se reemplazan con trabajos reales.</p>
+        <div class="rejilla-trabajos rejilla-trabajos--cuatro" id="destacados-lista"></div>
+      </div>
+    </section>
+
+    <!-- Herramientas -->
+    <section class="seccion seccion--suave">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <h2>Herramientas</h2>
+          <a class="enlace-flecha" href="herramientas.html">Ver todas →</a>
+        </div>
+        <div class="tarjetas">
+          <a class="tarjeta" href="herramientas.html#calculadora-pliego">
+            <h3>Calculadora de pliego</h3>
+            <p>Cuántos calcos entran en un pliego.</p>
+          </a>
+          <a class="tarjeta" href="herramientas.html#tamano-impresion">
+            <h3>Tamaño de impresión</h3>
+            <p>Hasta qué medida se puede imprimir tu imagen.</p>
+          </a>
+          <a class="tarjeta" href="herramientas.html#materiales">
+            <h3>Materiales</h3>
+            <p>Los materiales con los que trabajamos.</p>
+          </a>
+          <a class="tarjeta" href="herramientas.html#preguntas">
+            <h3>Preguntas frecuentes</h3>
+            <p>Respuestas a las dudas más comunes.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adelanto de preguntas frecuentes -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="seccion-cabecera">
+          <h2>Preguntas frecuentes</h2>
+          <a class="enlace-flecha" href="preguntas.html">Ver todas →</a>
+        </div>
+        <div id="preguntas-lista"></div>
+      </div>
+    </section>
+
+    <!-- Llamado a la acción -->
+    <section class="banda-cta">
+      <h2>¿Tenés un trabajo en mente?</h2>
+      <p>Contanos qué necesitás y te pasamos un presupuesto.</p>
+      <div class="botones">
+        <a class="boton" href="presupuesto.html">Pedir presupuesto</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio-pie" id="sitio-pie"></footer>
 </body>
 </html>

@@ -1,0 +1,56 @@
+{
+  "_nota": "Datos de la sección Vendo auto. Los precios y los links de Mercado Pago NO van acá: están en data/precios-vendo-auto.txt. Las cajas (x, y, ancho, alto) están en las unidades del SVG de cada modelo.",
+  "fuente": "fuentes/ArchivoBlack-Regular.ttf",
+  "colorVinilo": { "nombre": "Blanco", "valor": "#ffffff" },
+  "limites": { "linea": 30, "codigo": 4, "telefono": 12 },
+  "escena": { "imagen": "imagenes/fondo/luneta.jpg", "ancho": 760, "alto": 758, "centroX": 500, "centroY": 350, "anchoCalco": 330, "inclinacion": 0 },
+  "medidas": [
+    { "id": "chico", "nombre": "Chico", "texto": "19 × 12 cm", "anchoMm": 190, "altoMm": 120 },
+    { "id": "mediano", "nombre": "Mediano", "texto": "25 × 16 cm", "anchoMm": 250, "altoMm": 160 },
+    { "id": "grande", "nombre": "Grande", "texto": "29 × 19 cm", "anchoMm": 290, "altoMm": 190 }
+  ],
+  "opciones": [
+    { "id": "chico", "nombre": "Chico", "detalle": "19 × 12 cm", "piezas": ["chico"] },
+    { "id": "mediano", "nombre": "Mediano", "detalle": "25 × 16 cm", "piezas": ["mediano"] },
+    { "id": "grande", "nombre": "Grande", "detalle": "29 × 19 cm", "piezas": ["grande"] },
+    { "id": "pack", "nombre": "Pack", "detalle": "2 chicos + 1 mediano", "piezas": ["chico", "chico", "mediano"] }
+  ],
+  "modelos": [
+    {
+      "id": "vendo",
+      "nombre": "Vendo",
+      "archivo": "imagenes/vendo-auto/vendo.svg",
+      "ejemplo": { "linea": "FULL FULL MOD. 2020", "codigo": "299", "telefono": "1234567" },
+      "linea": { "x": 139, "y": 595, "ancho": 2037, "alto": 196 },
+      "telefono": { "x": 372, "y": 853, "ancho": 1804, "alto": 478 },
+      "codigo": { "x": 130, "y": 880, "ancho": 181, "alto": 432 }
+    },
+    {
+      "id": "titular-vende",
+      "nombre": "Titular vende",
+      "archivo": "imagenes/vendo-auto/titular-vende.svg",
+      "ejemplo": { "linea": "FULL FULL MOD. 2020", "codigo": "299", "telefono": "1234567" },
+      "linea": { "x": 255, "y": 1101, "ancho": 3744, "alto": 348 },
+      "telefono": { "x": 683, "y": 1560, "ancho": 3317, "alto": 849 },
+      "codigo": { "x": 239, "y": 1608, "ancho": 333, "alto": 768 }
+    },
+    {
+      "id": "vendo-permuto",
+      "nombre": "Vendo – Permuto",
+      "archivo": "imagenes/vendo-auto/vendo-permuto.svg",
+      "ejemplo": { "linea": "FULL FULL MOD. 2020", "codigo": "299", "telefono": "1234567" },
+      "linea": { "x": 1269, "y": 4407, "ancho": 16074, "alto": 1547 },
+      "telefono": { "x": 3250, "y": 6666, "ancho": 14093, "alto": 4223 },
+      "codigo": { "x": 1269, "y": 6903, "ancho": 1483, "alto": 3815 }
+    },
+    {
+      "id": "titular-vende-permuta",
+      "nombre": "Titular vende – permuta",
+      "archivo": "imagenes/vendo-auto/titular-vende-permuta.svg",
+      "ejemplo": { "linea": "FULL FULL MOD. 2020", "codigo": "299", "telefono": "1234567" },
+      "linea": { "x": 438, "y": 1891, "ancho": 6417, "alto": 597 },
+      "telefono": { "x": 1172, "y": 2677, "ancho": 5683, "alto": 1455 },
+      "codigo": { "x": 410, "y": 2759, "ancho": 570, "alto": 1315 }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Imagen de muestra">
+  <rect width="800" height="600" fill="#ef7f1a"/>
+  <circle cx="120" cy="110" r="70" fill="#f39a4b"/>
+  <circle cx="700" cy="500" r="110" fill="#f39a4b"/>
+  <rect x="240" y="230" width="320" height="140" rx="12" fill="#ffffff"/>
+  <text x="400" y="312" font-family="Arial, sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#333333">FOTO DE MUESTRA</text>
+</svg>

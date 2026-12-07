@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herramientas – Grafipack</title>
+  <link rel="icon" href="imagenes/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/herramientas.css">
+  <script type="module" src="js/frontend/sitio.js"></script>
+  <script type="module" src="js/frontend/herramientas.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="sitio-cabecera" id="sitio-cabecera"></header>
+
+  <main id="contenido">
+    <div class="cabecera">
+      <h1>Herramientas</h1>
+      <nav aria-label="Secciones de esta página">
+        <a href="#calculadora-pliego">Pliego</a>
+        <a href="#tamano-impresion">Tamaño de impresión</a>
+        <a href="#materiales">Materiales</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+    </div>
+
+    <!-- 1. Calculadora de pliego -->
+    <section id="calculadora-pliego" class="bloque">
+      <h2>Calculadora de pliego</h2>
+      <p>Probá cuántos calcos entran en un pliego, también girados. Todas las medidas son en centímetros.</p>
+
+      <div class="calculadora">
+        <form class="formulario" onsubmit="return false">
+          <fieldset>
+            <legend>Pliego</legend>
+            <label>Tipo de impresión o material
+              <select name="perfil"></select>
+            </label>
+            <label>Ancho <input name="pliego-ancho" type="text" inputmode="decimal"></label>
+            <label>Alto <input name="pliego-alto" type="text" inputmode="decimal"></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Calco (medida de corte)</legend>
+            <label>Ancho <input name="pieza-ancho" type="text" inputmode="decimal" placeholder="ej. 10"></label>
+            <label>Alto <input name="pieza-alto" type="text" inputmode="decimal" placeholder="ej. 5"></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Márgenes del pliego</legend>
+            <label class="casilla"><input name="margen-por-lado" type="checkbox"> Un margen distinto por lado</label>
+            <div data-margen-unico>
+              <label>Todos los lados <input name="margen-todos" type="text" inputmode="decimal"></label>
+            </div>
+            <div data-margenes-lados hidden>
+              <label>Arriba <input name="margen-arriba" type="text" inputmode="decimal"></label>
+              <label>Derecha <input name="margen-derecha" type="text" inputmode="decimal"></label>
+              <label>Abajo <input name="margen-abajo" type="text" inputmode="decimal"></label>
+              <label>Izquierda <input name="margen-izquierda" type="text" inputmode="decimal"></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Separación entre calcos (medianil)</legend>
+            <label>Horizontal <input name="medianil-horizontal" type="text" inputmode="decimal"></label>
+            <label>Vertical <input name="medianil-vertical" type="text" inputmode="decimal"></label>
+          </fieldset>
+        </form>
+
+        <div class="vista">
+          <svg role="img" aria-label="Dibujo del pliego con los calcos acomodados" preserveAspectRatio="xMidYMid meet"></svg>
+          <p class="resultado" data-resultado aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Tamaño de impresión -->
+    <section id="tamano-impresion" class="bloque">
+      <h2>Calculadora de tamaño de impresión</h2>
+      <p>Elegí una imagen y te decimos hasta qué medida se puede imprimir con buena calidad.
+         La imagen se abre solo en tu dispositivo: no se sube a ningún servidor.</p>
+      <label class="archivo">Imagen <input type="file" accept="image/*"></label>
+      <img alt="Vista previa de la imagen elegida" hidden>
+      <div class="resultado" data-resultado aria-live="polite"></div>
+    </section>
+
+    <!-- 3. Materiales -->
+    <section id="materiales" class="bloque">
+      <h2>Materiales</h2>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Material</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Ancho de rollo</th>
+              <th scope="col">Interior / exterior</th>
+              <th scope="col">Duración estimada</th>
+            </tr>
+          </thead>
+          <tbody id="materiales-cuerpo"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Preguntas frecuentes -->
+    <section id="preguntas" class="bloque">
+      <h2>Preguntas frecuentes</h2>
+      <div id="preguntas-lista"></div>
+    </section>
+  </main>
+
+  <footer class="sitio-pie" id="sitio-pie"></footer>
+</body>
+</html>

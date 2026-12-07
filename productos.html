@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Productos de Grafipack: stickers, calcos de seguridad, rotulado, letras corpóreas, vinilos y portabanner.">
+  <title>Productos – Grafipack</title>
+  <link rel="icon" href="imagenes/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <script type="module" src="js/frontend/sitio.js"></script>
+  <script type="module" src="js/frontend/productos.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="sitio-cabecera" id="sitio-cabecera"></header>
+
+  <main id="contenido">
+    <section class="titulo-pagina">
+      <div class="contenedor">
+        <h1>Productos</h1>
+        <p>Elegí lo que necesitás, sumalo a tu presupuesto y lo enviamos todo junto.</p>
+        <p class="acciones"><a class="boton boton--oscuro" href="presupuesto.html">Ver mi presupuesto</a></p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--suave">
+      <div class="contenedor">
+        <div class="filtros filtros--tira" id="filtros" role="group" aria-label="Filtrar por categoría"></div>
+        <div class="rejilla-productos" id="productos-lista" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio-pie" id="sitio-pie"></footer>
+</body>
+</html>

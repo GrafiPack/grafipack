@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Armá tu lista de productos y pedí el presupuesto a Grafipack por WhatsApp.">
+  <title>Mi presupuesto – Grafipack</title>
+  <link rel="icon" href="imagenes/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <script type="module" src="js/frontend/sitio.js"></script>
+  <script type="module" src="js/frontend/presupuesto.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="sitio-cabecera" id="sitio-cabecera"></header>
+
+  <main id="contenido">
+    <section class="titulo-pagina">
+      <div class="contenedor">
+        <h1>Mi presupuesto</h1>
+        <p>Sumá todo lo que necesites y lo enviamos junto por WhatsApp. Sin pago online.</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <h2>Tu lista</h2>
+        <div id="lista-presupuesto"></div>
+        <p><a class="enlace-flecha" href="productos.html">+ Agregar más productos</a></p>
+      </div>
+    </section>
+
+    <section class="seccion seccion--suave">
+      <div class="contenedor">
+        <h2>Tus datos</h2>
+        <form class="formulario-presupuesto" id="form-presupuesto" onsubmit="return false" novalidate>
+          <label class="campo">Tu nombre
+            <input name="nombre" type="text" autocomplete="name" required>
+          </label>
+
+          <label class="campo">¿Para quién es?
+            <select name="sector" required>
+              <option value="">Elegí una opción</option>
+              <option value="industria">Industria (empresa, planta, máquinas)</option>
+              <option value="particulares">Particulares</option>
+            </select>
+          </label>
+
+          <label class="campo">Algo más que quieras contarnos <small>(opcional si ya sumaste productos)</small>
+            <textarea name="queNecesita" placeholder="Ej.: para cuándo lo necesitás, dónde se coloca…"></textarea>
+          </label>
+
+          <label class="campo">Tu mail o teléfono <small>(solo hace falta si lo enviás por mail)</small>
+            <input name="contacto" type="text" autocomplete="email">
+          </label>
+
+          <ul class="errores" data-errores aria-live="polite"></ul>
+
+          <div class="botones-form">
+            <button type="button" class="boton boton--whatsapp" data-enviar-whatsapp>Enviar por WhatsApp</button>
+            <button type="button" class="boton boton--borde" disabled aria-describedby="nota-mail">Enviar por mail</button>
+          </div>
+          <p id="nota-mail"><mark class="completar">[COMPLETAR]</mark> El envío por mail necesita un servicio de formularios (por ejemplo Formspree o Web3Forms). Por ahora el camino principal es WhatsApp.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio-pie" id="sitio-pie"></footer>
+</body>
+</html>

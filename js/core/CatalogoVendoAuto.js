@@ -1,0 +1,49 @@
+import { PreciosVendoAuto } from './PreciosVendoAuto.js';
+
+/**
+ * Lee data/vendo-auto.json: modelos, medidas, opciones de compra (tamaños y packs),
+ * y (desde data/precios-vendo-auto.txt) precios y links de Mercado Pago. No toca la pantalla.
+ */
+export class CatalogoVendoAuto {
+  constructor(datos, precios = new PreciosVendoAuto()) {
+    this.precios = precios;
+    this.datos = datos;
+  }
+
+  static async cargar(ruta = 'data/vendo-auto.json') {
+    const respuesta = await fetch(ruta);
+    if (!respuesta.ok) throw new Error(`No se pudo leer ${ruta} (${respuesta.status})`);
+    return new CatalogoVendoAuto(await respuesta.json(), await PreciosVendoAuto.cargar());
+  }
+
+  get rutaFuente() { return this.datos.fuente; }
+  get colorVinilo() { return this.datos.colorVinilo; }
+  get limites() { return this.datos.limites; }
+  /** Foto de fondo de la vista previa (luneta) y dónde va el calco. */
+  get escena() { return this.datos.escena ?? null; }
+  get modelos() { return this.datos.modelos; }
+  get medidas() { return this.datos.medidas; }
+  get opciones() { return this.datos.opciones; }
+
+  modelo(id) { return this.modelos.find((m) => m.id === id) ?? null; }
+  medida(id) { return this.medidas.find((m) => m.id === id) ?? null; }
+  opcion(id) { return this.opciones.find((o) => o.id === id) ?? null; }
+
+  /** Medidas (objetos) de cada pieza de una opción. Un pack devuelve varias. */
+  piezasDe(opcionId) {
+    const opcion = this.opcion(opcionId);
+    return opcion ? opcion.piezas.map((id) => this.medida(id)) : [];
+  }
+
+  /** Precio como texto ("$ 12.000") o null si todavía no está cargado. */
+  precioTexto(opcionId) {
+    const precio = this.precios.precio(opcionId);
+    if (typeof precio !== 'number') return null;
+    return `$ ${precio.toLocaleString('es-AR')}`;
+  }
+
+  /** Link de pago de Mercado Pago de la opción, o null si todavía no está cargado. */
+  enlacePago(opcionId) {
+    return this.precios.enlace(opcionId);
+  }
+}

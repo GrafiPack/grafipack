@@ -1,0 +1,18 @@
+# PRECIOS Y LINKS DE PAGO DE "VENDO AUTO"
+# Una línea por dato, con el formato  nombre: valor
+# Las líneas que empiezan con # son comentarios (el sitio las ignora).
+# Para cambiar un precio, cambiá solo el número (en pesos, sin $ ni puntos).
+# Si dejás un precio vacío, el sitio muestra "Precio a confirmar".
+
+# --- Precios ---
+chico: 10000
+mediano: 15000
+grande: 20000
+pack: 20000
+
+# --- Links de pago de Mercado Pago (uno por opción) ---
+# Si falta el link, el botón de pagar queda apagado.
+pago chico: https://mpago.li/1dD8Ex3
+pago mediano:
+pago grande:
+pago pack:

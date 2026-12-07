@@ -1,0 +1,61 @@
+/* Página "Vendo auto" y página del taller. Usa los colores de base.css. */
+[hidden] { display: none !important; }
+
+.va-pagina { display: grid; gap: 1.5rem; }
+@media (min-width: 60rem) {
+  .va-pagina { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+  .va-lateral { position: sticky; top: 6rem; }
+}
+
+.va-paso { margin-bottom: 1.75rem; }
+.va-paso-titulo { display: flex; align-items: center; gap: .5rem; font-size: 1.15rem; margin: 0 0 .75rem; }
+.va-numero {
+  display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem;
+  border-radius: 50%; background: var(--acento); color: #fff; font-size: .95rem;
+}
+.va-ayuda { color: #4a5160; font-size: .95rem; margin: 0 0 .75rem; }
+
+/* Tarjetas para elegir (modelos y tamaños) */
+.va-opciones { display: grid; gap: .6rem; }
+.va-opciones--modelos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.va-opcion {
+  position: relative; display: grid; gap: .35rem; padding: .6rem;
+  border: 2px solid var(--linea); border-radius: var(--radio); background: #fff; cursor: pointer;
+}
+.va-opcion input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.va-opcion:has(input:checked) { border-color: var(--acento); box-shadow: 0 0 0 2px rgba(249, 120, 5, .25); }
+.va-opcion:has(input:focus-visible) { outline: 3px solid var(--enlace); outline-offset: 2px; }
+.va-opcion-nombre { font-weight: 700; }
+.va-miniatura { display: block; aspect-ratio: 190 / 120; background: var(--suave); border-radius: 6px; overflow: hidden; }
+.va-miniatura svg, .va-vista svg { display: block; width: 100%; height: auto; }
+
+.va-campos { display: grid; gap: .9rem; max-width: 30rem; }
+
+/* Vista previa */
+.va-titulo-vista { font-size: 1.15rem; margin: 0 0 .5rem; }
+.va-vista { border-radius: var(--radio); overflow: hidden; border: 1px solid var(--linea); background: #2b323a; min-height: 8rem; }
+.va-nota { font-size: .9rem; color: #4a5160; margin: .5rem 0 0; }
+
+/* Pago */
+.va-resumen { font-weight: 700; margin: 0 0 .75rem; }
+.va-errores { margin: 0 0 .75rem; padding-left: 1.2rem; color: #9a2b00; }
+.va-boton-pago { background: #009ee3; border-color: #009ee3; color: #fff; }
+.va-boton-pago--apagado { opacity: .5; cursor: not-allowed; }
+
+/* Página del taller */
+.taller-caja { display: grid; gap: .75rem; max-width: 40rem; }
+.taller-caja textarea { min-height: 5rem; font-family: monospace; }
+.taller-datos { background: var(--suave); border-radius: var(--radio); padding: .75rem 1rem; margin: 0; }
+.taller-datos dt { font-weight: 700; }
+.taller-datos dd { margin: 0 0 .5rem; }
+.taller-archivos { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+.va-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.va-vista { background: #b9bfc5; }
+.campo input::placeholder { text-transform: none; }
+
+/* Tamaños: una sola línea por opción (nombre, medida y precio) */
+.va-opciones--tamanos { gap: .4rem; }
+.va-opcion--texto { grid-template-columns: 5.5rem 1fr auto; align-items: center; column-gap: .6rem; padding: .45rem .75rem; }
+.va-opcion--texto .va-opcion-detalle { color: #4a5160; font-size: .9rem; }
+.va-opcion--texto .va-precio { font-weight: 700; white-space: nowrap; }

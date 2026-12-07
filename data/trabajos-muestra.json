@@ -1,0 +1,62 @@
+[
+  {
+    "id": "muestra-1",
+    "titulo": "Trabajo de muestra 1",
+    "sector": "industria",
+    "categoria": "[COMPLETAR]",
+    "queEs": "[COMPLETAR: qué es este trabajo]",
+    "comoSeHizo": "[COMPLETAR: cómo se hizo]",
+    "portada": { "grande": "imagenes/muestra/muestra-industria.svg", "miniatura": "imagenes/muestra/muestra-industria.svg" },
+    "fotos": []
+  },
+  {
+    "id": "muestra-2",
+    "titulo": "Trabajo de muestra 2",
+    "sector": "particulares",
+    "categoria": "[COMPLETAR]",
+    "queEs": "[COMPLETAR: qué es este trabajo]",
+    "comoSeHizo": "[COMPLETAR: cómo se hizo]",
+    "portada": { "grande": "imagenes/muestra/muestra-particulares.svg", "miniatura": "imagenes/muestra/muestra-particulares.svg" },
+    "fotos": []
+  },
+  {
+    "id": "muestra-3",
+    "titulo": "Trabajo de muestra 3",
+    "sector": "industria",
+    "categoria": "[COMPLETAR]",
+    "queEs": "[COMPLETAR: qué es este trabajo]",
+    "comoSeHizo": "[COMPLETAR: cómo se hizo]",
+    "portada": { "grande": "imagenes/muestra/muestra-industria.svg", "miniatura": "imagenes/muestra/muestra-industria.svg" },
+    "fotos": []
+  },
+  {
+    "id": "muestra-4",
+    "titulo": "Trabajo de muestra 4",
+    "sector": "particulares",
+    "categoria": "[COMPLETAR]",
+    "queEs": "[COMPLETAR: qué es este trabajo]",
+    "comoSeHizo": "[COMPLETAR: cómo se hizo]",
+    "portada": { "grande": "imagenes/muestra/muestra-particulares.svg", "miniatura": "imagenes/muestra/muestra-particulares.svg" },
+    "fotos": []
+  },
+  {
+    "id": "muestra-5",
+    "titulo": "Trabajo de muestra 5",
+    "sector": "industria",
+    "categoria": "[COMPLETAR]",
+    "queEs": "[COMPLETAR: qué es este trabajo]",
+    "comoSeHizo": "[COMPLETAR: cómo se hizo]",
+    "portada": { "grande": "imagenes/muestra/muestra-industria.svg", "miniatura": "imagenes/muestra/muestra-industria.svg" },
+    "fotos": []
+  },
+  {
+    "id": "muestra-6",
+    "titulo": "Trabajo de muestra 6",
+    "sector": "particulares",
+    "categoria": "[COMPLETAR]",
+    "queEs": "[COMPLETAR: qué es este trabajo]",
+    "comoSeHizo": "[COMPLETAR: cómo se hizo]",
+    "portada": { "grande": "imagenes/muestra/muestra-particulares.svg", "miniatura": "imagenes/muestra/muestra-particulares.svg" },
+    "fotos": []
+  }
+]

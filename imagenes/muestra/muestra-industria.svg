@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Imagen de muestra">
+  <rect width="800" height="600" fill="#333333"/>
+  <path d="M0 0L800 600M800 0L0 600" stroke="#4a4a4a" stroke-width="4"/>
+  <rect x="240" y="230" width="320" height="140" rx="12" fill="#ef7f1a"/>
+  <text x="400" y="312" font-family="Arial, sans-serif" font-size="40" font-weight="700" text-anchor="middle" fill="#333333">FOTO DE MUESTRA</text>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs><path id="a" fill-rule="evenodd" d="M60 16L90 102L74 102L69 86L51 86L46 102L30 102Z M55 73L65 73L60 54Z"/></defs>
+  <use href="#a" x="8" y="7" fill="#333"/>
+  <use href="#a" fill="#f97805" stroke="#333" stroke-width="2.2"/>
+</svg>
