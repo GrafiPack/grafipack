@@ -35,6 +35,14 @@ export class RepositorioTrabajos {
     return Trabajo.SECTORES[sector] ? this.trabajos.filter((t) => t.sector === sector) : this.trabajos;
   }
 
+  /** Trabajos de una o varias categorías (sin distinguir mayúsculas). Sirve para armar secciones destacadas. */
+  porCategorias(categorias) {
+    const buscadas = categorias.map((c) => c.toLowerCase());
+    const lugar = (t) => buscadas.indexOf(t.categoria.toLowerCase());
+    // Salen en el orden en que se pidieron las categorías.
+    return this.trabajos.filter((t) => lugar(t) >= 0).sort((a, b) => lugar(a) - lugar(b));
+  }
+
   /** Alterna industria y particulares, para que el inicio muestre los dos sectores. */
   destacados(cantidad = 4) {
     const industria = this.porSector('industria');
