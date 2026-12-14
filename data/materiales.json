@@ -1,23 +1,18 @@
 [
-  {
-    "nombre": "[COMPLETAR]",
-    "tipo": "[COMPLETAR]",
-    "anchoRollo": "[COMPLETAR]",
-    "interiorExterior": "[COMPLETAR]",
-    "duracionEstimada": "[COMPLETAR]"
-  },
-  {
-    "nombre": "[COMPLETAR]",
-    "tipo": "[COMPLETAR]",
-    "anchoRollo": "[COMPLETAR]",
-    "interiorExterior": "[COMPLETAR]",
-    "duracionEstimada": "[COMPLETAR]"
-  },
-  {
-    "nombre": "[COMPLETAR]",
-    "tipo": "[COMPLETAR]",
-    "anchoRollo": "[COMPLETAR]",
-    "interiorExterior": "[COMPLETAR]",
-    "duracionEstimada": "[COMPLETAR]"
-  }
+  { "grupo": "Materiales", "nombre": "Vinilo autoadhesivo", "foto": "imagenes/materiales/vinilo-autoadhesivo.jpg", "uso": ["Interior", "Exterior"], "impresion": ["Rotulación", "Impresión digital"], "descripcion": "Familia de películas diseñadas para sistemas de corte e impresión digital. Material flexible y autoadhesivo." },
+  { "grupo": "Materiales", "nombre": "Vinilo reflectivo", "foto": "imagenes/materiales/vinilo-reflectivo.jpg", "uso": ["Interior", "Exterior"], "impresion": ["Rotulación", "Impresión digital"], "descripcion": "Para señales viales y carteles de seguridad. Material flexible y autoadhesivo." },
+  { "grupo": "Materiales", "nombre": "Vinilo reflectivo prismático", "foto": "imagenes/materiales/vinilo-reflectivo-prismatico.jpg", "uso": ["Interior", "Exterior"], "impresion": ["Rotulación", "Impresión digital"], "descripcion": "Para señales viales y carteles de seguridad. Material flexible y autoadhesivo." },
+  { "grupo": "Materiales", "nombre": "Papel autoadhesivo", "foto": "imagenes/materiales/papel-autoadhesivo.jpg", "uso": ["Interior"], "impresion": ["Impresión digital"], "descripcion": "Para etiquetas o fajas temporarias. Material flexible y autoadhesivo." },
+  { "grupo": "Materiales", "nombre": "Lona vinílica front", "foto": "imagenes/materiales/lona-front.jpg", "uso": ["Interior", "Exterior"], "impresion": ["Impresión digital"], "descripcion": "Para banners, colgantes y cartelería con estructura. Material flexible." },
+  { "grupo": "Materiales", "nombre": "Bicapa", "foto": "", "uso": ["Interior", "Exterior"], "impresion": ["Grabado láser"], "descripcion": "Plásticos bicapa fabricados en ABS, con un acabado cepillado de color plata u oro." },
+  { "grupo": "Materiales", "nombre": "Vinilo microperforado", "foto": "imagenes/materiales/vinilo-microperforado.jpg", "uso": ["Exterior"], "impresion": ["Impresión digital"], "descripcion": "Lámina de PVC con agujeros uniformes que deja pasar la luz. Para decorar ventanas y cristales: se instala del lado exterior y permite imprimir una imagen manteniendo la visibilidad desde el interior." },
+  { "grupo": "Materiales", "nombre": "Vinilo autoadhesivo clear", "foto": "imagenes/materiales/vinilo-clear.jpg", "uso": ["Interior", "Exterior"], "impresion": ["Impresión digital"], "descripcion": "Película de PVC transparente autoadhesiva para impresión digital, o para aplicar sobre vinilos impresos y darles una resistencia extra a los rayones. Material flexible." },
+  { "grupo": "Materiales", "nombre": "Laminado líquido", "foto": "imagenes/materiales/laminado-liquido.jpg", "uso": ["Exterior"], "impresion": ["Impresión digital"], "descripcion": "Recubre impresiones en lona y vinilo: realza los colores y prolonga la duración de los trabajos al exterior contra rayones y rayos UV." },
+  { "grupo": "Soportes", "nombre": "PVC espumado", "foto": "imagenes/materiales/pvc-espumado.jpg", "uso": ["Interior", "Exterior"], "impresion": [], "descripcion": "Plástico rígido y liviano, resistente a la humedad y a los productos químicos. Es autoextinguible y difícilmente inflamable. Espesores de 3 y 5 mm." },
+  { "grupo": "Soportes", "nombre": "Poliestireno alto impacto (PAI)", "foto": "imagenes/materiales/poliestireno-alto-impacto.jpg", "uso": ["Interior", "Exterior"], "impresion": [], "descripcion": "Plástico duro y sólido, opaco, impermeable, de buena estabilidad térmica y dimensional. Apto para uso en contacto con alimentos. Espesores de 0,5 a 3 mm." },
+  { "grupo": "Soportes", "nombre": "Chapa galvanizada", "foto": "imagenes/materiales/chapa-galvanizada.jpg", "uso": ["Interior", "Exterior"], "impresion": [], "descripcion": "Para señales y carteles. Excelente resistencia a la corrosión. Espesores de calibre 18 y 22." },
+  { "grupo": "Soportes", "nombre": "Foam board", "foto": "imagenes/materiales/foam-board.jpg", "uso": ["Interior"], "impresion": [], "descripcion": "Para carteles y montajes de fotos. Material rígido y muy liviano." },
+  { "grupo": "Soportes", "nombre": "Plástico corrugado", "foto": "imagenes/materiales/plastico-corrugado.jpg", "uso": ["Interior", "Exterior"], "impresion": [], "descripcion": "Para señales y carteles temporarios. Material semirrígido y muy liviano." },
+  { "grupo": "Soportes", "nombre": "MDF", "foto": "imagenes/materiales/mdf.jpg", "uso": ["Interior"], "impresion": [], "descripcion": "Tablero de fibra de densidad media: fibras de madera y resinas sintéticas comprimidas a alta temperatura y presión. Espesores de 3 a 18 mm." },
+  { "grupo": "Soportes", "nombre": "Lámina magnética", "foto": "imagenes/materiales/lamina-magnetica.jpg", "uso": ["Interior", "Exterior"], "impresion": [], "descripcion": "Material flexible que se pega a superficies de hierro. Para rotulación de estanterías y cajones de metal, pizarras y tableros de procesos. Imanes publicitarios y vehiculares con logo y datos de la empresa." }
 ]

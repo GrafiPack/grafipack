@@ -75,3 +75,27 @@ th { background: var(--suave); }
 /* Preguntas frecuentes */
 details { border-bottom: 1px solid var(--linea); padding: .5rem 0; }
 summary { cursor: pointer; font-weight: 600; }
+
+/* Fichas de materiales y sistemas gráficos */
+.fichas { display: grid; gap: 1rem; margin-bottom: 2rem; }
+@media (min-width: 36rem) { .fichas { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 60rem) { .fichas { grid-template-columns: repeat(3, 1fr); } }
+.ficha { border: 1px solid var(--linea); border-radius: var(--radio); overflow: hidden; background: var(--fondo); display: flex; flex-direction: column; }
+.ficha > img { width: 100%; aspect-ratio: 148 / 96; object-fit: cover; }
+.ficha-cuerpo { padding: .8rem 1rem 1rem; display: flex; flex-direction: column; flex: 1; }
+.ficha-cuerpo h3 { margin: 0 0 .35rem; }
+.ficha-cuerpo p { font-size: .95rem; margin: 0 0 .75rem; }
+.ficha-cuerpo .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin: auto 0 0; }
+.chip { border: 1px solid var(--linea); border-radius: 999px; padding: .1rem .6rem; font-size: .8rem; }
+.chip--uso { background: var(--suave); font-weight: 700; }
+
+/* Comparación de vinilos */
+.comparacion { border: 1px solid var(--linea); border-radius: var(--radio); padding: 1rem; margin-bottom: 1rem; }
+.comparacion h3 { margin-top: 0; }
+.comparacion-fotos { display: grid; gap: 1rem; align-items: center; }
+@media (min-width: 44rem) { .comparacion-fotos { grid-template-columns: 3fr 2fr; } }
+.comparacion img { max-width: 100%; height: auto; }
+.comparacion .armado { max-width: 18rem; margin: 0 auto; display: block; }
+.chip--uso { background: var(--suave); color: var(--tinta); }
+@media (max-width: 35.99rem) { .ficha > img { aspect-ratio: 2 / 1; } }
+@media (min-width: 44rem) { .comparacion > img { width: 60%; } }
