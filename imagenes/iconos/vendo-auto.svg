@@ -1,13 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <ellipse cx="60" cy="104" rx="46" ry="5" fill="#333" opacity=".2"/>
-  <path d="M26 58L36 24Q38 18 46 18L74 18Q82 18 84 24L94 58Z" fill="#fff" stroke="#333" stroke-width="2.2"/>
-  <path d="M33 54L41 27L79 27L87 54Z" fill="#333" stroke="#333" stroke-width="1.5"/>
-  <rect x="45" y="34" width="30" height="14" rx="2.5" fill="#fff" stroke="#f97805" stroke-width="2"/>
-  <path d="M50 39L70 39" stroke="#f97805" stroke-width="3"/>
-  <path d="M51 44L69 44" stroke="#333" stroke-width="2"/>
-  <path d="M12 98L12 66Q12 56 22 56L98 56Q108 56 108 66L108 98Z" fill="#fff" stroke="#333" stroke-width="2.2"/>
-  <rect x="16" y="64" width="16" height="9" rx="2" fill="#f97805" stroke="#333" stroke-width="1.5"/>
-  <rect x="88" y="64" width="16" height="9" rx="2" fill="#f97805" stroke="#333" stroke-width="1.5"/>
-  <rect x="48" y="78" width="24" height="11" rx="2" fill="#fff" stroke="#333" stroke-width="1.5"/>
-  <path d="M12 92L108 92" stroke="#333" stroke-width="1.5"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: CorelDRAW X8 -->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="171.85mm" height="161.175mm" version="1.1" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"
+viewBox="0 0 17185 16118"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+ <g id="Capa_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <rect fill="#333333" stroke="#2B2A29" stroke-width="20" x="541" y="10335" width="2506" height="5615" rx="380" ry="464"/>
+  <g id="_3056527031888">
+   <rect fill="#333333" stroke="#2B2A29" stroke-width="20" x="14045" y="10335" width="2506" height="5615" rx="380" ry="464"/>
+   <path fill="#333333" fill-opacity="0.200000" d="M16643 15243c0,-484 -3605,-875 -8050,-875 -4446,0 -8050,391 -8050,875 0,483 3604,875 8050,875 4445,0 8050,-392 8050,-875z"/>
+  </g>
+  <path fill="white" stroke="#333333" stroke-width="385" stroke-linecap="round" stroke-linejoin="round" d="M471 7800l2389 -6466c318,-761 1115,-1141 2388,-1141l6689 0c1273,0 2070,380 2388,1141l2389 6466 -16243 0z"/>
+  <path fill="#333333" d="M1193 7285l14799 0 -2125 -5755c-311,-724 -1268,-822 -1930,-822l-6689 0c-662,0 -1619,98 -1930,822l-2125 5755z"/>
+  <path fill="white" stroke="#F97805" stroke-width="350" stroke-linecap="round" stroke-linejoin="round" d="M4414 1992l4375 0c241,0 437,196 437,438l0 1575c0,241 -196,437 -437,437l-4375 0c-242,0 -438,-196 -438,-437l0 -1575c0,-242 196,-438 438,-438z"/>
+  <line fill="none" stroke="#F97805" stroke-width="525" stroke-linecap="round" stroke-linejoin="round" x1="4851" y1="2867" x2="8351" y2= "2867" />
+  <line fill="none" stroke="#333333" stroke-width="350" stroke-linecap="round" stroke-linejoin="round" x1="5026" y1="3742" x2="8176" y2= "3742" />
+  <path fill="white" stroke="#333333" stroke-width="385" stroke-linecap="round" stroke-linejoin="round" d="M193 14193l0 -5484c0,-1142 583,-1713 1750,-1713l13300 0c1166,0 1750,571 1750,1713l0 5484 -16800 0z"/>
+  <path fill="#F97805" stroke="#333333" stroke-width="262.5" stroke-linecap="round" stroke-linejoin="round" d="M1243 8243l2100 0c193,-1 350,156 350,349l0 876c0,193 -157,349 -350,349l-2100 1c-194,-1 -350,-157 -350,-351l0 -874c0,-194 156,-351 350,-351z"/>
+  <path fill="#F97805" stroke="#333333" stroke-width="262.5" stroke-linecap="round" stroke-linejoin="round" d="M13843 8243l2100 0c193,-1 350,156 350,349l0 876c0,193 -157,349 -350,349l-2100 1c-194,-1 -350,-157 -350,-351l0 -874c0,-194 156,-351 350,-351z"/>
+  <path fill="white" stroke="#333333" stroke-width="262.5" stroke-linecap="round" stroke-linejoin="round" d="M6843 10368l3500 0c193,0 350,156 350,350l0 1225c0,193 -157,350 -350,350l-3500 0c-194,0 -350,-157 -350,-350l0 -1225c0,-194 156,-350 350,-350z"/>
+  <line fill="none" stroke="#333333" stroke-width="262.5" stroke-linecap="round" stroke-linejoin="round" x1="193" y1="13193" x2="16993" y2= "13193" />
+ </g>
 </svg>
