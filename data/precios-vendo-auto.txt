@@ -12,7 +12,8 @@ pack: 20000
 
 # --- Links de pago de Mercado Pago (uno por opción) ---
 # Si falta el link, el botón de pagar queda apagado.
-pago chico: https://mpago.li/1dD8Ex3
-pago mediano:
-pago grande:
-pago pack:
+# Hoy se usa un solo link sin monto para todas las opciones: el cliente escribe el importe.
+pago chico: https://link.mercadopago.com.ar/grafipack
+pago mediano: https://link.mercadopago.com.ar/grafipack
+pago grande: https://link.mercadopago.com.ar/grafipack
+pago pack: https://link.mercadopago.com.ar/grafipack

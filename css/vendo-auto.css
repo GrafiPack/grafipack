@@ -44,6 +44,7 @@
 .va-importe-monto { display: block; font-size: 2.2rem; font-weight: 700; line-height: 1.2; margin-bottom: .5rem; }
 .va-copiado { display: block; margin: 0; }
 .va-copiado:not(:empty) { margin-top: .4rem; }
+.va-importe-nota { display: block; margin: .5rem 0 0; }
 .va-aviso-volver { background: #fff4d6; color: #6b4a00; border-radius: .6rem; padding: .7rem .9rem; margin: 0 0 .75rem; font-size: .95rem; }
 .va-boton-pago { background: #009ee3; border-color: #009ee3; color: #fff; }
 .va-boton-pago--apagado { opacity: .5; cursor: not-allowed; }

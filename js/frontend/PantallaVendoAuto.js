@@ -197,6 +197,7 @@ export class PantallaVendoAuto {
     this.avisoCopiado = crear('span', 'va-ayuda va-copiado');
     this.avisoCopiado.setAttribute('aria-live', 'polite');
     importe.append(this.botonCopiar, this.avisoCopiado);
+    importe.append(crear('span', 'va-ayuda va-importe-nota', 'En Mercado Pago escribí este importe exacto y tocá pagar.'));
 
     // Se muestra al tocar «Pagar»: recuerda volver a mandar el comprobante.
     this.avisoVolver = crear('p', 'va-aviso-volver', 'Después de pagar, volvé a esta pantalla y mandanos el comprobante por WhatsApp.');
