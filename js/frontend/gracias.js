@@ -3,7 +3,7 @@ import { CatalogoVendoAuto } from '../core/CatalogoVendoAuto.js';
 import { PantallaGracias } from './PantallaGracias.js';
 import { CLAVE_PEDIDO_VENDO_AUTO } from './PantallaVendoAuto.js';
 
-// Punto de entrada de gracias-vendo-auto.html.
+// Punto de entrada de gracias.html.
 const contenedor = document.getElementById('gracias-app');
 try {
   const [configuracion, catalogo] = await Promise.all([Configuracion.cargar(), CatalogoVendoAuto.cargar()]);
