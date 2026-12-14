@@ -38,7 +38,7 @@ export class DibujantePostura {
         y: p.y,
         width: p.ancho,
         height: p.alto,
-        class: p.girada ? 'pieza pieza-girada' : 'pieza',
+        class: 'pieza',
       });
     }
   }

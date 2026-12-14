@@ -10,7 +10,7 @@ const EPSILON = 1e-9;
  *  - Una fila de n piezas ocupa n*ancho + (n-1)*medianil.
  *  - Se prueba la pieza normal y girada 90° y se elige la que más piezas da.
  *    Si empatan, se prefiere la normal.
- *  - Las piezas se acomodan desde la esquina superior izquierda del área útil.
+ *  - El conjunto se centra en el pliego, sin salirse del área útil.
  *
  * Parámetros (cm):
  *   pliego:     { ancho, alto }
@@ -98,12 +98,20 @@ export class CalculadoraPliego {
     }
 
     const { columnas, filas, total } = mejor;
+    const usadoAncho = columnas * mejor.ancho + (columnas - 1) * this.medianiles.horizontal;
+    const usadoAlto = filas * mejor.alto + (filas - 1) * this.medianiles.vertical;
+
+    // El conjunto se centra en el pliego; si los márgenes son desparejos, se corre lo justo para respetarlos.
+    const centrar = (total, usado, antes, despues) => Math.min(Math.max((total - usado) / 2, antes), total - despues - usado);
+    const inicioX = centrar(this.pliego.ancho, usadoAncho, m.izquierda, m.derecha);
+    const inicioY = centrar(this.pliego.alto, usadoAlto, m.arriba, m.abajo);
+
     const piezas = [];
     for (let f = 0; f < filas; f++) {
       for (let c = 0; c < columnas; c++) {
         piezas.push({
-          x: m.izquierda + c * (mejor.ancho + this.medianiles.horizontal),
-          y: m.arriba + f * (mejor.alto + this.medianiles.vertical),
+          x: inicioX + c * (mejor.ancho + this.medianiles.horizontal),
+          y: inicioY + f * (mejor.alto + this.medianiles.vertical),
           ancho: mejor.ancho,
           alto: mejor.alto,
           girada: mejor.girada,
@@ -113,8 +121,6 @@ export class CalculadoraPliego {
 
     const areaPliego = this.pliego.ancho * this.pliego.alto;
     const areaPiezas = total * ancho * alto;
-    const usadoAncho = columnas * mejor.ancho + (columnas - 1) * this.medianiles.horizontal;
-    const usadoAlto = filas * mejor.alto + (filas - 1) * this.medianiles.vertical;
 
     return new Postura({
       ...base,

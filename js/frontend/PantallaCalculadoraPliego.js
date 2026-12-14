@@ -86,18 +86,14 @@ export class PantallaCalculadoraPliego {
   }
 
   mostrar(postura, faltaPieza) {
-    const fmt = (n, dec = 1) => n.toLocaleString('es-AR', { maximumFractionDigits: dec });
+    this.resultado.classList.toggle('total', !faltaPieza && postura.entra);
     if (faltaPieza) {
       this.resultado.textContent = 'Escribí la medida del calco para ver cuántos entran.';
     } else if (!postura.entra) {
       this.resultado.textContent = postura.motivo;
     } else {
-      const giro = postura.girada ? 'girados 90°' : 'sin girar';
-      this.resultado.textContent =
-        `Entran ${postura.total} calcos (${postura.filas} filas × ${postura.columnas} columnas), ${giro}. ` +
-        `Aprovechamiento: ${fmt(postura.aprovechamiento)} %. ` +
-        `Sobra una franja de ${fmt(postura.sobrante.ancho)} cm de ancho y otra de ${fmt(postura.sobrante.alto)} cm de alto ` +
-        `dentro del área útil (área sobrante total: ${fmt(postura.sobrante.area, 0)} cm²).`;
+      const cantidad = postura.total.toLocaleString('es-AR');
+      this.resultado.textContent = `${postura.total === 1 ? 'Entra 1 calco' : `Entran ${cantidad} calcos`} por pliego`;
     }
   }
 

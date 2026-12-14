@@ -26,29 +26,22 @@
 
     <section id="calculadora-pliego" class="bloque">
       <div class="calculadora">
-        <form class="formulario" onsubmit="return false">
+        <form class="formulario formulario--pliego" onsubmit="return false">
           <fieldset>
-            <legend>Pliego</legend>
-            <label>Tipo de impresión o material
+            <legend>Pliego y márgenes</legend>
+            <label class="campo-ancho">Tipo de impresión o material
               <select name="perfil"></select>
             </label>
-            <label>Ancho <input name="pliego-ancho" type="text" inputmode="decimal"></label>
-            <label>Alto <input name="pliego-alto" type="text" inputmode="decimal"></label>
-          </fieldset>
-
-          <fieldset>
-            <legend>Calco (medida de corte)</legend>
-            <label>Ancho <input name="pieza-ancho" type="text" inputmode="decimal" placeholder="ej. 10"></label>
-            <label>Alto <input name="pieza-alto" type="text" inputmode="decimal" placeholder="ej. 5"></label>
-          </fieldset>
-
-          <fieldset>
-            <legend>Márgenes del pliego</legend>
+            <div class="grupo">
+              <label>Ancho <input name="pliego-ancho" type="text" inputmode="decimal"></label>
+              <label>Alto <input name="pliego-alto" type="text" inputmode="decimal"></label>
+            </div>
+            <p class="subtitulo">Márgenes</p>
             <label class="casilla"><input name="margen-por-lado" type="checkbox"> Un margen distinto por lado</label>
-            <div data-margen-unico>
+            <div class="grupo" data-margen-unico>
               <label>Todos los lados <input name="margen-todos" type="text" inputmode="decimal"></label>
             </div>
-            <div data-margenes-lados hidden>
+            <div class="grupo grupo--cuatro" data-margenes-lados hidden>
               <label>Arriba <input name="margen-arriba" type="text" inputmode="decimal"></label>
               <label>Derecha <input name="margen-derecha" type="text" inputmode="decimal"></label>
               <label>Abajo <input name="margen-abajo" type="text" inputmode="decimal"></label>
@@ -57,9 +50,17 @@
           </fieldset>
 
           <fieldset>
-            <legend>Separación entre calcos (medianil)</legend>
-            <label>Horizontal <input name="medianil-horizontal" type="text" inputmode="decimal"></label>
-            <label>Vertical <input name="medianil-vertical" type="text" inputmode="decimal"></label>
+            <legend>Calco y separación</legend>
+            <p class="subtitulo">Medida de corte del calco</p>
+            <div class="grupo">
+              <label>Ancho <input name="pieza-ancho" type="text" inputmode="decimal" placeholder="ej. 10"></label>
+              <label>Alto <input name="pieza-alto" type="text" inputmode="decimal" placeholder="ej. 5"></label>
+            </div>
+            <p class="subtitulo">Separación entre calcos</p>
+            <div class="grupo">
+              <label>Horizontal <input name="medianil-horizontal" type="text" inputmode="decimal"></label>
+              <label>Vertical <input name="medianil-vertical" type="text" inputmode="decimal"></label>
+            </div>
           </fieldset>
         </form>
 

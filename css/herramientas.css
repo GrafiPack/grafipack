@@ -1,42 +1,35 @@
 /*
   Estilos de las páginas de herramientas. Los colores generales (tinta, fondo, líneas, enlaces)
   vienen de css/base.css; acá solo quedan los del dibujo del pliego.
-  Colores PROVISORIOS: se reemplazan en la etapa 1 (Identidad).
+  El naranja sale de --acento (css/base.css).
 */
-:root {
-  --pieza: #bcd8f5;
-  --pieza-girada: #f5d9a8;
-  --margen: #e1e1e6;
-}
 
 .cabecera, .bloque { max-width: 64rem; margin: 0 auto; padding: 1rem; }
 .cabecera nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 .bloque { border-top: 1px solid var(--linea); }
 
 /* Calculadora de pliego: una columna en celular, dos en pantallas grandes */
-.calculadora { display: grid; gap: 1rem; }
-@media (min-width: 52rem) { .calculadora { grid-template-columns: 22rem 1fr; } }
+.calculadora { display: grid; gap: 1rem; align-items: start; }
+@media (min-width: 52rem) { .calculadora { grid-template-columns: 20rem 1fr; } .calculadora .vista { position: sticky; top: 6rem; } }
+.formulario { display: grid; gap: .6rem; }
+fieldset { border: 1px solid var(--linea); border-radius: .5rem; padding: .25rem .75rem .6rem; margin: 0; min-width: 0; }
+legend { font-weight: 700; }
+.formulario--pliego label { display: grid; gap: .1rem; font-size: .85rem; }
+.formulario--pliego input[type="text"], .formulario--pliego select { width: 100%; min-width: 0; padding: .25rem .4rem; font: inherit; }
+.formulario--pliego .casilla { display: flex; align-items: center; gap: .4rem; margin-bottom: .25rem; }
+.grupo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .6rem; margin-top: .3rem; }
+.grupo--cuatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grupo[hidden] { display: none; }
+.subtitulo { margin: .6rem 0 .2rem; font-size: .85rem; font-weight: 700; }
 
-.formulario { display: grid; gap: .75rem; }
-fieldset { border: 1px solid var(--linea); border-radius: .5rem; padding: .5rem .75rem .75rem; margin: 0; }
-fieldset > label, fieldset div > label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .4rem; }
-fieldset input[type="text"] { width: 6rem; padding: .4rem; font: inherit; }
-.casilla { justify-content: flex-start; }
-
-.vista svg {
-  width: 100%;
-  max-height: 32rem;
-  aspect-ratio: 7 / 10;
-  background: var(--suave);
-  display: block;
-  margin: 0 auto;
-}
-svg .pliego { fill: #fff; stroke: var(--tinta); stroke-width: .3; vector-effect: non-scaling-stroke; }
-svg .margen { fill: var(--margen); }
-svg .pieza { fill: var(--pieza); stroke: var(--tinta); stroke-width: .5; vector-effect: non-scaling-stroke; }
-svg .pieza-girada { fill: var(--pieza-girada); }
+/* Dibujo: hoja clara con sombra y calcos en línea naranja punteada, como en grafipack.ar */
+.vista svg { display: block; width: 100%; max-height: 32rem; margin: 0 auto; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .25)); }
+svg .pliego { fill: #f8f8f8; }
+svg .margen { fill: #ececec; }
+svg .pieza { fill: #fff; stroke: var(--acento); stroke-width: 1.2; stroke-dasharray: 4 2; vector-effect: non-scaling-stroke; }
 
 .resultado { margin-top: .75rem; }
+[data-resultado].total { text-align: center; font-size: 1.2rem; font-weight: 700; }
 
 /* Tamaño de impresión */
 #tamano-impresion [hidden] { display: none !important; }
