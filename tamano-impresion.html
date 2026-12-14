@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculadora de tamaño de impresión de Grafipack: hasta qué medida se puede imprimir tu imagen.">
+  <title>Tamaño de impresión – Grafipack</title>
+  <link rel="icon" href="imagenes/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/herramientas.css">
+  <script type="module" src="js/frontend/sitio.js"></script>
+  <script type="module" src="js/frontend/tamano-impresion.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="sitio-cabecera" id="sitio-cabecera"></header>
+
+  <main id="contenido">
+    <section class="titulo-pagina">
+      <div class="contenedor">
+        <a class="enlace-flecha" href="herramientas.html">← Todas las herramientas</a>
+        <h1>Tamaño de impresión</h1>
+        <p>Elegí una imagen y te decimos hasta qué medida se puede imprimir con buena calidad.
+           La imagen se abre solo en tu dispositivo: no se sube a ningún servidor.</p>
+      </div>
+    </section>
+
+    <section id="tamano-impresion" class="bloque">
+      <label class="archivo">Imagen <input type="file" accept="image/*"></label>
+      <img alt="Vista previa de la imagen elegida" hidden>
+      <div class="resultado" data-resultado aria-live="polite"></div>
+    </section>
+
+    <section class="banda-cta">
+      <h2>¿Dudas con tu archivo?</h2>
+      <p>Mandanos la imagen y te decimos cómo queda.</p>
+      <div class="botones">
+        <a class="boton" href="contacto.html">Contacto</a>
+        <a class="boton boton--borde" href="herramientas.html">Otras herramientas</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio-pie" id="sitio-pie"></footer>
+</body>
+</html>

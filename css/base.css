@@ -228,3 +228,8 @@ details p { margin: .5rem 0 0; }
 .vidrieras-miniatura { padding: 0; border: 3px solid transparent; border-radius: 8px; overflow: hidden; background: none; cursor: pointer; width: 5.5rem; height: 4rem; }
 .vidrieras-miniatura img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .vidrieras-miniatura[aria-pressed="true"] { border-color: var(--acento); }
+
+/* Menú de herramientas: dos tarjetas por fila en celular, cuatro en pantalla grande */
+.rejilla-herramientas .tarjeta-producto { text-decoration: none; color: var(--tinta); }
+.rejilla-herramientas .tarjeta-producto:hover { border-color: var(--marca); }
+.titulo-pagina .enlace-flecha { color: #fff; display: inline-block; margin-bottom: .5rem; }
