@@ -2,6 +2,9 @@ import { PedidoVendoAuto } from '../core/PedidoVendoAuto.js';
 import { MensajeVendoAuto } from '../core/MensajeVendoAuto.js';
 import { AlmacenLocal } from '../core/AlmacenLocal.js';
 
+/** Horas que se conserva el pedido guardado en el navegador antes de borrarlo. */
+const HORAS_VIGENCIA = 3;
+
 function crear(etiqueta, clase, texto) {
   const el = document.createElement(etiqueta);
   if (clase) el.className = clase;
@@ -27,7 +30,12 @@ export class PantallaGracias {
   }
 
   iniciar() {
-    const guardado = this.almacen.leer()[0];
+    let guardado = this.almacen.leer()[0];
+    // El pedido guardado vale pocas horas: pasado ese tiempo se borra, para no mostrar uno viejo.
+    if (guardado && !(Date.now() - Number(guardado.guardadoEn) < HORAS_VIGENCIA * 3600 * 1000)) {
+      this.almacen.guardar([]);
+      guardado = null;
+    }
     const pedido = guardado ? PedidoVendoAuto.decodificar(guardado.codigo) : null;
     if (pedido) pedido.nombre = String(guardado.nombre ?? '').trim();
     const modelo = pedido && this.catalogo.modelo(pedido.modeloId);

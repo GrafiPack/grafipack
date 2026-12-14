@@ -302,7 +302,7 @@ export class PantallaVendoAuto {
     this.botonPago.classList.toggle('va-boton-pago--apagado', !puedePagar);
 
     const datosMensaje = { modelo, opcion, precio: this.catalogo.precioTexto(opcion.id) };
-    this.pedidoParaGuardar = valido ? { codigo: pedido.codificar(), nombre: pedido.nombre } : null;
+    this.pedidoParaGuardar = valido ? { codigo: pedido.codificar(), nombre: pedido.nombre, guardadoEn: Date.now() } : null;
     // WhatsApp se habilita después de tocar «Pagar». Si ese tamaño todavía no tiene link de pago,
     // se puede mandar el pedido directo y se le explica cómo pagar.
     const puedeEnviar = valido && (this.pagoTocado || !enlace);
