@@ -39,6 +39,12 @@
 /* Pago */
 .va-resumen { font-weight: 700; margin: 0 0 .75rem; }
 .va-errores { margin: 0 0 .75rem; padding-left: 1.2rem; color: #9a2b00; }
+.va-importe { text-align: center; margin: 0 0 1rem; padding: .9rem; background: #f3f4f6; border-radius: .75rem; }
+.va-importe-etiqueta { display: block; color: #4a5160; font-size: .95rem; }
+.va-importe-monto { display: block; font-size: 2.2rem; font-weight: 700; line-height: 1.2; margin-bottom: .5rem; }
+.va-copiado { display: block; margin: 0; }
+.va-copiado:not(:empty) { margin-top: .4rem; }
+.va-aviso-volver { background: #fff4d6; color: #6b4a00; border-radius: .6rem; padding: .7rem .9rem; margin: 0 0 .75rem; font-size: .95rem; }
 .va-boton-pago { background: #009ee3; border-color: #009ee3; color: #fff; }
 .va-boton-pago--apagado { opacity: .5; cursor: not-allowed; }
 

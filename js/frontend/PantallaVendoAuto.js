@@ -186,16 +186,38 @@ export class PantallaVendoAuto {
     this.botonWhatsApp.target = '_blank';
     this.botonWhatsApp.rel = 'noopener';
 
-    const pasos = crear('ol', 'pasos');
-    pasos.append(
-      crear('li', '', 'Tocá «Pagar con Mercado Pago» y pagá el cartel.'),
-      crear('li', '', 'Guardá el comprobante (captura o PDF).'),
-      crear('li', '', 'Volvé acá, tocá «Enviar mi pedido por WhatsApp» y adjuntá el comprobante en la conversación.')
-    );
+    // Importe grande con botón para copiarlo (por si Mercado Pago pide escribir el monto).
+    const importe = crear('div', 'va-importe');
+    importe.append(crear('span', 'va-importe-etiqueta', 'Importe a pagar'));
+    this.importeTexto = crear('span', 'va-importe-monto');
+    importe.append(this.importeTexto);
+    this.botonCopiar = crear('button', 'boton boton--borde boton--chico va-copiar', 'Copiar importe');
+    this.botonCopiar.type = 'button';
+    this.botonCopiar.addEventListener('click', () => this.#copiarImporte());
+    this.avisoCopiado = crear('span', 'va-ayuda va-copiado');
+    this.avisoCopiado.setAttribute('aria-live', 'polite');
+    importe.append(this.botonCopiar, this.avisoCopiado);
+
+    // Se muestra al tocar «Pagar»: recuerda volver a mandar el comprobante.
+    this.avisoVolver = crear('p', 'va-aviso-volver', 'Después de pagar, volvé a esta pantalla y mandanos el comprobante por WhatsApp.');
+    this.avisoVolver.hidden = true;
+
     const botones = crear('div', 'botones-form');
     botones.append(this.botonPago, this.botonWhatsApp);
-    paso.append(this.resumen, pasos, this.errores, botones, this.avisoPago, this.avisoWhatsApp);
+    paso.append(this.resumen, importe, this.errores, botones, this.avisoPago, this.avisoVolver, this.avisoWhatsApp);
     return paso;
+  }
+
+  async #copiarImporte() {
+    const importe = this.catalogo.importeParaCopiar(this.opcionId);
+    if (!importe) return;
+    try {
+      await navigator.clipboard.writeText(importe);
+      this.avisoCopiado.textContent = 'Copiado';
+    } catch (error) {
+      this.avisoCopiado.textContent = `Importe: ${importe}`;
+    }
+    setTimeout(() => { this.avisoCopiado.textContent = ''; }, 2500);
   }
 
   // ---------- actualización ----------
@@ -252,7 +274,9 @@ export class PantallaVendoAuto {
     for (const o of this.catalogo.opciones) {
       this.etiquetasPrecio[o.id].textContent = this.catalogo.precioTexto(o.id) ?? 'Precio a confirmar';
     }
-    this.resumen.textContent = `${opcion.nombre} (${opcion.detalle}) – ${this.catalogo.precioTexto(opcion.id) ?? 'precio a confirmar'}`;
+    this.resumen.textContent = `${this.catalogo.modelo(this.modeloId).nombre} · ${opcion.nombre} (${opcion.detalle})`;
+    this.importeTexto.textContent = this.catalogo.precioTexto(opcion.id) ?? 'A confirmar';
+    this.botonCopiar.hidden = !this.catalogo.importeParaCopiar(opcion.id);
   }
 
   #actualizarPago(pedido, modelo, opcion) {
@@ -288,6 +312,7 @@ export class PantallaVendoAuto {
       this.botonWhatsApp.removeAttribute('href');
       this.botonWhatsApp.setAttribute('aria-disabled', 'true');
     }
+    this.avisoVolver.hidden = !(this.pagoTocado && valido);
     this.avisoWhatsApp.textContent =
       valido && !puedeEnviar ? 'Primero pagá con Mercado Pago. Después se habilita el envío por WhatsApp.' : '';
     if (valido) {

@@ -63,7 +63,8 @@ export class PantallaGracias {
       opcion,
       precio: this.catalogo.precioTexto(opcion.id)
     });
-    caja.append(crear('p', '', 'Estos son los datos de tu cartel:'), datos, pasos, boton);
+    const aviso = crear('p', 'va-aviso-volver', 'Falta un paso: mandanos el comprobante de pago por WhatsApp para que empecemos a preparar tu cartel.');
+    caja.append(aviso, crear('p', '', 'Estos son los datos de tu cartel:'), datos, pasos, boton);
     return caja;
   }
 
@@ -78,6 +79,7 @@ export class PantallaGracias {
     const botones = crear('div', 'botones-form');
     botones.append(boton, volver);
     caja.append(
+      crear('p', 'va-aviso-volver', 'Falta un paso: mandanos el comprobante de pago por WhatsApp.'),
       crear('p', 'aviso', 'No encontramos tu pedido en este dispositivo (puede pasar si pagaste desde otro teléfono o navegador).'),
       crear('p', '', 'Escribinos por WhatsApp con el comprobante de pago y los datos de tu cartel, y lo preparamos.'),
       botones

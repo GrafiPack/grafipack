@@ -42,6 +42,12 @@ export class CatalogoVendoAuto {
     return `$ ${precio.toLocaleString('es-AR')}`;
   }
 
+  /** Importe solo con números ("12000"), para copiarlo y pegarlo; null si no está cargado. */
+  importeParaCopiar(opcionId) {
+    const precio = this.precios.precio(opcionId);
+    return typeof precio === 'number' ? String(precio) : null;
+  }
+
   /** Link de pago de Mercado Pago de la opción, o null si todavía no está cargado. */
   enlacePago(opcionId) {
     return this.precios.enlace(opcionId);
