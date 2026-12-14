@@ -26,19 +26,32 @@
     </section>
 
     <section id="tamano-impresion" class="bloque">
-      <label class="archivo">Imagen <input type="file" accept="image/*"></label>
-      <img alt="Vista previa de la imagen elegida" hidden>
-      <div class="resultado" data-resultado aria-live="polite"></div>
-    </section>
+      <div class="ti-subir">
+        <label class="boton ti-boton">Elegir imagen
+          <input class="ti-archivo" type="file" accept="image/*">
+        </label>
+        <span class="ti-nombre" data-nombre>Todavía no elegiste ninguna imagen</span>
+      </div>
+      <p class="aviso ti-error" data-error role="alert"></p>
 
-    <section class="banda-cta">
-      <h2>¿Dudas con tu archivo?</h2>
-      <p>Mandanos la imagen y te decimos cómo queda.</p>
-      <div class="botones">
-        <a class="boton" href="contacto.html">Contacto</a>
-        <a class="boton boton--borde" href="herramientas.html">Otras herramientas</a>
+      <div data-contenido hidden>
+        <div class="ti-cuerpo">
+          <img alt="Vista previa de la imagen elegida">
+          <div data-datos aria-live="polite"></div>
+        </div>
+
+        <h2>Hasta qué tamaño se puede imprimir</h2>
+        <p>Según cuántos píxeles tiene tu imagen. Elegí la calidad según para qué la vas a usar.</p>
+        <div class="ti-tarjetas" data-calidades></div>
+
+        <h2>¿Ya sabés qué medida querés?</h2>
+        <label>Ancho que querés imprimir (cm)
+          <input name="ancho-deseado" type="text" inputmode="decimal" placeholder="ej. 50">
+        </label>
+        <div data-respuesta-medida aria-live="polite"></div>
       </div>
     </section>
+
   </main>
 
   <footer class="sitio-pie" id="sitio-pie"></footer>
