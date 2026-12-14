@@ -37,4 +37,4 @@ La página `vendo-auto.html` ya funciona: el cliente elige modelo y tamaño, esc
 - [ ] **Retiro o envío** del cartel (para avisarle al cliente).
 - [ ] **Página del taller** (no está en el menú): `taller-vendo-auto.html`. Se pega el "Código de pedido" que llega por WhatsApp y se bajan los SVG para el plotter (el pack baja 3 archivos).
 - [ ] Probar un cartel real en el plotter y ajustar si hace falta (en `data/vendo-auto.json` están las cajas de texto de cada modelo).
-- [ ] **Redirección de Mercado Pago**: en cada link de pago (chico, mediano, grande y pack), poner como sitio de redirección `https://grafipack.github.io/grafipack/gracias-vendo-auto.html`. Esa página muestra el pedido y el botón de WhatsApp para mandarlo con el comprobante. Ojo: no comprueba el pago, el comprobante lo revisás vos.
+- [ ] **Redirección de Mercado Pago**: en cada link de pago (chico, mediano, grande y pack), poner como sitio de redirección `https://grafipack.github.io/grafipack/gracias.html` (sirve para cualquier pago). Si viene de Vendo auto muestra el pedido y el botón de WhatsApp para mandarlo con el comprobante. Ojo: no comprueba el pago, el comprobante lo revisás vos.
