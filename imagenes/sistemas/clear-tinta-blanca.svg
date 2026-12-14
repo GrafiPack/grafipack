@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" font-family="Arial, sans-serif" font-weight="bold">
+  <rect width="310" height="190" rx="10" fill="#6d2027"/>
+  <rect x="330" width="310" height="190" rx="10" fill="#6d2027"/>
+
+  <rect x="25" y="55" width="260" height="80" rx="8" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".45"/>
+  <g opacity=".38">
+    <circle cx="70" cy="95" r="30" fill="#a44a80"/>
+    <path d="M62 80l16 15-16 15" fill="none" stroke="#ee7d30" stroke-width="8"/>
+    <text x="110" y="95" font-size="28" fill="#c25a9a">LOGOTIPO</text>
+    <text x="110" y="118" font-size="16" fill="#ee7d30">TEXTO SIMULADO</text>
+  </g>
+
+  <rect x="355" y="55" width="260" height="80" rx="8" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".45"/>
+  <circle cx="400" cy="95" r="30" fill="#a44a80" stroke="#fff" stroke-width="3"/>
+  <path d="M392 80l16 15-16 15" fill="none" stroke="#fff" stroke-width="11"/>
+  <path d="M392 80l16 15-16 15" fill="none" stroke="#ee7d30" stroke-width="7"/>
+  <text x="440" y="95" font-size="28" fill="#fff">LOGOTIPO</text>
+  <text x="440" y="118" font-size="16" fill="#ff9a45">TEXTO SIMULADO</text>
+
+  <text x="155" y="217" font-size="18" text-anchor="middle" fill="#333">Sin tinta blanca</text>
+  <text x="485" y="217" font-size="18" text-anchor="middle" fill="#333">Con tinta blanca</text>
+</svg>

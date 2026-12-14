@@ -99,3 +99,5 @@ summary { cursor: pointer; font-weight: 600; }
 .chip--uso { background: var(--suave); color: var(--tinta); }
 @media (max-width: 35.99rem) { .ficha > img { aspect-ratio: 2 / 1; } }
 @media (min-width: 44rem) { .comparacion > img { width: 60%; } }
+.comparacion h4 { margin: 1.25rem 0 .35rem; padding-top: 1rem; border-top: 1px solid var(--linea); }
+.comparacion img.esquema { display: block; width: 100%; max-width: 40rem; }

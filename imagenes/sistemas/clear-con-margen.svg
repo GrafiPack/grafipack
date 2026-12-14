@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" font-family="Arial, sans-serif" font-weight="bold">
+  <rect width="640" height="260" rx="10" fill="#1f3a52"/>
+
+  <rect x="60" y="45" width="340" height="170" rx="60" fill="#fff" fill-opacity=".09" stroke="#fff" stroke-width="2" stroke-dasharray="8 6"/>
+
+  <circle cx="140" cy="130" r="40" fill="#a44a80" stroke="#fff" stroke-width="3"/>
+  <path d="M130 110l22 20-22 20" fill="none" stroke="#ee7d30" stroke-width="10"/>
+  <text x="195" y="132" font-size="34" fill="#fff">LOGOTIPO</text>
+  <text x="196" y="158" font-size="18" fill="#ff9a45">detalles muy finos</text>
+  <g fill="#ee7d30">
+    <circle cx="205" cy="82" r="3"/><circle cx="222" cy="72" r="5"/><circle cx="244" cy="84" r="2.5"/><circle cx="268" cy="70" r="3.5"/><circle cx="296" cy="82" r="2"/><circle cx="322" cy="73" r="4"/><circle cx="348" cy="90" r="2.5"/>
+  </g>
+  <path d="M110 188q90-22 170 0t90-8" fill="none" stroke="#fff" stroke-width="1.5"/>
+
+  <g stroke="#fff" stroke-width="1.5" fill="none">
+    <path d="M395 75L440 55"/>
+    <path d="M385 160L440 190"/>
+  </g>
+  <g fill="#fff" font-size="17">
+    <text x="448" y="52">Línea de corte,</text>
+    <text x="448" y="73">lisa y simple</text>
+    <text x="448" y="190">Margen transparente:</text>
+    <text x="448" y="211">casi no se nota</text>
+  </g>
+</svg>
