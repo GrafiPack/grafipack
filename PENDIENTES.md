@@ -17,7 +17,6 @@ Lista de lo que falta. Lo que dice `[COMPLETAR]` en el sitio es algo que tiene q
 
 ## Calculadoras (NO se tocaron en esta etapa)
 Quedaron como estaban; solo se les puso el menú y el pie comunes. Siguen pendientes:
-- [ ] **Calculadora de pliego**: cargar los pliegos reales en `data/config.json` (`calculadoraPliego.pliegos`). El de 70 × 100 cm es de ejemplo.
 - [ ] **Calculadora de tamaño de impresión**: revisarla y probarla con imágenes reales.
 - [ ] **Materiales**: completar `data/materiales.json` (hoy hay 3 filas vacías).
 - [ ] Revisar el aspecto de las calculadoras con los colores definitivos.

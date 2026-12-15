@@ -1,5 +1,5 @@
 {
-  "_nota": "Los pliegos de calculadoraPliego son provisorios: Sergio debe definir los reales por tipo de impresión o material. Todo lo que dice [COMPLETAR] falta que lo escriba Sergio.",
+  "_nota": "Todo lo que dice [COMPLETAR] falta que lo escriba Sergio.",
   "sitio": {
     "nombre": "Grafipack",
     "menu": [
@@ -27,7 +27,16 @@
     "margenes": { "arriba": 1, "derecha": 1, "abajo": 1, "izquierda": 1 },
     "medianiles": { "horizontal": 0.5, "vertical": 0.5 },
     "pliegos": [
-      { "nombre": "Pliego de ejemplo (provisorio)", "ancho": 70, "alto": 100 }
+      {
+        "nombre": "Papel Autoadhesivo", "ancho": 30, "alto": 50,
+        "margenes": { "arriba": 4, "derecha": 2, "abajo": 2, "izquierda": 2 },
+        "medianiles": { "horizontal": 0.5, "vertical": 0.5 }
+      },
+      {
+        "nombre": "Vinilo Autoadhesivo", "ancho": 60, "alto": 100,
+        "margenes": { "arriba": 4, "derecha": 2, "abajo": 2, "izquierda": 2 },
+        "medianiles": { "horizontal": 0.5, "vertical": 0.5 }
+      }
     ]
   },
   "tamanoImpresion": {
