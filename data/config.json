@@ -1,5 +1,5 @@
 {
-  "_nota": "Los pliegos, márgenes y medianiles de calculadoraPliego son provisorios: Sergio debe definir los reales por tipo de impresión o material. Todo lo que dice [COMPLETAR] falta que lo escriba Sergio.",
+  "_nota": "Los pliegos de calculadoraPliego son provisorios: Sergio debe definir los reales por tipo de impresión o material. Todo lo que dice [COMPLETAR] falta que lo escriba Sergio.",
   "sitio": {
     "nombre": "Grafipack",
     "menu": [
@@ -25,7 +25,7 @@
   "calculadoraPliego": {
     "unidad": "cm",
     "margenes": { "arriba": 1, "derecha": 1, "abajo": 1, "izquierda": 1 },
-    "medianiles": { "horizontal": 0.3, "vertical": 0.3 },
+    "medianiles": { "horizontal": 0.5, "vertical": 0.5 },
     "pliegos": [
       { "nombre": "Pliego de ejemplo (provisorio)", "ancho": 70, "alto": 100 }
     ]

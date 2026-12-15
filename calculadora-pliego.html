@@ -20,7 +20,7 @@
       <div class="contenedor">
         <a class="enlace-flecha" href="herramientas.html">← Todas las herramientas</a>
         <h1>Calculadora de pliego</h1>
-        <p>Probá cuántos calcos entran en un pliego, también girados. Todas las medidas son en centímetros.</p>
+        <p>Elegí el material, escribí la medida del calco y mirá cuántos entran en un pliego. Las medidas son en centímetros.</p>
       </div>
     </section>
 
@@ -28,38 +28,18 @@
       <div class="calculadora">
         <form class="formulario formulario--pliego" onsubmit="return false">
           <fieldset>
-            <legend>Pliego y márgenes</legend>
+            <legend>Pliego</legend>
             <label class="campo-ancho">Tipo de impresión o material
               <select name="perfil"></select>
             </label>
-            <div class="grupo">
-              <label>Ancho <input name="pliego-ancho" type="text" inputmode="decimal"></label>
-              <label>Alto <input name="pliego-alto" type="text" inputmode="decimal"></label>
-            </div>
-            <p class="subtitulo">Márgenes</p>
-            <label class="casilla"><input name="margen-por-lado" type="checkbox"> Un margen distinto por lado</label>
-            <div class="grupo" data-margen-unico>
-              <label>Todos los lados <input name="margen-todos" type="text" inputmode="decimal"></label>
-            </div>
-            <div class="grupo grupo--cuatro" data-margenes-lados hidden>
-              <label>Arriba <input name="margen-arriba" type="text" inputmode="decimal"></label>
-              <label>Derecha <input name="margen-derecha" type="text" inputmode="decimal"></label>
-              <label>Abajo <input name="margen-abajo" type="text" inputmode="decimal"></label>
-              <label>Izquierda <input name="margen-izquierda" type="text" inputmode="decimal"></label>
-            </div>
+            <p class="medida-pliego" data-medida-pliego></p>
           </fieldset>
 
           <fieldset>
-            <legend>Calco y separación</legend>
-            <p class="subtitulo">Medida de corte del calco</p>
+            <legend>Medida del calco</legend>
             <div class="grupo">
               <label>Ancho <input name="pieza-ancho" type="text" inputmode="decimal" placeholder="ej. 10"></label>
               <label>Alto <input name="pieza-alto" type="text" inputmode="decimal" placeholder="ej. 5"></label>
-            </div>
-            <p class="subtitulo">Separación entre calcos</p>
-            <div class="grupo">
-              <label>Horizontal <input name="medianil-horizontal" type="text" inputmode="decimal"></label>
-              <label>Vertical <input name="medianil-vertical" type="text" inputmode="decimal"></label>
             </div>
           </fieldset>
         </form>

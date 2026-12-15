@@ -10,7 +10,7 @@ const EPSILON = 1e-9;
  *  - Una fila de n piezas ocupa n*ancho + (n-1)*medianil.
  *  - Se prueba la pieza normal y girada 90° y se elige la que más piezas da.
  *    Si empatan, se prefiere la normal.
- *  - El conjunto se centra en el pliego, sin salirse del área útil.
+ *  - El conjunto se centra dentro del área útil (la que delimitan los márgenes).
  *
  * Parámetros (cm):
  *   pliego:     { ancho, alto }
@@ -101,10 +101,9 @@ export class CalculadoraPliego {
     const usadoAncho = columnas * mejor.ancho + (columnas - 1) * this.medianiles.horizontal;
     const usadoAlto = filas * mejor.alto + (filas - 1) * this.medianiles.vertical;
 
-    // El conjunto se centra en el pliego; si los márgenes son desparejos, se corre lo justo para respetarlos.
-    const centrar = (total, usado, antes, despues) => Math.min(Math.max((total - usado) / 2, antes), total - despues - usado);
-    const inicioX = centrar(this.pliego.ancho, usadoAncho, m.izquierda, m.derecha);
-    const inicioY = centrar(this.pliego.alto, usadoAlto, m.arriba, m.abajo);
+    // El conjunto se centra dentro del área que delimitan los márgenes.
+    const inicioX = m.izquierda + (util.ancho - usadoAncho) / 2;
+    const inicioY = m.arriba + (util.alto - usadoAlto) / 2;
 
     const piezas = [];
     for (let f = 0; f < filas; f++) {

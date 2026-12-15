@@ -16,11 +16,8 @@ fieldset { border: 1px solid var(--linea); border-radius: .5rem; padding: .25rem
 legend { font-weight: 700; }
 .formulario--pliego label { display: grid; gap: .1rem; font-size: .85rem; }
 .formulario--pliego input[type="text"], .formulario--pliego select { width: 100%; min-width: 0; padding: .25rem .4rem; font: inherit; }
-.formulario--pliego .casilla { display: flex; align-items: center; gap: .4rem; margin-bottom: .25rem; }
+.medida-pliego { margin: .5rem 0 0; font-size: .95rem; }
 .grupo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .6rem; margin-top: .3rem; }
-.grupo--cuatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.grupo[hidden] { display: none; }
-.subtitulo { margin: .6rem 0 .2rem; font-size: .85rem; font-weight: 700; }
 
 /* Dibujo: hoja clara con sombra y calcos en línea naranja punteada, como en grafipack.ar */
 .vista svg { display: block; width: 100%; max-height: 32rem; margin: 0 auto; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .25)); }

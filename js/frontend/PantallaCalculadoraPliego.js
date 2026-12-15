@@ -1,13 +1,11 @@
 import { CalculadoraPliego } from '../core/CalculadoraPliego.js';
 import { DibujantePostura } from './DibujantePostura.js';
 
-const LADOS = ['arriba', 'derecha', 'abajo', 'izquierda'];
-const PERSONALIZADO = 'personalizado';
-
 /**
  * Conecta el formulario de la calculadora de pliego con la lógica.
- * Lee los campos, pide el cálculo a CalculadoraPliego y le pasa la Postura
- * a DibujantePostura. No contiene reglas de cálculo.
+ * El visitante elige un pliego fijo y escribe la medida del calco; la pantalla
+ * pide el cálculo a CalculadoraPliego y le pasa la Postura a DibujantePostura.
+ * No contiene reglas de cálculo.
  */
 export class PantallaCalculadoraPliego {
   constructor(raiz, perfiles) {
@@ -15,71 +13,24 @@ export class PantallaCalculadoraPliego {
     this.perfiles = perfiles; // lista de PerfilPliego
     this.selector = raiz.querySelector('[name="perfil"]');
     this.campo = (nombre) => raiz.querySelector(`[name="${nombre}"]`);
+    this.medidaPliego = raiz.querySelector('[data-medida-pliego]');
     this.resultado = raiz.querySelector('[data-resultado]');
     this.dibujante = new DibujantePostura(raiz.querySelector('svg'));
-    this.porLado = raiz.querySelector('[name="margen-por-lado"]');
-    this.cajaLados = raiz.querySelector('[data-margenes-lados]');
-    this.cajaUnico = raiz.querySelector('[data-margen-unico]');
   }
 
   iniciar() {
-    const opciones = this.perfiles.map((p, i) => new Option(p.nombre, String(i)));
-    opciones.push(new Option('Otra medida (la escribo yo)', PERSONALIZADO));
-    this.selector.replaceChildren(...opciones);
-
-    if (this.perfiles.length > 0) this.aplicarPerfil(this.perfiles[0]);
-    else this.selector.value = PERSONALIZADO;
-
-    this.raiz.addEventListener('input', (evento) => {
-      if (evento.target === this.selector) {
-        const perfil = this.perfiles[Number(this.selector.value)];
-        if (perfil) this.aplicarPerfil(perfil);
-      } else if (['pliego-ancho', 'pliego-alto'].includes(evento.target.name)) {
-        this.sincronizarSelector();
-      }
-      this.actualizar();
-    });
-    this.porLado.addEventListener('change', () => this.actualizar());
+    this.selector.replaceChildren(...this.perfiles.map((p, i) => new Option(p.nombre, String(i))));
+    this.raiz.addEventListener('input', () => this.actualizar());
     this.actualizar();
   }
 
-  /** Rellena pliego, márgenes y medianiles con los valores del perfil. */
-  aplicarPerfil(perfil) {
-    const { pliego, margenes, medianiles } = perfil;
-    this.selector.value = String(this.perfiles.indexOf(perfil));
-    this.campo('pliego-ancho').value = this.texto(pliego.ancho);
-    this.campo('pliego-alto').value = this.texto(pliego.alto);
-    this.campo('medianil-horizontal').value = this.texto(medianiles.horizontal);
-    this.campo('medianil-vertical').value = this.texto(medianiles.vertical);
-    for (const lado of LADOS) this.campo(`margen-${lado}`).value = this.texto(margenes[lado]);
-    this.campo('margen-todos').value = this.texto(margenes.arriba);
-    this.porLado.checked = !LADOS.every((l) => margenes[l] === margenes.arriba);
-  }
-
-  /** Si la medida escrita no coincide con ningún perfil, pasa a "Otra medida". */
-  sincronizarSelector() {
-    const ancho = this.numero('pliego-ancho');
-    const alto = this.numero('pliego-alto');
-    const indice = this.perfiles.findIndex((p) => p.tieneMedida(ancho, alto));
-    this.selector.value = indice >= 0 ? String(indice) : PERSONALIZADO;
-  }
-
   actualizar() {
-    const usarLados = this.porLado.checked;
-    this.cajaLados.hidden = !usarLados;
-    this.cajaUnico.hidden = usarLados;
-
-    const margenes = usarLados
-      ? Object.fromEntries(LADOS.map((l) => [l, this.numero(`margen-${l}`)]))
-      : this.numero('margen-todos');
+    const perfil = this.perfiles[Number(this.selector.value)];
+    if (!perfil) return;
+    const { pliego, margenes, medianiles } = perfil;
+    this.medidaPliego.textContent = `Pliego de ${this.texto(pliego.ancho)} × ${this.texto(pliego.alto)} cm`;
 
     const pieza = { ancho: this.numero('pieza-ancho'), alto: this.numero('pieza-alto') };
-    const pliego = { ancho: this.numero('pliego-ancho'), alto: this.numero('pliego-alto') };
-    const medianiles = {
-      horizontal: this.numero('medianil-horizontal'),
-      vertical: this.numero('medianil-vertical'),
-    };
-
     const postura = new CalculadoraPliego({ pliego, pieza, margenes, medianiles }).calcular();
     this.dibujante.dibujar(postura);
     this.mostrar(postura, Number.isNaN(pieza.ancho) || Number.isNaN(pieza.alto));

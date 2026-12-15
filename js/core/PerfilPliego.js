@@ -24,8 +24,4 @@ export class PerfilPliego {
         }),
     );
   }
-
-  tieneMedida(ancho, alto) {
-    return this.pliego.ancho === ancho && this.pliego.alto === alto;
-  }
 }
