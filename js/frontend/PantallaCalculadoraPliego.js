@@ -12,6 +12,7 @@ export class PantallaCalculadoraPliego {
     this.raiz = raiz;
     this.medidasComunes = medidasComunes; // [{ forma, medidas: [{ texto, ancho, alto }] }]
     this.botonActivo = null;
+    this.redondas = false; // true si la medida elegida es de la lista de redondos
     this.perfiles = perfiles; // lista de PerfilPliego
     this.selector = raiz.querySelector('[name="perfil"]');
     this.campo = (nombre) => raiz.querySelector(`[name="${nombre}"]`);
@@ -25,7 +26,10 @@ export class PantallaCalculadoraPliego {
     this.dibujarMedidasComunes();
     this.raiz.addEventListener('input', (evento) => {
       // Si el visitante escribe a mano, deja de estar elegida una medida de la lista.
-      if (evento.target.name?.startsWith('pieza-')) this.marcarBoton(null);
+      if (evento.target.name?.startsWith('pieza-')) {
+        this.marcarBoton(null);
+        this.redondas = false;
+      }
       this.actualizar();
     });
     this.actualizar();
@@ -35,7 +39,7 @@ export class PantallaCalculadoraPliego {
   dibujarMedidasComunes() {
     const caja = this.raiz.querySelector('[data-medidas]');
     caja.replaceChildren(
-      ...this.medidasComunes.map(({ forma, medidas }) => {
+      ...this.medidasComunes.map(({ forma, redonda = false, medidas }) => {
         const grupo = document.createElement('div');
         grupo.className = 'medidas-grupo';
         const titulo = document.createElement('h3');
@@ -48,7 +52,7 @@ export class PantallaCalculadoraPliego {
           boton.className = 'medida';
           boton.textContent = medida.texto;
           boton.setAttribute('aria-pressed', 'false');
-          boton.addEventListener('click', () => this.elegirMedida(medida, boton));
+          boton.addEventListener('click', () => this.elegirMedida(medida, boton, redonda));
           botones.append(boton);
         }
         grupo.append(titulo, botones);
@@ -57,10 +61,11 @@ export class PantallaCalculadoraPliego {
     );
   }
 
-  elegirMedida(medida, boton) {
+  elegirMedida(medida, boton, redonda) {
     this.campo('pieza-ancho').value = this.texto(medida.ancho);
     this.campo('pieza-alto').value = this.texto(medida.alto);
     this.marcarBoton(boton);
+    this.redondas = redonda;
     this.actualizar();
   }
 
@@ -78,7 +83,7 @@ export class PantallaCalculadoraPliego {
 
     const pieza = { ancho: this.numero('pieza-ancho'), alto: this.numero('pieza-alto') };
     const postura = new CalculadoraPliego({ pliego, pieza, margenes, medianiles }).calcular();
-    this.dibujante.dibujar(postura);
+    this.dibujante.dibujar(postura, { redondas: this.redondas });
     this.mostrar(postura, Number.isNaN(pieza.ancho) || Number.isNaN(pieza.alto));
   }
 

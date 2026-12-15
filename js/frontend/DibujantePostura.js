@@ -10,7 +10,8 @@ export class DibujantePostura {
     this.svg = svg;
   }
 
-  dibujar(postura) {
+  /** `redondas`: dibuja cada pieza como círculo (u óvalo) en vez de rectángulo. */
+  dibujar(postura, { redondas = false } = {}) {
     this.limpiar();
     const { pliego, margenes } = postura;
     if (!(pliego?.ancho > 0) || !(pliego?.alto > 0)) return;
@@ -33,6 +34,16 @@ export class DibujantePostura {
 
     // Piezas
     for (const p of postura.piezas) {
+      if (redondas) {
+        this.agregar('ellipse', {
+          cx: p.x + p.ancho / 2,
+          cy: p.y + p.alto / 2,
+          rx: p.ancho / 2,
+          ry: p.alto / 2,
+          class: 'pieza',
+        });
+        continue;
+      }
       this.agregar('rect', {
         x: p.x,
         y: p.y,

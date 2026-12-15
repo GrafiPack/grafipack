@@ -33,13 +33,18 @@
         "medianiles": { "horizontal": 0.5, "vertical": 0.5 }
       },
       {
+        "nombre": "Papel1 Autoadhesivo", "ancho": 32, "alto": 50,
+        "margenes": { "arriba": 5.6, "derecha": 1.5, "abajo": 2.6, "izquierda": 1.5 },
+        "medianiles": { "horizontal": 0.25, "vertical": 0.25 }
+      },
+      {
         "nombre": "Vinilo Autoadhesivo", "ancho": 60, "alto": 100,
         "margenes": { "arriba": 4, "derecha": 3, "abajo": 3, "izquierda": 3 },
         "medianiles": { "horizontal": 0.5, "vertical": 0.5 }
       }
     ],
     "medidasComunes": [
-      { "forma": "Redondos", "medidas": [
+      { "forma": "Redondos", "redonda": true, "medidas": [
         { "texto": "2 cm", "ancho": 2, "alto": 2 },
         { "texto": "3 cm", "ancho": 3, "alto": 3 },
         { "texto": "4 cm", "ancho": 4, "alto": 4 },
