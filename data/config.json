@@ -37,6 +37,36 @@
         "margenes": { "arriba": 4, "derecha": 3, "abajo": 3, "izquierda": 3 },
         "medianiles": { "horizontal": 0.5, "vertical": 0.5 }
       }
+    ],
+    "medidasComunes": [
+      { "forma": "Redondos", "medidas": [
+        { "texto": "2 cm", "ancho": 2, "alto": 2 },
+        { "texto": "3 cm", "ancho": 3, "alto": 3 },
+        { "texto": "4 cm", "ancho": 4, "alto": 4 },
+        { "texto": "5 cm", "ancho": 5, "alto": 5 },
+        { "texto": "6 cm", "ancho": 6, "alto": 6 },
+        { "texto": "7 cm", "ancho": 7, "alto": 7 },
+        { "texto": "8 cm", "ancho": 8, "alto": 8 },
+        { "texto": "9 cm", "ancho": 9, "alto": 9 },
+        { "texto": "10 cm", "ancho": 10, "alto": 10 },
+        { "texto": "12 cm", "ancho": 12, "alto": 12 }
+      ] },
+      { "forma": "Cuadrados", "medidas": [
+        { "texto": "4 × 4", "ancho": 4, "alto": 4 },
+        { "texto": "5 × 5", "ancho": 5, "alto": 5 },
+        { "texto": "6 × 6", "ancho": 6, "alto": 6 },
+        { "texto": "7 × 7", "ancho": 7, "alto": 7 },
+        { "texto": "8 × 8", "ancho": 8, "alto": 8 },
+        { "texto": "9 × 9", "ancho": 9, "alto": 9 },
+        { "texto": "10 × 10", "ancho": 10, "alto": 10 },
+        { "texto": "12 × 12", "ancho": 12, "alto": 12 }
+      ] },
+      { "forma": "Rectangulares", "medidas": [
+        { "texto": "6 × 2,5", "ancho": 6, "alto": 2.5 },
+        { "texto": "6 × 4", "ancho": 6, "alto": 4 },
+        { "texto": "8 × 3", "ancho": 8, "alto": 3 },
+        { "texto": "8 × 5", "ancho": 8, "alto": 5 }
+      ] }
     ]
   },
   "tamanoImpresion": {

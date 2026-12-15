@@ -8,8 +8,10 @@ import { DibujantePostura } from './DibujantePostura.js';
  * No contiene reglas de cálculo.
  */
 export class PantallaCalculadoraPliego {
-  constructor(raiz, perfiles) {
+  constructor(raiz, perfiles, medidasComunes = []) {
     this.raiz = raiz;
+    this.medidasComunes = medidasComunes; // [{ forma, medidas: [{ texto, ancho, alto }] }]
+    this.botonActivo = null;
     this.perfiles = perfiles; // lista de PerfilPliego
     this.selector = raiz.querySelector('[name="perfil"]');
     this.campo = (nombre) => raiz.querySelector(`[name="${nombre}"]`);
@@ -20,8 +22,52 @@ export class PantallaCalculadoraPliego {
 
   iniciar() {
     this.selector.replaceChildren(...this.perfiles.map((p, i) => new Option(p.nombre, String(i))));
-    this.raiz.addEventListener('input', () => this.actualizar());
+    this.dibujarMedidasComunes();
+    this.raiz.addEventListener('input', (evento) => {
+      // Si el visitante escribe a mano, deja de estar elegida una medida de la lista.
+      if (evento.target.name?.startsWith('pieza-')) this.marcarBoton(null);
+      this.actualizar();
+    });
     this.actualizar();
+  }
+
+  /** Arma los botones de medidas comunes (uno por medida, agrupados por forma). */
+  dibujarMedidasComunes() {
+    const caja = this.raiz.querySelector('[data-medidas]');
+    caja.replaceChildren(
+      ...this.medidasComunes.map(({ forma, medidas }) => {
+        const grupo = document.createElement('div');
+        grupo.className = 'medidas-grupo';
+        const titulo = document.createElement('h3');
+        titulo.textContent = forma;
+        const botones = document.createElement('div');
+        botones.className = 'medidas-botones';
+        for (const medida of medidas) {
+          const boton = document.createElement('button');
+          boton.type = 'button';
+          boton.className = 'medida';
+          boton.textContent = medida.texto;
+          boton.setAttribute('aria-pressed', 'false');
+          boton.addEventListener('click', () => this.elegirMedida(medida, boton));
+          botones.append(boton);
+        }
+        grupo.append(titulo, botones);
+        return grupo;
+      }),
+    );
+  }
+
+  elegirMedida(medida, boton) {
+    this.campo('pieza-ancho').value = this.texto(medida.ancho);
+    this.campo('pieza-alto').value = this.texto(medida.alto);
+    this.marcarBoton(boton);
+    this.actualizar();
+  }
+
+  marcarBoton(boton) {
+    this.botonActivo?.setAttribute('aria-pressed', 'false');
+    this.botonActivo = boton;
+    boton?.setAttribute('aria-pressed', 'true');
   }
 
   actualizar() {

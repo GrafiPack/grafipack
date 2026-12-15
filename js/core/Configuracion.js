@@ -32,6 +32,11 @@ export class Configuracion {
     return PerfilPliego.desdeConfiguracion(this.datos.calculadoraPliego);
   }
 
+  /** Medidas de calco más comunes, agrupadas por forma (botones de la calculadora de pliego). */
+  get medidasComunes() {
+    return this.datos.calculadoraPliego.medidasComunes ?? [];
+  }
+
   get tamanoImpresion() {
     return this.datos.tamanoImpresion;
   }
