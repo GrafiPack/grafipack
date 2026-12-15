@@ -34,7 +34,7 @@
       },
       {
         "nombre": "Vinilo Autoadhesivo", "ancho": 60, "alto": 100,
-        "margenes": { "arriba": 4, "derecha": 2, "abajo": 2, "izquierda": 2 },
+        "margenes": { "arriba": 4, "derecha": 3, "abajo": 3, "izquierda": 3 },
         "medianiles": { "horizontal": 0.5, "vertical": 0.5 }
       }
     ]
