@@ -33,7 +33,7 @@ export class PantallaCalculadoraPliego {
       if (evento.target.name?.startsWith('pieza-')) this.marcarBoton(null);
       this.actualizar();
     });
-    this.actualizar();
+    this.elegirPrimeraMedida();
   }
 
   /** Botones de forma (una pestaña por grupo de medidas comunes). */
@@ -54,9 +54,16 @@ export class PantallaCalculadoraPliego {
   elegirForma(indice) {
     this.formaActiva = indice;
     [...this.cajaFormas.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === indice)));
-    this.marcarBoton(null);
     this.dibujarMedidas();
-    this.actualizar();
+    this.elegirPrimeraMedida();
+  }
+
+  /** Deja elegida la primera medida de la forma activa (así el dibujo coincide con la pestaña). */
+  elegirPrimeraMedida() {
+    const boton = this.cajaMedidas.firstElementChild;
+    const medida = this.formas[this.formaActiva]?.medidas?.[0];
+    if (boton && medida) this.elegirMedida(medida, boton);
+    else this.actualizar();
   }
 
   /** Botones de medidas comunes de la forma elegida. */
