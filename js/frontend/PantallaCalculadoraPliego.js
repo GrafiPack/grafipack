@@ -3,26 +3,31 @@ import { DibujantePostura } from './DibujantePostura.js';
 
 /**
  * Conecta el formulario de la calculadora de pliego con la lógica.
- * El visitante elige un pliego fijo y escribe la medida del calco; la pantalla
- * pide el cálculo a CalculadoraPliego y le pasa la Postura a DibujantePostura.
- * No contiene reglas de cálculo.
+ * El visitante elige un pliego fijo, una forma (redonda, cuadrada, ovalada o rectangular)
+ * y la medida del calco; la pantalla pide el cálculo a CalculadoraPliego y le pasa
+ * la Postura a DibujantePostura. No contiene reglas de cálculo.
  */
 export class PantallaCalculadoraPliego {
   constructor(raiz, perfiles, medidasComunes = []) {
     this.raiz = raiz;
-    this.medidasComunes = medidasComunes; // [{ forma, medidas: [{ texto, ancho, alto }] }]
-    this.botonActivo = null;
     this.perfiles = perfiles; // lista de PerfilPliego
+    this.formas = medidasComunes; // [{ forma, redonda, medidas: [{ texto, ancho, alto }] }]
+    this.formaActiva = 0;
+    this.botonActivo = null;
     this.selector = raiz.querySelector('[name="perfil"]');
     this.campo = (nombre) => raiz.querySelector(`[name="${nombre}"]`);
-    this.medidaPliego = raiz.querySelector('[data-medida-pliego]');
+    this.cajaFormas = raiz.querySelector('[data-formas]');
+    this.cajaMedidas = raiz.querySelector('[data-medidas]');
     this.resultado = raiz.querySelector('[data-resultado]');
     this.dibujante = new DibujantePostura(raiz.querySelector('svg'));
   }
 
   iniciar() {
-    this.selector.replaceChildren(...this.perfiles.map((p, i) => new Option(p.nombre, String(i))));
-    this.dibujarMedidasComunes();
+    this.selector.replaceChildren(
+      ...this.perfiles.map((p, i) => new Option(`${p.nombre} (${this.texto(p.pliego.ancho)} × ${this.texto(p.pliego.alto)} cm)`, String(i))),
+    );
+    this.dibujarFormas();
+    this.dibujarMedidas();
     this.raiz.addEventListener('input', (evento) => {
       // Si el visitante escribe a mano, deja de estar elegida una medida de la lista.
       if (evento.target.name?.startsWith('pieza-')) this.marcarBoton(null);
@@ -31,37 +36,49 @@ export class PantallaCalculadoraPliego {
     this.actualizar();
   }
 
-  /** Arma los botones de medidas comunes (uno por medida, agrupados por forma). */
-  dibujarMedidasComunes() {
-    const caja = this.raiz.querySelector('[data-medidas]');
-    caja.replaceChildren(
-      ...this.medidasComunes.map(({ forma, redonda = false, medidas }) => {
-        const grupo = document.createElement('div');
-        grupo.className = 'medidas-grupo';
-        const titulo = document.createElement('h3');
-        titulo.textContent = forma;
-        const botones = document.createElement('div');
-        botones.className = 'medidas-botones';
-        for (const medida of medidas) {
-          const boton = document.createElement('button');
-          boton.type = 'button';
-          boton.className = 'medida';
-          boton.textContent = medida.texto;
-          boton.setAttribute('aria-pressed', 'false');
-          boton.addEventListener('click', () => this.elegirMedida(medida, boton, redonda));
-          botones.append(boton);
-        }
-        grupo.append(titulo, botones);
-        return grupo;
+  /** Botones de forma (una pestaña por grupo de medidas comunes). */
+  dibujarFormas() {
+    this.cajaFormas.replaceChildren(
+      ...this.formas.map(({ forma }, indice) => {
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'forma';
+        boton.textContent = forma;
+        boton.setAttribute('aria-pressed', String(indice === this.formaActiva));
+        boton.addEventListener('click', () => this.elegirForma(indice));
+        return boton;
       }),
     );
   }
 
-  elegirMedida(medida, boton, redonda) {
+  elegirForma(indice) {
+    this.formaActiva = indice;
+    [...this.cajaFormas.children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === indice)));
+    this.marcarBoton(null);
+    this.dibujarMedidas();
+    this.actualizar();
+  }
+
+  /** Botones de medidas comunes de la forma elegida. */
+  dibujarMedidas() {
+    const medidas = this.formas[this.formaActiva]?.medidas ?? [];
+    this.cajaMedidas.replaceChildren(
+      ...medidas.map((medida) => {
+        const boton = document.createElement('button');
+        boton.type = 'button';
+        boton.className = 'medida';
+        boton.textContent = medida.texto;
+        boton.setAttribute('aria-pressed', 'false');
+        boton.addEventListener('click', () => this.elegirMedida(medida, boton));
+        return boton;
+      }),
+    );
+  }
+
+  elegirMedida(medida, boton) {
     this.campo('pieza-ancho').value = this.texto(medida.ancho);
     this.campo('pieza-alto').value = this.texto(medida.alto);
     this.marcarBoton(boton);
-    this.raiz.querySelector(`[name="forma"][value="${redonda ? 'redonda' : 'rectangular'}"]`).checked = true;
     this.actualizar();
   }
 
@@ -75,11 +92,10 @@ export class PantallaCalculadoraPliego {
     const perfil = this.perfiles[Number(this.selector.value)];
     if (!perfil) return;
     const { pliego, margenes, medianiles } = perfil;
-    this.medidaPliego.textContent = `Pliego de ${this.texto(pliego.ancho)} × ${this.texto(pliego.alto)} cm`;
 
     const pieza = { ancho: this.numero('pieza-ancho'), alto: this.numero('pieza-alto') };
     const postura = new CalculadoraPliego({ pliego, pieza, margenes, medianiles }).calcular();
-    this.dibujante.dibujar(postura, { redondas: this.raiz.querySelector('[name="forma"]:checked').value === 'redonda' });
+    this.dibujante.dibujar(postura, { redondas: this.formas[this.formaActiva]?.redonda === true });
     this.mostrar(postura, Number.isNaN(pieza.ancho) || Number.isNaN(pieza.alto));
   }
 

@@ -26,26 +26,17 @@
     <section id="calculadora-pliego" class="bloque">
       <div class="calculadora">
         <form class="formulario formulario--pliego" onsubmit="return false">
-          <fieldset>
-            <legend>Pliego</legend>
-            <label class="campo-ancho">Tipo de impresión o material
-              <select name="perfil"></select>
-            </label>
-            <p class="medida-pliego" data-medida-pliego></p>
-          </fieldset>
+          <label class="campo-ancho">Tipo de impresión o material
+            <select name="perfil"></select>
+          </label>
 
           <fieldset>
             <legend>Medida del calco</legend>
-            <div data-medidas></div>
-            <p class="medidas-titulo">O escribí otra medida</p>
+            <div class="formas" data-formas></div>
+            <div class="medidas-botones" data-medidas></div>
             <div class="grupo">
               <label>Ancho <input name="pieza-ancho" type="text" inputmode="decimal" placeholder="ej. 10"></label>
               <label>Alto <input name="pieza-alto" type="text" inputmode="decimal" placeholder="ej. 5"></label>
-            </div>
-            <p class="medidas-titulo">Forma</p>
-            <div class="formas">
-              <label><input type="radio" name="forma" value="rectangular" checked> Rectangular</label>
-              <label><input type="radio" name="forma" value="redonda"> Redonda u ovalada</label>
             </div>
           </fieldset>
 

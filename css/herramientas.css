@@ -14,19 +14,19 @@
 .formulario { display: grid; gap: .6rem; }
 fieldset { border: 1px solid var(--linea); border-radius: .5rem; padding: .25rem .75rem .6rem; margin: 0; min-width: 0; }
 legend { font-weight: 700; }
+/* Letra de 16 px en campos y selector: con menos, el iPhone hace zoom al tocarlos */
 .formulario--pliego label { display: grid; gap: .1rem; font-size: .85rem; }
-.formulario--pliego input[type="text"], .formulario--pliego select { width: 100%; min-width: 0; padding: .25rem .4rem; font: inherit; }
-.medida-pliego { margin: .5rem 0 0; font-size: .95rem; }
-.medidas-titulo { margin: .6rem 0 .2rem; font-size: .85rem; font-weight: 700; }
-.formas { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
-.formulario--pliego .formas label { display: flex; align-items: center; gap: .35rem; }
-.medidas-grupo { margin-top: .4rem; }
-.medidas-grupo h3 { margin: 0 0 .25rem; font-size: .85rem; color: var(--acento); }
+.formulario--pliego input[type="text"], .formulario--pliego select { width: 100%; min-width: 0; padding: .3rem .4rem; font: inherit; font-size: 1rem; }
+.formulario--pliego fieldset { padding: .25rem .5rem .6rem; }
+.formas { display: flex; flex-wrap: wrap; gap: .1rem; margin-bottom: .4rem; }
+.forma { font: inherit; font-size: .8rem; padding: .25rem .3rem; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--tinta); cursor: pointer; }
+.forma[aria-pressed="true"] { border-bottom-color: var(--acento); color: var(--acento); font-weight: 700; }
 .medidas-botones { display: flex; flex-wrap: wrap; gap: .3rem; }
 .medida { font: inherit; font-size: .85rem; padding: .2rem .65rem; border: 1px solid var(--linea); border-radius: 999px; background: #fff; color: var(--tinta); cursor: pointer; }
 .medida:hover { border-color: var(--acento); }
 .medida[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; font-weight: 700; }
 .decoracion-calco { display: block; width: 100%; max-width: 16rem; height: auto; margin: .5rem auto 0; }
+@media (max-width: 51.99rem) { .decoracion-calco { display: none; } }
 .grupo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .6rem; margin-top: .3rem; }
 
 /* Dibujo: hoja clara con sombra y calcos en línea naranja punteada, como en grafipack.ar */
