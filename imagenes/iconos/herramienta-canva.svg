@@ -1,11 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <ellipse cx="60" cy="104" rx="42" ry="6" fill="#333" opacity=".2"/>
-  <rect x="30" y="16" width="60" height="78" rx="3" fill="#fff" stroke="#333" stroke-width="2.2"/>
-  <rect x="38" y="24" width="44" height="62" fill="#f97805" opacity=".18"/>
-  <rect x="38" y="24" width="44" height="62" stroke="#f97805" stroke-width="1.6" stroke-dasharray="4 3"/>
-  <circle cx="60" cy="48" r="11" fill="#f97805" stroke="#333" stroke-width="2"/>
-  <path d="M46 72h28M46 79h18" stroke="#333" stroke-width="2.4"/>
-  <path d="M22 28h-8M22 28v-8M98 28h8M98 28v-8M22 82h-8M22 82v8M98 82h8M98 82v8" stroke="#333" stroke-width="2"/>
-  <circle cx="92" cy="92" r="14" fill="#333"/>
-  <path d="M92 85v12M86 92l6 6 6-6" stroke="#fff" stroke-width="3"/>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: CorelDRAW X8 -->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="147mm" height="156.714mm" version="1.1" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"
+viewBox="0 0 14299 15244"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+ <g id="Capa_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <path fill="#333333" fill-opacity="0.200000" d="M14299 14663c0,-321 -3201,-581 -7150,-581 -3948,0 -7149,260 -7149,581 0,321 3201,581 7149,581 3949,0 7150,-260 7150,-581z"/>
+  <path fill="white" stroke="#333333" stroke-width="308.833" stroke-linecap="round" stroke-linejoin="round" d="M2553 154l9192 0c282,0 511,229 511,511l0 12256c0,282 -229,511 -511,511l-9192 0c-282,0 -510,-229 -510,-511l0 -12256c0,-282 228,-511 510,-511z"/>
+  <polygon fill="#F97805" fill-opacity="0.180392" points="3404,12070 10894,12070 10894,1516 3404,1516 "/>
+  <rect fill="none" stroke="#F97805" stroke-width="102.941" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="340.446200 510.669299" x="3404" y="1516" width="7490" height="10554"/>
+  <circle fill="#F97805" stroke="#333333" stroke-width="137.258" stroke-linecap="round" stroke-linejoin="round" cx="7149" cy="5602" r="1872"/>
+  <path fill="none" stroke="#333333" stroke-width="408.535" stroke-linecap="round" stroke-linejoin="round" d="M4766 9687l4766 0m-4766 1191l3064 0"/>
+  <line fill="none" stroke="#333333" stroke-width="408.535" stroke-linecap="round" stroke-linejoin="round" x1="4766" y1="2415" x2="9532" y2= "2415" />
+  <g id="_3056460277056">
+   <line fill="none" stroke="#333333" stroke-width="137.258" stroke-linecap="round" stroke-linejoin="round" x1="10516" y1="1970" x2="10516" y2= "1262" />
+   <line fill="none" stroke="#333333" stroke-width="137.258" stroke-linecap="round" stroke-linejoin="round" x1="3783" y1="1970" x2="3783" y2= "1262" />
+   <path fill="none" stroke="#333333" stroke-width="137.258" stroke-linecap="round" stroke-linejoin="round" d="M3783 1970l-709 0m7442 0l709 0m-709 9646l0 709m0 -709l709 0m-7442 0l0 709m0 -709l-709 0"/>
+  </g>
+  <g id="_3056460278304">
+   <circle fill="#333333" cx="11916" cy="12452" r="2383"/>
+   <path fill="none" stroke="white" stroke-width="510.669" stroke-linecap="round" stroke-linejoin="round" d="M11916 11260l0 2043m-1022 -851l1022 1021 1021 -1021"/>
+  </g>
+ </g>
 </svg>
