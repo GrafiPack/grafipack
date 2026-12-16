@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 12 640 226" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+<title id="t">De tu diseño al papel</title>
+<desc id="d">Una notebook muestra un diseño, una flecha con la etiqueta PDF lleva a una hoja con marcas de corte, lista para imprimir.</desc>
+<defs><marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect x="20" y="12" width="640" height="226" rx="12" fill="#f5f5f5" stroke="#dcdcdc"/>
+<ellipse cx="150" cy="206" rx="96" ry="7" fill="#333" opacity=".18"/>
+<rect x="68" y="46" width="164" height="108" rx="6" fill="#fff" stroke="#333" stroke-width="2.2"/>
+<path d="M48 162h204l-12 16H60z" fill="#fff" stroke="#333" stroke-width="2.2"/>
+<rect x="96" y="60" width="108" height="80" fill="#f97805" opacity=".18"/>
+<rect x="96" y="60" width="108" height="80" stroke="#f97805" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="150" cy="92" r="17" fill="#f97805" stroke="#333" stroke-width="2"/>
+<path d="M114 120h72M114 129h46" stroke="#333" stroke-width="2.4"/>
+<text x="150" y="230" text-anchor="middle" fill="#555" font-size="12">Tu diseño</text>
+<path d="M262 110h112" stroke="#333" stroke-width="2.2" marker-end="url(#fl)"/>
+<rect x="290" y="92" width="56" height="26" rx="13" fill="#f97805" stroke="#333" stroke-width="1.6"/>
+<text x="318" y="110" text-anchor="middle" fill="#333" font-size="14" font-weight="700">PDF</text>
+<ellipse cx="500" cy="212" rx="86" ry="7" fill="#333" opacity=".18"/>
+<rect x="420" y="26" width="160" height="182" fill="#fff" stroke="#333" stroke-width="2.2"/>
+<rect x="444" y="52" width="112" height="130" fill="#f97805" opacity=".14"/>
+<rect x="444" y="52" width="112" height="130" stroke="#f97805" stroke-width="1.6" stroke-dasharray="4 3"/>
+<circle cx="500" cy="96" r="22" fill="#f97805" stroke="#333" stroke-width="2"/>
+<path d="M462 142h76M462 154h50" stroke="#333" stroke-width="2.4"/>
+<path d="M426 52h12M444 34v12M574 52h-12M556 34v12M426 182h12M444 188v12M574 182h-12M556 188v12" stroke="#333" stroke-width="2"/>
+<text x="500" y="230" text-anchor="middle" fill="#555" font-size="12">Listo para imprimir</text>
+</svg>

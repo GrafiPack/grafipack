@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 238 620 316" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+<title id="t">Pantalla de un editor de diseño, ilustrativa</title>
+<desc id="d">Arriba a la derecha el botón Compartir (1). En el panel Descargar: tipo de archivo PDF (2), impresión, perfil de color CMYK (3) y las opciones Sangrado y marcas de corte y Aplanar el PDF (4). La hoja muestra el sangrado, el borde de corte y el área de seguridad.</desc>
+<rect x="40" y="254" width="600" height="294" rx="10" fill="#fff" stroke="#dcdcdc" stroke-width="1.5"/>
+<path d="M40 264a10 10 0 0 1 10-10h580a10 10 0 0 1 10 10v26H40z" fill="#f5f5f5"/>
+<path d="M40 290h600" stroke="#dcdcdc"/>
+<circle cx="60" cy="272" r="5" fill="#dcdcdc"/><circle cx="76" cy="272" r="5" fill="#dcdcdc"/><circle cx="92" cy="272" r="5" fill="#dcdcdc"/>
+<text x="124" y="277" fill="#555" font-size="12">Archivo</text>
+<text x="182" y="277" fill="#555" font-size="12">Editar</text>
+<rect x="540" y="261" width="84" height="22" rx="5" fill="#333"/>
+<text x="582" y="276" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">Compartir</text>
+<rect x="536" y="257" width="92" height="30" rx="8" stroke="#f97805" stroke-width="2"/>
+<circle cx="634" cy="254" r="12" fill="#f97805"/><text x="634" y="259" text-anchor="middle" fill="#333" font-size="14" font-weight="700">1</text>
+<rect x="40" y="290" width="44" height="258" fill="#fafafa"/>
+<rect x="52" y="304" width="20" height="20" rx="4" fill="#dcdcdc"/><rect x="52" y="334" width="20" height="20" rx="4" fill="#dcdcdc"/><rect x="52" y="364" width="20" height="20" rx="4" fill="#dcdcdc"/>
+<rect x="84" y="290" width="340" height="258" fill="#ececec"/>
+<rect x="124" y="322" width="260" height="190" fill="#fde3df" stroke="#e8756a" stroke-width="1.2" stroke-dasharray="5 3"/>
+<rect x="134" y="332" width="240" height="170" fill="#fff" stroke="#333" stroke-width="2"/>
+<rect x="154" y="352" width="200" height="130" stroke="#4b4fa8" stroke-width="1.4" stroke-dasharray="5 4"/>
+<circle cx="254" cy="402" r="26" fill="#f97805" stroke="#333" stroke-width="2"/>
+<path d="M200 452h108M216 466h76" stroke="#333" stroke-width="2.4"/>
+<rect x="436" y="300" width="196" height="240" rx="8" fill="#fff" stroke="#dcdcdc" stroke-width="1.5"/>
+<text x="452" y="322" fill="#333" font-size="14" font-weight="700">Descargar</text>
+<text x="452" y="344" fill="#555" font-size="11">Tipo de archivo</text>
+<rect x="452" y="350" width="104" height="24" rx="5" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<text x="464" y="366" fill="#333" font-size="12" font-weight="700">PDF</text>
+<circle cx="580" cy="362" r="12" fill="#f97805"/><text x="580" y="367" text-anchor="middle" fill="#333" font-size="14" font-weight="700">2</text>
+<rect x="452" y="384" width="62" height="22" rx="11" fill="#fff" stroke="#dcdcdc"/>
+<text x="483" y="399" text-anchor="middle" fill="#777" font-size="11">Digital</text>
+<rect x="514" y="384" width="80" height="22" rx="11" fill="#333"/>
+<text x="554" y="399" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">Impresión</text>
+<text x="452" y="430" fill="#555" font-size="11">Perfil de color</text>
+<rect x="452" y="436" width="104" height="24" rx="5" fill="#fff" stroke="#333" stroke-width="1.6"/>
+<text x="464" y="452" fill="#333" font-size="12" font-weight="700">CMYK</text>
+<circle cx="580" cy="448" r="12" fill="#f97805"/><text x="580" y="453" text-anchor="middle" fill="#333" font-size="14" font-weight="700">3</text>
+<text x="452" y="486" fill="#333" font-size="11">Sangrado y marcas de corte</text>
+<rect x="592" y="476" width="30" height="14" rx="7" fill="#f97805"/><circle cx="614" cy="483" r="5" fill="#fff"/>
+<text x="452" y="510" fill="#333" font-size="11">Aplanar el PDF</text>
+<rect x="592" y="500" width="30" height="14" rx="7" fill="#f97805"/><circle cx="614" cy="507" r="5" fill="#fff"/>
+<circle cx="426" cy="498" r="12" fill="#f97805"/><text x="426" y="503" text-anchor="middle" fill="#333" font-size="14" font-weight="700">4</text>
+</svg>
