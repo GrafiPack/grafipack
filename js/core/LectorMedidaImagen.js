@@ -25,6 +25,13 @@ export class LectorMedidaImagen {
     return null;
   }
 
+  /** true si el archivo es vectorial (AI, EPS, SVG o PDF): no tiene píxeles propios para medir. */
+  static esVectorial(archivo) {
+    const extension = (archivo.name ?? '').toLowerCase().split('.').pop();
+    const tipos = ['application/pdf', 'application/postscript', 'application/illustrator', 'image/svg+xml'];
+    return ['ai', 'eps', 'svg', 'svgz', 'pdf'].includes(extension) || tipos.includes(archivo.type);
+  }
+
   static async bytes(archivo, desde, largo) {
     return new Uint8Array(await archivo.slice(desde, desde + largo).arrayBuffer());
   }

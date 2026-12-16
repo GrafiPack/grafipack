@@ -27,11 +27,21 @@
     <section id="tamano-impresion" class="bloque">
       <div class="ti-subir">
         <label class="boton ti-boton">Elegir imagen
-          <input class="ti-archivo" type="file" accept="image/*">
+          <input class="ti-archivo" type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.bmp,image/jpeg,image/png,image/webp,image/gif,image/bmp">
         </label>
         <span class="ti-nombre" data-nombre>Todavía no elegiste ninguna imagen</span>
       </div>
+      <p class="ti-nota">Sirve para JPG, PNG, WebP, GIF y BMP. ¿Tu archivo es vectorial (AI, EPS, SVG o PDF)? No hace falta medirlo: se imprime a cualquier tamaño sin perder calidad.</p>
       <p class="aviso ti-error" data-error role="alert"></p>
+
+      <div class="ti-vectorial" data-vectorial hidden>
+        <h2>Es un archivo vectorial</h2>
+        <p>Se puede imprimir a cualquier tamaño sin perder calidad. Si tiene fotos adentro, la calidad depende de esas fotos.</p>
+        <p>Un PDF puede ser un dibujo vectorial o una foto dentro de un PDF, y un lector de PDF común no lo indica: para saberlo hay que abrirlo con Illustrator. Si no estás seguro, mandanos el archivo y lo revisamos.</p>
+        <div class="botones">
+          <a class="boton" href="presupuesto.html">Pedir presupuesto</a>
+        </div>
+      </div>
 
       <div data-contenido hidden>
         <div class="ti-cuerpo">

@@ -30,6 +30,7 @@ export class PantallaTamanoImpresion {
     this.nombre = raiz.querySelector('[data-nombre]');
     this.error = raiz.querySelector('[data-error]');
     this.contenido = raiz.querySelector('[data-contenido]');
+    this.vectorial = raiz.querySelector('[data-vectorial]');
     this.vista = raiz.querySelector('canvas');
     this.textoVista = raiz.querySelector('[data-vista-texto]');
     this.numeroArchivo = 0; // para ignorar vistas previas de archivos anteriores
@@ -49,6 +50,11 @@ export class PantallaTamanoImpresion {
     const archivo = this.entrada.files[0];
     this.limpiar();
     if (!archivo) return;
+    if (LectorMedidaImagen.esVectorial(archivo)) {
+      this.nombre.textContent = archivo.name;
+      this.vectorial.hidden = false;
+      return;
+    }
     if (!archivo.type.startsWith('image/')) {
       this.error.textContent = 'El archivo no es una imagen que el navegador pueda leer (probá con JPG o PNG).';
       return;
@@ -149,6 +155,7 @@ export class PantallaTamanoImpresion {
 
   limpiar() {
     this.numeroArchivo++;
+    this.vectorial.hidden = true;
     this.vista.hidden = true;
     this.textoVista.hidden = false;
     this.textoVista.textContent = 'Preparando la vista previa…';
