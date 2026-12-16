@@ -111,8 +111,6 @@ summary { cursor: pointer; font-weight: 600; }
 #tamano-impresion .ti-vectorial[hidden] { display: none; }
 
 /* Guía de Canva */
-.guia-portada { text-align: center; }
-.guia-portada img { display: block; margin: 0 auto; width: 100%; max-width: 40rem; height: auto; }
 .guia-compartir { display: grid; gap: 1.5rem; align-items: center; margin-top: 1rem; }
 @media (min-width: 52rem) { .guia-compartir { grid-template-columns: 1.3fr 1fr; gap: 2rem; } }
 .guia-figura { margin: 0; }
