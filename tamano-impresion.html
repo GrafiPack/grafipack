@@ -35,19 +35,25 @@
 
       <div data-contenido hidden>
         <div class="ti-cuerpo">
-          <img alt="Vista previa de la imagen elegida">
-          <div data-datos aria-live="polite"></div>
+          <div class="ti-vista" data-vista>
+            <canvas role="img" aria-label="Vista previa de la imagen elegida" hidden></canvas>
+            <p class="ti-vista-texto" data-vista-texto>Preparando la vista previa…</p>
+          </div>
+
+          <div class="ti-resultados">
+            <h2>Hasta qué tamaño se puede imprimir</h2>
+            <p class="ti-datos" data-datos aria-live="polite"></p>
+            <div class="ti-tarjetas" data-calidades></div>
+          </div>
         </div>
 
-        <h2>Hasta qué tamaño se puede imprimir</h2>
-        <p>Según cuántos píxeles tiene tu imagen. Elegí la calidad según para qué la vas a usar.</p>
-        <div class="ti-tarjetas" data-calidades></div>
-
-        <h2>¿Ya sabés qué medida querés?</h2>
-        <label>Ancho que querés imprimir (cm)
-          <input name="ancho-deseado" type="text" inputmode="decimal" placeholder="ej. 50">
-        </label>
-        <div data-respuesta-medida aria-live="polite"></div>
+        <div class="ti-medida-deseada">
+          <h2>¿Ya sabés qué medida querés?</h2>
+          <label>Ancho que querés imprimir (cm)
+            <input name="ancho-deseado" type="text" inputmode="decimal" placeholder="ej. 50">
+          </label>
+          <div data-respuesta-medida aria-live="polite"></div>
+        </div>
       </div>
     </section>
 

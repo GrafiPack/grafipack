@@ -1,4 +1,5 @@
 import { CalculadoraTamanoImpresion } from '../core/CalculadoraTamanoImpresion.js';
+import { LectorMedidaImagen } from '../core/LectorMedidaImagen.js';
 
 const TEXTO_NIVEL = {
   excelente: 'Calidad excelente: se va a ver nítida.',
@@ -17,8 +18,9 @@ function crear(etiqueta, clase, texto) {
 const fmt = (n) => n.toLocaleString('es-AR', { maximumFractionDigits: 1 });
 
 /**
- * Pantalla de "tamaño de impresión". La imagen se abre solo en el navegador
- * (URL temporal local): no se envía a ningún servidor.
+ * Pantalla de "tamaño de impresión". La imagen se abre solo en el navegador:
+ * no se envía a ningún servidor. La medida se lee del encabezado del archivo (al instante)
+ * y la vista previa se arma aparte, en tamaño chico, para que una imagen enorme no cuelgue la página.
  */
 export class PantallaTamanoImpresion {
   constructor(raiz, configuracion) {
@@ -28,7 +30,9 @@ export class PantallaTamanoImpresion {
     this.nombre = raiz.querySelector('[data-nombre]');
     this.error = raiz.querySelector('[data-error]');
     this.contenido = raiz.querySelector('[data-contenido]');
-    this.vista = raiz.querySelector('img');
+    this.vista = raiz.querySelector('canvas');
+    this.textoVista = raiz.querySelector('[data-vista-texto]');
+    this.numeroArchivo = 0; // para ignorar vistas previas de archivos anteriores
     this.datos = raiz.querySelector('[data-datos]');
     this.tarjetas = raiz.querySelector('[data-calidades]');
     this.medida = raiz.querySelector('input[name="ancho-deseado"]');
@@ -50,37 +54,64 @@ export class PantallaTamanoImpresion {
       return;
     }
 
+    const numero = ++this.numeroArchivo;
+    this.nombre.textContent = archivo.name;
+    const medida = (await LectorMedidaImagen.leer(archivo)) ?? (await this.medirAbriendo(archivo));
+    if (numero !== this.numeroArchivo) return; // ya eligió otra imagen
+    if (!medida) {
+      this.nombre.textContent = 'Todavía no elegiste ninguna imagen';
+      this.error.textContent = 'No se pudo leer la imagen. Probá con un JPG o PNG.';
+      return;
+    }
+
+    this.calculadora = new CalculadoraTamanoImpresion({ anchoPx: medida.ancho, altoPx: medida.alto });
+    this.contenido.hidden = false;
+    this.mostrar(medida.ancho, medida.alto);
+    this.dibujarVista(archivo, medida, numero);
+  }
+
+  /** Plan B para formatos que el lector de encabezados no conoce: abre la imagen y mide. */
+  async medirAbriendo(archivo) {
     const url = URL.createObjectURL(archivo);
     try {
-      const imagen = await this.cargar(url);
-      this.calculadora = new CalculadoraTamanoImpresion({ anchoPx: imagen.naturalWidth, altoPx: imagen.naturalHeight });
-      this.vista.src = url;
-      this.nombre.textContent = archivo.name;
-      this.contenido.hidden = false;
-      this.mostrar(imagen);
+      const imagen = await new Promise((resolver, rechazar) => {
+        const i = new Image();
+        i.onload = () => resolver(i);
+        i.onerror = rechazar;
+        i.src = url;
+      });
+      return { ancho: imagen.naturalWidth, alto: imagen.naturalHeight };
     } catch {
+      return null;
+    } finally {
       URL.revokeObjectURL(url);
-      this.error.textContent = 'No se pudo leer la imagen. Probá con un JPG o PNG.';
     }
   }
 
-  cargar(url) {
-    return new Promise((resolver, rechazar) => {
-      const imagen = new Image();
-      imagen.onload = () => resolver(imagen);
-      imagen.onerror = rechazar;
-      imagen.src = url;
-    });
+  /** Vista previa chica: el navegador la reduce al leerla, sin cargar la imagen entera en pantalla. */
+  async dibujarVista(archivo, medida, numero) {
+    const LADO = 480;
+    try {
+      const opciones = medida.ancho >= medida.alto ? { resizeWidth: LADO } : { resizeHeight: LADO };
+      const imagen = await createImageBitmap(archivo, { ...opciones, resizeQuality: 'medium' });
+      if (numero !== this.numeroArchivo) {
+        imagen.close();
+        return;
+      }
+      this.vista.width = imagen.width;
+      this.vista.height = imagen.height;
+      this.vista.getContext('2d').drawImage(imagen, 0, 0);
+      imagen.close();
+      this.vista.hidden = false;
+      this.textoVista.hidden = true;
+    } catch {
+      if (numero === this.numeroArchivo) this.textoVista.textContent = 'No se pudo armar la vista previa, pero la medida está calculada.';
+    }
   }
 
-  mostrar(imagen) {
-    const ancho = imagen.naturalWidth;
-    const alto = imagen.naturalHeight;
-    const forma = ancho > alto ? 'horizontal' : ancho < alto ? 'vertical' : 'cuadrada';
-    this.datos.replaceChildren(
-      crear('p', 'ti-dato', `Tu imagen mide ${ancho.toLocaleString('es-AR')} × ${alto.toLocaleString('es-AR')} píxeles (${forma}).`),
-      crear('p', 'va-ayuda', 'Cuantos más píxeles tiene, más grande se puede imprimir sin que se pixele.')
-    );
+  mostrar(ancho, alto) {
+    const datos = crear('strong', '', `Tu imagen mide ${ancho.toLocaleString('es-AR')} × ${alto.toLocaleString('es-AR')} píxeles.`);
+    this.datos.replaceChildren(datos, ' Cuantos más píxeles tiene, más grande se puede imprimir sin que se pixele.');
 
     this.tarjetas.replaceChildren(
       ...this.calidades.map((calidad) => {
@@ -117,8 +148,10 @@ export class PantallaTamanoImpresion {
   }
 
   limpiar() {
-    if (this.vista.src) URL.revokeObjectURL(this.vista.src);
-    this.vista.removeAttribute('src');
+    this.numeroArchivo++;
+    this.vista.hidden = true;
+    this.textoVista.hidden = false;
+    this.textoVista.textContent = 'Preparando la vista previa…';
     this.contenido.hidden = true;
     this.error.textContent = '';
     this.nombre.textContent = 'Todavía no elegiste ninguna imagen';
