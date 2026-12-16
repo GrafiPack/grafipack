@@ -106,7 +106,6 @@ summary { cursor: pointer; font-weight: 600; }
 @media (min-width: 44rem) { .comparacion > img { width: 60%; } }
 .comparacion h4 { margin: 1.25rem 0 .35rem; padding-top: 1rem; border-top: 1px solid var(--linea); }
 .comparacion img.esquema { display: block; width: 100%; max-width: 40rem; }
-.ti-nota { margin: .75rem 0 0; font-size: .95rem; color: #4a5160; }
 .ti-vectorial { margin-top: 1.5rem; padding: 1.25rem; background: var(--suave); border-radius: var(--radio); }
 #tamano-impresion .ti-vectorial h2 { margin-top: 0; }
 #tamano-impresion .ti-vectorial[hidden] { display: none; }
