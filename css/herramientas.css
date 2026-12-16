@@ -109,3 +109,38 @@ summary { cursor: pointer; font-weight: 600; }
 .ti-vectorial { margin-top: 1.5rem; padding: 1.25rem; background: var(--suave); border-radius: var(--radio); }
 #tamano-impresion .ti-vectorial h2 { margin-top: 0; }
 #tamano-impresion .ti-vectorial[hidden] { display: none; }
+
+/* Guía de Canva */
+.guia-pasos { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.paso { border: 1px solid var(--linea); border-radius: var(--radio); padding: 1rem; background: var(--fondo); display: flex; flex-direction: column; gap: .6rem; }
+.paso p { margin: 0; font-size: .95rem; }
+.paso-num { font-weight: 700; color: var(--acento); }
+.maqueta { background: var(--suave); border: 1px solid var(--linea); border-radius: .6rem; padding: .8rem; min-height: 6.5rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .45rem; font-size: .8rem; }
+.pildora { display: inline-block; padding: .2rem .7rem; border-radius: .4rem; font-weight: 700; }
+.pildora--marca { background: var(--tinta); color: #fff; }
+.pildora--suave { background: #fff; border: 1px solid var(--linea); }
+.pildora--caja { background: #fff; border: 2px solid var(--tinta); min-width: 7rem; display: flex; justify-content: space-between; }
+.segmentado { display: inline-flex; border: 1px solid var(--linea); border-radius: 999px; overflow: hidden; background: #fff; }
+.segmentado span { padding: .2rem .8rem; color: #777; }
+.segmentado .activo { background: var(--tinta); color: #fff; font-weight: 700; }
+.nota-roja { background: #fde0dc; color: #8a1c0f; border-radius: .3rem; padding: .15rem .5rem; font-size: .72rem; }
+.interruptor { display: flex; align-items: center; justify-content: space-between; gap: .6rem; width: 100%; font-weight: 700; }
+.interruptor i { flex: none; width: 2rem; height: 1.1rem; border-radius: 999px; background: var(--acento); position: relative; }
+.interruptor i::after { content: ""; position: absolute; top: .15rem; right: .15rem; width: .8rem; height: .8rem; border-radius: 50%; background: #fff; }
+.guia-definiciones { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-bottom: 1.5rem; }
+.guia-definicion { border-left: 4px solid var(--acento); background: var(--suave); border-radius: 0 var(--radio) var(--radio) 0; padding: .8rem 1rem; }
+.guia-definicion h4 { margin: 0 0 .25rem; }
+.guia-definicion p { margin: 0; font-size: .95rem; }
+.guia-activar { display: grid; gap: 1.5rem; align-items: center; }
+@media (min-width: 48rem) { .guia-activar { grid-template-columns: 1fr 1fr; } }
+.guia-activar img { width: 100%; max-width: 28rem; height: auto; justify-self: center; }
+.menu-canva { background: var(--suave); border: 1px solid var(--linea); border-radius: .6rem; padding: .8rem; font-size: .85rem; margin-bottom: .6rem; }
+.menu-canva-cuerpo { display: flex; gap: .5rem; margin-top: .5rem; flex-wrap: wrap; }
+.menu-canva ul { list-style: none; margin: 0; padding: .3rem; background: #fff; border: 1px solid var(--linea); border-radius: .5rem; }
+.menu-canva li { padding: .25rem .5rem; color: #777; display: flex; justify-content: space-between; gap: .8rem; }
+.menu-canva li.activo { color: var(--tinta); font-weight: 700; }
+.guia-check { background: var(--tinta); color: #fff; border-radius: var(--radio); padding: 1.25rem; display: grid; gap: 1.25rem; }
+@media (min-width: 40rem) { .guia-check { grid-template-columns: 1fr 1fr; } }
+.guia-check h3 { margin: .4rem 0 .25rem; color: var(--acento); font-size: 1rem; }
+.guia-check p { margin: 0; font-size: .95rem; }
+.guia-aviso { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--acento); color: var(--tinta); font-weight: 700; }
