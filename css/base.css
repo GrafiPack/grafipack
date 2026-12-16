@@ -166,6 +166,11 @@ p { margin: 0 0 1rem; }
 details { border-bottom: 1px solid var(--linea); padding: .6rem 0; }
 summary { cursor: pointer; font-weight: 600; }
 details p { margin: .5rem 0 0; }
+details h3 { margin: 1rem 0 0; font-size: 1rem; }
+details ul { margin: .5rem 0 0; padding-left: 1.25rem; }
+details li { margin-top: .35rem; }
+.preguntas-grupo h2 { margin: 2rem 0 .25rem; }
+.preguntas-grupo:first-child h2 { margin-top: 0; }
 
 /* ---------- Formularios ---------- */
 .formulario-presupuesto { display: grid; gap: 1rem; max-width: 36rem; }
@@ -233,3 +238,8 @@ details p { margin: .5rem 0 0; }
 .rejilla-herramientas .tarjeta-producto { text-decoration: none; color: var(--tinta); }
 .rejilla-herramientas .tarjeta-producto:hover { border-color: var(--marca); }
 .titulo-pagina .enlace-flecha { color: #fff; display: inline-block; margin-bottom: .5rem; }
+
+/* Aparición suave al bajar (js/frontend/AparicionAlScroll.js). Solo se oculta si el JS está activo. */
+.aparece { opacity: 0; transform: translateY(14px); transition: opacity .5s ease var(--demora, 0ms), transform .5s ease var(--demora, 0ms); }
+.aparece--visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .aparece { opacity: 1; transform: none; transition: none; } }
