@@ -16,8 +16,10 @@ var CLAVE = 'CAMBIAR-POR-UNA-CLAVE-PROPIA';
 var NOMBRE_HOJA = 'Pedidos';
 var NOMBRE_CARPETA = 'Vendo auto - archivos de corte';
 var ENCABEZADOS = ['Fecha', 'Cliente', 'Teléfono', 'Modelo', 'Tamaño / pack', 'Texto del cartel',
-  'Código de pedido', 'Archivos SVG', 'Pagó', 'Estado'];
+  'Código de pedido', 'Archivos SVG', 'Pagó', 'Estado', 'Ver pedido'];
 var MAX_SVG = 400000; // caracteres por archivo, para no llenar el Drive con basura
+var CARPETA_PADRE = 'Web'; // la carpeta de archivos de corte va dentro de esta
+var URL_TALLER = 'https://grafipack.github.io/grafipack/taller-vendo-auto.html?codigo=';
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -42,7 +44,8 @@ function doPost(e) {
 
     hoja.appendRow([
       new Date(), cortar(d.nombre, 80), cortar(d.telefono, 40), cortar(d.modelo, 80), cortar(d.opcion, 80),
-      cortar(d.texto, 120), String(d.codigo).slice(0, 600), enlaces.join('\n'), '', 'Pendiente'
+      cortar(d.texto, 120), String(d.codigo).slice(0, 600), enlaces.join('\n'), '', 'Pendiente',
+      '=HYPERLINK("' + URL_TALLER + String(d.codigo).replace(/[^A-Za-z0-9_\-]/g, '') + '","Abrir pedido")'
     ]);
     return responder({ ok: true });
   } catch (err) {
@@ -68,12 +71,26 @@ function obtenerHoja() {
     var pago = SpreadsheetApp.newDataValidation().requireValueInList(['Sí', 'No'], true).build();
     hoja.getRange('I2:I2000').setDataValidation(pago);
   }
+  // La planilla ya existía sin la columna "Ver pedido": se agrega el encabezado.
+  if (!hoja.getRange(1, ENCABEZADOS.length).getValue()) {
+    hoja.getRange(1, ENCABEZADOS.length).setValue(ENCABEZADOS[ENCABEZADOS.length - 1]).setFontWeight('bold');
+  }
   return hoja;
 }
 
 function obtenerCarpeta() {
-  var it = DriveApp.getFoldersByName(NOMBRE_CARPETA);
-  return it.hasNext() ? it.next() : DriveApp.createFolder(NOMBRE_CARPETA);
+  var padre = buscarOCrear(DriveApp.getRootFolder(), CARPETA_PADRE);
+  var dentro = padre.getFoldersByName(NOMBRE_CARPETA);
+  if (dentro.hasNext()) return dentro.next();
+  // Si la carpeta estaba suelta en Mi unidad, se mueve adentro de "Web".
+  var suelta = DriveApp.getRootFolder().getFoldersByName(NOMBRE_CARPETA);
+  if (suelta.hasNext()) return suelta.next().moveTo(padre);
+  return padre.createFolder(NOMBRE_CARPETA);
+}
+
+function buscarOCrear(base, nombre) {
+  var it = base.getFoldersByName(nombre);
+  return it.hasNext() ? it.next() : base.createFolder(nombre);
 }
 
 function yaExiste(hoja, codigo) {

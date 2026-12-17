@@ -36,6 +36,13 @@ export class PantallaTaller {
 
     caja.append(etiqueta, boton, this.resultado);
     this.contenedor.replaceChildren(caja);
+
+    // Si se entra desde el enlace de la planilla (taller-vendo-auto.html?codigo=GP-...), se arma solo.
+    const codigo = new URLSearchParams(location.search).get('codigo');
+    if (codigo) {
+      this.entrada.value = codigo;
+      this.#armar();
+    }
   }
 
   async #armar() {
