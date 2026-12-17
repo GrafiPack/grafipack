@@ -210,17 +210,23 @@ export class PantallaVendoAuto {
 
     const botones = crear('div', 'botones-form');
     botones.append(this.botonPago, this.botonWhatsApp);
-    paso.append(this.resumen, importe, this.errores, botones, this.avisoPago, this.avisoVolver, this.avisoWhatsApp);
+    const avisoColor = crear('p', 'va-ayuda', 'El cartel se corta en vinilo blanco. ¿Lo querés en otro color? ');
+    const consultaColor = crear('a', '', 'Consultanos');
+    consultaColor.href = this.mensaje.enlaceConsultaColor();
+    consultaColor.target = '_blank';
+    consultaColor.rel = 'noopener';
+    avisoColor.append(consultaColor);
+
+    paso.append(avisoColor, this.resumen, importe, this.errores, botones, this.avisoPago, this.avisoVolver, this.avisoWhatsApp);
     return paso;
   }
 
-  /** Anota el pedido en la planilla del taller (con sus SVG). Si falla, el cliente ni se entera. */
+  /** Anota el pedido en la planilla del taller Si falla, el cliente ni se entera. */
   async #registrar() {
     if (!this.pedidoActual || !this.registro.activo) return;
     const { pedido, modelo, opcion } = this.pedidoActual;
     try {
-      const archivos = await this.taller.archivosDeCorte(pedido);
-      await this.registro.enviar({ pedido, modelo, opcion, archivos });
+      await this.registro.enviar({ pedido, modelo, opcion });
     } catch (error) {
       console.error(error);
     }
