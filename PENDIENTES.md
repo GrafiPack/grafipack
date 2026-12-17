@@ -32,9 +32,9 @@ Quedaron como estaban; solo se les puso el menú y el pie comunes. Siguen pendie
 ## Vendo auto
 La página `vendo-auto.html` ya funciona: el cliente elige modelo y tamaño, escribe sus datos y ve la vista previa en vivo. Falta:
 - [ ] **Links de Mercado Pago** del mediano, grande y pack: se cargan en `data/precios-vendo-auto.txt` (líneas `pago mediano:`, etc.). Ya están los precios y el link del chico.
-- [ ] **Confirmar el color del vinilo** (hoy blanco). Más adelante se puede sumar la opción de elegir color.
+- [x] **Color del vinilo**: solo se corta en blanco; otros colores se consultan (la página ya lo avisa). Más adelante se puede sumar la opción de elegir color.
 - [ ] **Retiro o envío** del cartel (para avisarle al cliente).
 - [ ] **Página del taller** (no está en el menú): `taller-vendo-auto.html`. Se pega el "Código de pedido" que llega por WhatsApp y se bajan los SVG para el plotter (el pack baja 3 archivos).
-- [ ] Probar un cartel real en el plotter y ajustar si hace falta (en `data/vendo-auto.json` están las cajas de texto de cada modelo).
-- [ ] **Planilla de pedidos**: ya funciona (cuenta grafipack.gestion). Cada pedido se anota solo en la planilla "Pedidos" y los SVG van a la carpeta de Drive "Vendo auto - archivos de corte". Se registra al tocar "Pagar" o "Enviar por WhatsApp"; la columna "Pagó" la completás vos. Hay que borrar las filas de prueba (las que dicen PRUEBA). El texto del programa está en `herramientas/vendo-auto-planilla.gs` y la dirección y la clave en `data/vendo-auto.json` (`planilla`).
+- [x] El archivo de corte ya se probó y funciona. Si hace falta ajustar, las cajas de texto de cada modelo están en `data/vendo-auto.json`.
+- [ ] **Planilla de pedidos**: ya funciona (cuenta grafipack.gestion). Cada pedido se anota solo en la planilla "Pedidos" y el corte se descarga desde el enlace "Ver pedido" (no se guardan archivos en Drive). Se registra al tocar "Pagar" o "Enviar por WhatsApp"; la columna "Pagó" la completás vos. Hay que borrar las filas de prueba (las que dicen PRUEBA). El texto del programa está en `herramientas/vendo-auto-planilla.gs` y la dirección y la clave en `data/vendo-auto.json` (`planilla`).
 - [ ] **Redirección de Mercado Pago**: en cada link de pago (chico, mediano, grande y pack), poner como sitio de redirección `https://grafipack.github.io/grafipack/gracias.html` (sirve para cualquier pago). Si viene de Vendo auto muestra el pedido y el botón de WhatsApp para mandarlo con el comprobante. Ojo: no comprueba el pago, el comprobante lo revisás vos.
