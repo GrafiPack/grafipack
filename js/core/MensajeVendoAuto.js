@@ -31,6 +31,12 @@ export class MensajeVendoAuto {
     return lineas.join('\n');
   }
 
+  /** Enlace para consultar por vinilo de otro color. */
+  enlaceConsultaColor() {
+    const texto = 'Hola Grafipack, quiero consultar por un cartel «Vendo auto» en vinilo de color.';
+    return `https://wa.me/${this.numero}?text=${encodeURIComponent(texto)}`;
+  }
+
   armarEnlace(pedido, datos) {
     return `https://wa.me/${this.numero}?text=${encodeURIComponent(this.armarTexto(pedido, datos))}`;
   }

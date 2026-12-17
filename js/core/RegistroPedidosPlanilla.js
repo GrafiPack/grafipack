@@ -1,6 +1,6 @@
 /**
- * Manda cada pedido de "Vendo auto" a la planilla de Google de Grafipack (y los SVG de corte
- * a una carpeta de Drive). El que recibe es el programa de herramientas/vendo-auto-planilla.gs.
+ * Manda cada pedido de "Vendo auto" a la planilla de Google de Grafipack. No manda archivos:
+ * el corte se genera en el taller con el código de pedido. El que recibe es el programa de herramientas/vendo-auto-planilla.gs.
  * Si falta la dirección, no hace nada. Un fallo nunca debe frenar al cliente. No toca la pantalla.
  */
 export class RegistroPedidosPlanilla {
@@ -15,10 +15,10 @@ export class RegistroPedidosPlanilla {
   }
 
   /**
-   * @param {{pedido:object, modelo:object, opcion:object, archivos:Array<{nombre:string,svg:string}>}} datos
+   * @param {{pedido:object, modelo:object, opcion:object}} datos
    * @returns {Promise<boolean>} true si se pudo mandar
    */
-  async enviar({ pedido, modelo, opcion, archivos }) {
+  async enviar({ pedido, modelo, opcion }) {
     if (!this.activo) return false;
     const cuerpo = {
       clave: this.clave,
@@ -27,8 +27,7 @@ export class RegistroPedidosPlanilla {
       telefono: [pedido.codigo, pedido.telefono].filter(Boolean).join(' '),
       modelo: modelo.nombre,
       opcion: `${opcion.nombre} (${opcion.detalle})`,
-      texto: pedido.linea,
-      archivos
+      texto: pedido.linea
     };
     try {
       // text/plain evita la consulta previa que Google no acepta; la respuesta no se puede leer (no-cors).
