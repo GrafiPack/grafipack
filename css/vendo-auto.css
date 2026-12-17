@@ -72,3 +72,7 @@
 .va-opcion--texto { grid-template-columns: 5.5rem 1fr auto; align-items: center; column-gap: .6rem; padding: .45rem .75rem; }
 .va-opcion--texto .va-opcion-detalle { color: #4a5160; font-size: .9rem; }
 .va-opcion--texto .va-precio { font-weight: 700; white-space: nowrap; }
+
+/* Pack: varias piezas en un solo archivo, la vista ocupa todo el ancho */
+@media (min-width: 40rem) { .taller-ficha--ancha { grid-template-columns: 1fr; } }
+.taller-ficha .va-vista--conjunto { background: #f2f3f4; padding: .75rem; }

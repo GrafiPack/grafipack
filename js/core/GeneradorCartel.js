@@ -67,6 +67,50 @@ export class GeneradorCartel {
     );
   }
 
+  /** Una pieza lista para cortar: un grupo escalado a milímetros (sin el <svg> de afuera). */
+  #grupoCorte(datos, medida) {
+    const { ancho, alto } = this.plantilla;
+    const sx = medida.anchoMm / ancho;
+    const sy = medida.altoMm / alto;
+    return (
+      `<g transform="scale(${sx.toFixed(6)} ${sy.toFixed(6)})">\n` +
+      `<path fill="#000000" stroke="none" fill-rule="evenodd" d="${this.ruta(datos)}"/>\n` +
+      `</g>\n`
+    );
+  }
+
+  /**
+   * Varias piezas en UN solo SVG, en fila y con un espacio entre ellas (todas alineadas arriba).
+   * Una pieza con giro 90 queda de pie, leyéndose de abajo hacia arriba (como en el pack).
+   * @param {object} datos
+   * @param {Array<{anchoMm:number, altoMm:number, giro?:number}>} piezas
+   * @param {number} separacionMm
+   */
+  svgConjunto(datos, piezas, separacionMm = 10) {
+    let x = 0;
+    let altoTotal = 0;
+    const grupos = piezas.map((pieza) => {
+      const girada = (pieza.giro ?? 0) === 90;
+      const ancho = girada ? pieza.altoMm : pieza.anchoMm;
+      const alto = girada ? pieza.anchoMm : pieza.altoMm;
+      // Girar 90° a la izquierda: el borde de arriba pasa a la izquierda y el de la izquierda queda abajo.
+      const lugar = girada
+        ? `translate(${x} 0) translate(0 ${pieza.anchoMm}) rotate(-90)`
+        : `translate(${x} 0)`;
+      const grupo = `<g transform="${lugar}">\n${this.#grupoCorte(datos, pieza)}</g>\n`;
+      x += ancho + separacionMm;
+      altoTotal = Math.max(altoTotal, alto);
+      return grupo;
+    });
+    const anchoTotal = x - separacionMm;
+    return (
+      `<?xml version="1.0" encoding="UTF-8"?>\n` +
+      `<svg ${XMLNS} width="${anchoTotal}mm" height="${altoTotal}mm" viewBox="0 0 ${anchoTotal} ${altoTotal}">\n` +
+      grupos.join('') +
+      `</svg>\n`
+    );
+  }
+
   /**
    * SVG para cortar en el plotter: medidas reales en milímetros, un solo color, sin contorno.
    * @param {object} datos

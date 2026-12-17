@@ -29,13 +29,20 @@ export class TallerCarteles {
   }
 
   /**
-   * Un archivo SVG de corte por cada pieza de la opción (un pack da varios).
+   * Un archivo SVG de corte por opción: una pieza sola, o todas las piezas de un pack juntas en un único archivo.
    * @param {import('./PedidoVendoAuto.js').PedidoVendoAuto} pedido
    * @returns {Promise<Array<{nombre:string, svg:string}>>}
    */
   async archivosDeCorte(pedido) {
     const generador = await this.generador(pedido.modeloId);
     const piezas = this.catalogo.piezasDe(pedido.opcionId);
+    // Un pack va todo junto en UN solo archivo.
+    if (piezas.length > 1) {
+      return [{
+        nombre: `vendo-auto_${pedido.modeloId}_${pedido.opcionId}.svg`,
+        svg: generador.svgConjunto(pedido.datosCartel, piezas)
+      }];
+    }
     return piezas.map((medida, i) => ({
       nombre: `vendo-auto_${pedido.modeloId}_${medida.id}_${i + 1}-de-${piezas.length}.svg`,
       svg: generador.svgCorte(pedido.datosCartel, medida)

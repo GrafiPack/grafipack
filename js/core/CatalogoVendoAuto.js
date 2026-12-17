@@ -31,10 +31,17 @@ export class CatalogoVendoAuto {
   medida(id) { return this.medidas.find((m) => m.id === id) ?? null; }
   opcion(id) { return this.opciones.find((o) => o.id === id) ?? null; }
 
-  /** Medidas (objetos) de cada pieza de una opción. Un pack devuelve varias. */
+  /**
+   * Medidas (objetos) de cada pieza de una opción. Un pack devuelve varias.
+   * Una pieza puede venir como "id" o como { id, giro }: giro = grados que se gira en el conjunto (90 = de pie).
+   */
   piezasDe(opcionId) {
     const opcion = this.opcion(opcionId);
-    return opcion ? opcion.piezas.map((id) => this.medida(id)) : [];
+    if (!opcion) return [];
+    return opcion.piezas.map((p) => {
+      const { id, giro = 0 } = typeof p === 'string' ? { id: p } : p;
+      return { ...this.medida(id), giro };
+    });
   }
 
   /** Precio como texto ("$ 12.000") o null si todavía no está cargado. */

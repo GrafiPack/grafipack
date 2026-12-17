@@ -8,13 +8,14 @@
   "medidas": [
     { "id": "chico", "nombre": "Chico", "texto": "19 × 12 cm", "anchoMm": 190, "altoMm": 120 },
     { "id": "mediano", "nombre": "Mediano", "texto": "25 × 16 cm", "anchoMm": 250, "altoMm": 160 },
+    { "id": "chica", "nombre": "Chica", "texto": "16 × 10 cm", "anchoMm": 160, "altoMm": 100 },
     { "id": "grande", "nombre": "Grande", "texto": "29 × 19 cm", "anchoMm": 290, "altoMm": 190 }
   ],
   "opciones": [
     { "id": "chico", "nombre": "Chico", "detalle": "19 × 12 cm", "piezas": ["chico"] },
     { "id": "mediano", "nombre": "Mediano", "detalle": "25 × 16 cm", "piezas": ["mediano"] },
     { "id": "grande", "nombre": "Grande", "detalle": "29 × 19 cm", "piezas": ["grande"] },
-    { "id": "pack", "nombre": "Pack", "detalle": "2 chicos + 1 mediano", "piezas": ["chico", "chico", "mediano"] }
+    { "id": "pack", "nombre": "Pack", "detalle": "1 de 25 × 16 cm + 2 de 16 × 10 cm", "piezas": ["mediano", { "id": "chica", "giro": 90 }, { "id": "chica", "giro": 90 }] }
   ],
   "modelos": [
     {

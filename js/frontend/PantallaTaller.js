@@ -96,13 +96,19 @@ export class PantallaTaller {
         descargas.append(enlace);
       }
 
+      // Pack (varias piezas en un archivo): se muestra el archivo tal cual saldrá. Si no, el cartel solo.
+      const conjunto = this.catalogo.piezasDe(pedido.opcionId).length > 1;
       const vista = crear('div', 'va-vista');
-      vista.innerHTML = generador.vistaPrevia(pedido.datosCartel, { color: this.catalogo.colorVinilo.valor });
+      vista.innerHTML = conjunto
+        ? archivos[0].svg.replace(/^<\?xml[^>]*\?>\s*/, '').replace(/ (width|height)="[^"]*mm"/g, '')
+        : generador.vistaPrevia(pedido.datosCartel, { color: this.catalogo.colorVinilo.valor });
+
 
       const izquierda = crear('div', 'taller-izquierda');
       izquierda.append(datos, descargas);
       const ficha = crear('div', 'taller-ficha');
       ficha.append(izquierda, vista);
+      ficha.classList.toggle('taller-ficha--ancha', conjunto);
       this.resultado.replaceChildren(ficha);
     } catch (error) {
       console.error(error);
