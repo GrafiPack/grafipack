@@ -7,9 +7,17 @@ function crear(etiqueta, clase, texto) {
   return el;
 }
 
+/** Una línea de datos: "Modelo: Vendo". */
+function linea(rotulo, valor) {
+  const p = crear('p', 'taller-linea');
+  p.append(crear('strong', '', `${rotulo}: `), document.createTextNode(valor));
+  return p;
+}
+
 /**
  * Página del taller (no está en el menú): se pega el código de pedido del WhatsApp
- * y se descargan los SVG listos para cortar. Solo maneja la pantalla.
+ * (o se entra desde el enlace de la planilla) y se descargan los SVG listos para cortar.
+ * Solo maneja la pantalla.
  */
 export class PantallaTaller {
   /** @param {{contenedor:HTMLElement, catalogo:object, taller:object}} partes */
@@ -21,20 +29,30 @@ export class PantallaTaller {
 
   iniciar() {
     const caja = crear('div', 'taller-caja');
-    const etiqueta = crear('label', 'campo');
-    etiqueta.append(crear('span', '', 'Código de pedido (lo copiás del WhatsApp del cliente)'));
-    this.entrada = document.createElement('textarea');
-    this.entrada.placeholder = 'GP-…';
+
+    // Código en una sola línea, con el botón al lado.
+    const fila = crear('div', 'taller-fila');
+    const etiqueta = crear('label', 'campo taller-codigo');
+    etiqueta.append(crear('span', '', 'Código de pedido'));
+    this.entrada = document.createElement('input');
+    this.entrada.type = 'text';
+    this.entrada.placeholder = 'Pegá acá el código (GP-…)';
     this.entrada.spellcheck = false;
+    this.entrada.autocomplete = 'off';
+    this.entrada.addEventListener('keydown', (e) => { if (e.key === 'Enter') this.#armar(); });
+    // Al pegar, se arma solo.
+    this.entrada.addEventListener('paste', () => setTimeout(() => this.#armar(), 0));
     etiqueta.append(this.entrada);
 
-    const boton = crear('button', 'boton', 'Armar archivos de corte');
+    const boton = crear('button', 'boton taller-boton', 'Armar archivos');
     boton.type = 'button';
     boton.addEventListener('click', () => this.#armar());
+    fila.append(etiqueta, boton);
+
     this.resultado = crear('div', 'taller-resultado');
     this.resultado.setAttribute('aria-live', 'polite');
 
-    caja.append(etiqueta, boton, this.resultado);
+    caja.append(fila, this.resultado);
     this.contenedor.replaceChildren(caja);
 
     // Si se entra desde el enlace de la planilla (taller-vendo-auto.html?codigo=GP-...), se arma solo.
@@ -46,6 +64,7 @@ export class PantallaTaller {
   }
 
   async #armar() {
+    if (!this.entrada.value.trim()) return;
     const pedido = PedidoVendoAuto.decodificar(this.entrada.value);
     const modelo = pedido && this.catalogo.modelo(pedido.modeloId);
     const opcion = pedido && this.catalogo.opcion(pedido.opcionId);
@@ -59,28 +78,32 @@ export class PantallaTaller {
       const generador = await this.taller.generador(pedido.modeloId);
       const archivos = await this.taller.archivosDeCorte(pedido);
 
-      const datos = crear('dl', 'taller-datos');
       const telefono = modelo.codigo ? `${pedido.codigo} ${pedido.telefono}` : pedido.telefono;
-      for (const [rotulo, valor] of [
-        ['Modelo', modelo.nombre],
-        ['Tamaño', `${opcion.nombre} (${opcion.detalle})`],
-        ['Texto', pedido.linea || '(sin texto)'],
-        ['Teléfono', telefono]
-      ]) {
-        datos.append(crear('dt', '', rotulo), crear('dd', '', valor));
+      const datos = crear('div', 'taller-datos');
+      datos.append(
+        linea('Modelo', modelo.nombre),
+        linea(opcion.id === 'pack' ? 'Pack' : 'Tamaño', opcion.detalle),
+        linea('Texto', pedido.linea || '(sin texto)'),
+        linea('Teléfono', telefono)
+      );
+
+      const descargas = crear('div', 'taller-archivos');
+      for (const archivo of archivos) {
+        const enlace = crear('a', 'boton boton--chico', archivos.length > 1 ? `Descargar ${archivo.nombre}` : 'Descargar SVG');
+        enlace.href = URL.createObjectURL(new Blob([archivo.svg], { type: 'image/svg+xml' }));
+        enlace.download = archivo.nombre;
+        enlace.title = archivo.nombre;
+        descargas.append(enlace);
       }
 
       const vista = crear('div', 'va-vista');
       vista.innerHTML = generador.vistaPrevia(pedido.datosCartel, { color: this.catalogo.colorVinilo.valor });
 
-      const descargas = crear('div', 'taller-archivos');
-      for (const archivo of archivos) {
-        const enlace = crear('a', 'boton boton--chico', `Descargar ${archivo.nombre}`);
-        enlace.href = URL.createObjectURL(new Blob([archivo.svg], { type: 'image/svg+xml' }));
-        enlace.download = archivo.nombre;
-        descargas.append(enlace);
-      }
-      this.resultado.replaceChildren(datos, vista, descargas);
+      const izquierda = crear('div', 'taller-izquierda');
+      izquierda.append(datos, descargas);
+      const ficha = crear('div', 'taller-ficha');
+      ficha.append(izquierda, vista);
+      this.resultado.replaceChildren(ficha);
     } catch (error) {
       console.error(error);
       this.resultado.replaceChildren(crear('p', 'aviso', 'No se pudieron armar los archivos. Probá recargar la página.'));

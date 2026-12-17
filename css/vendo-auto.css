@@ -50,11 +50,17 @@
 .va-boton-pago--apagado { opacity: .5; cursor: not-allowed; }
 
 /* Página del taller */
-.taller-caja { display: grid; gap: .75rem; max-width: 40rem; }
-.taller-caja textarea { min-height: 5rem; font-family: monospace; }
-.taller-datos { background: var(--suave); border-radius: var(--radio); padding: .75rem 1rem; margin: 0; }
-.taller-datos dt { font-weight: 700; }
-.taller-datos dd { margin: 0 0 .5rem; }
+.taller-caja { display: grid; gap: .9rem; max-width: 52rem; }
+.taller-fila { display: flex; gap: .6rem; align-items: flex-end; }
+.taller-codigo { flex: 1; min-width: 0; margin: 0; }
+.taller-codigo input { width: 100%; font-family: monospace; font-size: 1rem; text-overflow: ellipsis; }
+.taller-boton { white-space: nowrap; }
+@media (max-width: 30rem) { .taller-fila { flex-wrap: wrap; } .taller-boton { width: 100%; } }
+.taller-ficha { display: grid; gap: 1rem; align-items: start; }
+@media (min-width: 40rem) { .taller-ficha { grid-template-columns: 1fr minmax(0, 20rem); } }
+.taller-izquierda { display: grid; gap: .75rem; align-content: start; }
+.taller-datos { background: var(--suave); border-radius: var(--radio); padding: .6rem 1rem; }
+.taller-linea { margin: .25rem 0; }
 .taller-archivos { display: flex; flex-wrap: wrap; gap: .6rem; }
 
 .va-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
