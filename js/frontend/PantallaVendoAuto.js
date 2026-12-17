@@ -1,3 +1,4 @@
+import { RegistroPedidosPlanilla } from '../core/RegistroPedidosPlanilla.js';
 import { PedidoVendoAuto } from '../core/PedidoVendoAuto.js';
 import { MensajeVendoAuto } from '../core/MensajeVendoAuto.js';
 import { AlmacenLocal } from '../core/AlmacenLocal.js';
@@ -27,6 +28,8 @@ export class PantallaVendoAuto {
     this.catalogo = catalogo;
     this.taller = taller;
     this.mensaje = new MensajeVendoAuto(numeroWhatsApp);
+    this.registro = new RegistroPedidosPlanilla(catalogo.planilla);
+    this.pedidoActual = null;
     this.almacen = new AlmacenLocal(CLAVE_PEDIDO_VENDO_AUTO);
     this.pedidoParaGuardar = null;
     this.pagoTocado = false;
@@ -177,6 +180,7 @@ export class PantallaVendoAuto {
     this.botonPago.addEventListener('click', () => {
       if (!this.botonPago.href) return;
       if (this.pedidoParaGuardar) this.almacen.guardar([this.pedidoParaGuardar]);
+      this.#registrar();
       this.pagoTocado = true;
       this.#alCambiar();
     });
@@ -185,6 +189,7 @@ export class PantallaVendoAuto {
     this.botonWhatsApp = crear('a', 'boton boton--whatsapp', 'Enviar mi pedido por WhatsApp');
     this.botonWhatsApp.target = '_blank';
     this.botonWhatsApp.rel = 'noopener';
+    this.botonWhatsApp.addEventListener('click', () => { if (this.botonWhatsApp.href) this.#registrar(); });
 
     // Importe grande con botón para copiarlo (por si Mercado Pago pide escribir el monto).
     const importe = crear('div', 'va-importe');
@@ -207,6 +212,18 @@ export class PantallaVendoAuto {
     botones.append(this.botonPago, this.botonWhatsApp);
     paso.append(this.resumen, importe, this.errores, botones, this.avisoPago, this.avisoVolver, this.avisoWhatsApp);
     return paso;
+  }
+
+  /** Anota el pedido en la planilla del taller (con sus SVG). Si falla, el cliente ni se entera. */
+  async #registrar() {
+    if (!this.pedidoActual || !this.registro.activo) return;
+    const { pedido, modelo, opcion } = this.pedidoActual;
+    try {
+      const archivos = await this.taller.archivosDeCorte(pedido);
+      await this.registro.enviar({ pedido, modelo, opcion, archivos });
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   async #copiarImporte() {
@@ -301,6 +318,7 @@ export class PantallaVendoAuto {
     }
     this.botonPago.classList.toggle('va-boton-pago--apagado', !puedePagar);
 
+    this.pedidoActual = valido ? { pedido, modelo, opcion } : null;
     const datosMensaje = { modelo, opcion, precio: this.catalogo.precioTexto(opcion.id) };
     this.pedidoParaGuardar = valido ? { codigo: pedido.codificar(), nombre: pedido.nombre, guardadoEn: Date.now() } : null;
     // WhatsApp se habilita después de tocar «Pagar». Si ese tamaño todavía no tiene link de pago,

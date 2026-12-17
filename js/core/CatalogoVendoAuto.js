@@ -24,6 +24,8 @@ export class CatalogoVendoAuto {
   get modelos() { return this.datos.modelos; }
   get medidas() { return this.datos.medidas; }
   get opciones() { return this.datos.opciones; }
+  /** Dónde se anotan los pedidos (url y clave); null si no está configurado. */
+  get planilla() { return this.datos.planilla ?? null; }
 
   modelo(id) { return this.modelos.find((m) => m.id === id) ?? null; }
   medida(id) { return this.medidas.find((m) => m.id === id) ?? null; }

@@ -1,6 +1,7 @@
 {
   "_nota": "Datos de la sección Vendo auto. Los precios y los links de Mercado Pago NO van acá: están en data/precios-vendo-auto.txt. Las cajas (x, y, ancho, alto) están en las unidades del SVG de cada modelo.",
   "fuente": "fuentes/ArchivoBlack-Regular.ttf",
+  "planilla": { "url": "https://script.google.com/macros/s/AKfycbx9pcYPdja3Zw7G0kGE_DF8PI54d5E8xQkmTwpWAW_NCfd0d0ETC6DnbtZmfh2AkU3h/exec", "clave": "gp0ygsno1w3rcua8iqm6954t" },
   "colorVinilo": { "nombre": "Blanco", "valor": "#ffffff" },
   "limites": { "linea": 30, "codigo": 4, "telefono": 12 },
   "escena": { "imagen": "imagenes/fondo/luneta.jpg", "ancho": 760, "alto": 758, "centroX": 500, "centroY": 350, "anchoCalco": 330, "inclinacion": 0 },
