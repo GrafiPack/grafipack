@@ -2,10 +2,9 @@ import { CalculadoraTamanoImpresion } from '../core/CalculadoraTamanoImpresion.j
 import { LectorMedidaImagen } from '../core/LectorMedidaImagen.js';
 
 const TEXTO_NIVEL = {
-  excelente: 'Calidad excelente: se va a ver nítida.',
-  buena: 'Buena calidad: se ve bien, ideal si se mira desde cierta distancia.',
-  regular: 'Calidad justa: de cerca se puede notar que está pixelada. Mejor si se mira de lejos.',
-  baja: 'Calidad baja: se va a ver pixelada. Conviene una imagen más grande o una medida menor.'
+  buena: 'Se va a ver bien para este uso.',
+  regular: 'Calidad justa para este uso: de cerca se puede notar. Mejor si se mira de lejos.',
+  baja: 'Se va a ver pixelada. Conviene una imagen más grande o una medida menor.'
 };
 
 function crear(etiqueta, clase, texto) {
@@ -35,19 +34,42 @@ export class PantallaTamanoImpresion {
     this.textoVista = raiz.querySelector('[data-vista-texto]');
     this.numeroArchivo = 0; // para ignorar vistas previas de archivos anteriores
     this.datos = raiz.querySelector('[data-datos]');
-    this.tarjetas = raiz.querySelector('[data-calidades]');
+    this.usos = raiz.querySelector('[data-usos]');
+    this.resultadoUso = raiz.querySelector('[data-resultado-uso]');
+    this.cajaMedida = raiz.querySelector('[data-medida-deseada]');
+    this.zonaSubir = raiz.querySelector('.ti-subir');
+    this.usoElegido = null;
     this.medida = raiz.querySelector('input[name="ancho-deseado"]');
     this.respuestaMedida = raiz.querySelector('[data-respuesta-medida]');
     this.calculadora = null;
   }
 
   iniciar() {
-    this.entrada.addEventListener('change', () => this.alElegirArchivo());
+    this.entrada.addEventListener('change', () => this.procesar(this.entrada.files[0]));
     this.medida.addEventListener('input', () => this.mostrarMedidaDeseada());
+
+    // Arrastrar la imagen sobre la zona de carga.
+    for (const evento of ['dragenter', 'dragover']) {
+      this.zonaSubir.addEventListener(evento, (e) => {
+        e.preventDefault();
+        this.zonaSubir.classList.add('ti-arrastrando');
+      });
+    }
+    this.zonaSubir.addEventListener('dragleave', () => this.zonaSubir.classList.remove('ti-arrastrando'));
+    this.zonaSubir.addEventListener('drop', (e) => {
+      e.preventDefault();
+      this.zonaSubir.classList.remove('ti-arrastrando');
+      this.procesar(e.dataTransfer?.files?.[0]);
+    });
+
+    // Pegar una imagen copiada (Ctrl+V), por ejemplo una captura.
+    document.addEventListener('paste', (e) => {
+      const archivo = [...(e.clipboardData?.files ?? [])].find((a) => a.type.startsWith('image/'));
+      if (archivo) this.procesar(archivo);
+    });
   }
 
-  async alElegirArchivo() {
-    const archivo = this.entrada.files[0];
+  async procesar(archivo) {
     this.limpiar();
     if (!archivo) return;
     if (LectorMedidaImagen.esVectorial(archivo)) {
@@ -117,25 +139,46 @@ export class PantallaTamanoImpresion {
 
   mostrar(ancho, alto) {
     const datos = crear('strong', '', `Tu imagen mide ${ancho.toLocaleString('es-AR')} × ${alto.toLocaleString('es-AR')} píxeles.`);
-    this.datos.replaceChildren(datos, ' Cuantos más píxeles tiene, más grande se puede imprimir sin que se pixele.');
+    this.datos.replaceChildren(datos, ' Elegí qué vas a imprimir y te decimos hasta qué medida se ve bien.');
 
-    this.tarjetas.replaceChildren(
+    this.usos.replaceChildren(
       ...this.calidades.map((calidad) => {
-        const m = this.calculadora.medidaMaxima(calidad.dpi);
-        const tarjeta = crear('div', 'ti-tarjeta');
-        tarjeta.append(
-          crear('h3', '', `${calidad.nombre} · ${calidad.dpi} dpi`),
-          crear('p', 'ti-uso', calidad.uso),
-          crear('p', 'ti-medida', `${fmt(m.ancho)} × ${fmt(m.alto)} cm`),
-          crear('p', 'ti-detalle', `Ancho máximo: ${fmt(m.ancho)} cm · Alto máximo: ${fmt(m.alto)} cm`)
-        );
-        return tarjeta;
+        const boton = crear('button', 'ti-uso-boton', calidad.nombre);
+        boton.type = 'button';
+        boton.setAttribute('aria-pressed', 'false');
+        boton.addEventListener('click', () => this.elegirUso(calidad));
+        return boton;
       })
     );
+    this.resultadoUso.replaceChildren();
+    this.cajaMedida.hidden = true;
+  }
+
+  /** Muestra la medida máxima para el tipo de impresión elegido. */
+  elegirUso(calidad) {
+    this.usoElegido = calidad;
+    this.usos.querySelectorAll('button').forEach((b, i) => {
+      b.setAttribute('aria-pressed', String(this.calidades[i] === calidad));
+    });
+
+    const m = this.calculadora.medidaMaxima(calidad.dpi);
+    const tarjeta = crear('div', 'ti-tarjeta');
+    tarjeta.append(
+      crear('h3', '', calidad.nombre),
+      crear('p', 'ti-uso', calidad.uso),
+      crear('p', 'ti-medida', `${fmt(m.ancho)} × ${fmt(m.alto)} cm`),
+      crear('p', 'ti-detalle', `Medida máxima recomendada, a ${calidad.dpi} dpi.`)
+    );
+    if (calidad.dpiMinimo) {
+      const l = this.calculadora.medidaMaxima(calidad.dpiMinimo);
+      tarjeta.append(crear('p', 'ti-detalle', `Si se mira de bastante lejos, hasta ${fmt(l.ancho)} × ${fmt(l.alto)} cm (a ${calidad.dpiMinimo} dpi).`));
+    }
+    this.resultadoUso.replaceChildren(tarjeta);
+    this.cajaMedida.hidden = false;
     this.mostrarMedidaDeseada();
   }
 
-  /** "¿Y si la quiero de tal ancho?": dice cuánto mide de alto y qué calidad queda. */
+  /** "¿Y si la quiero de tal ancho?": dice cuánto mide de alto y qué calidad queda para el uso elegido. */
   mostrarMedidaDeseada() {
     const texto = this.medida.value.replace(',', '.').trim();
     const anchoCm = Number(texto);
@@ -146,7 +189,7 @@ export class PantallaTamanoImpresion {
       );
       return;
     }
-    const nivel = CalculadoraTamanoImpresion.valorar(r.dpi);
+    const nivel = CalculadoraTamanoImpresion.valorarPara(r.dpi, this.usoElegido);
     this.respuestaMedida.replaceChildren(
       crear('p', 'ti-dato', `A ${fmt(r.ancho)} cm de ancho, el alto es de ${fmt(r.alto)} cm.`),
       crear('p', `ti-nivel ti-nivel--${nivel}`, `${TEXTO_NIVEL[nivel]} (${Math.round(r.dpi)} dpi)`)
@@ -164,5 +207,6 @@ export class PantallaTamanoImpresion {
     this.nombre.textContent = 'Todavía no elegiste ninguna imagen';
     this.medida.value = '';
     this.calculadora = null;
+    this.usoElegido = null;
   }
 }
