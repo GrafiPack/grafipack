@@ -29,11 +29,15 @@ export class CalculadoraTamanoImpresion {
     return { dpi, ancho: anchoCm, alto: anchoCm * (this.altoPx / this.anchoPx) };
   }
 
-  /** Valoración de una calidad: nivel ('excelente', 'buena', 'regular', 'baja') según los dpi. */
-  static valorar(dpi) {
-    if (dpi >= 250) return 'excelente';
-    if (dpi >= 150) return 'buena';
-    if (dpi >= 100) return 'regular';
+  /**
+   * Valoración de los dpi que quedan para un tipo de impresión: 'buena' si llega a la calidad
+   * del tipo, 'regular' si llega al mínimo (`dpiMinimo`, o tres cuartos de la calidad si no tiene)
+   * y 'baja' si no llega.
+   */
+  static valorarPara(dpiReal, { dpi, dpiMinimo }) {
+    const minimo = dpiMinimo ?? dpi * 0.75;
+    if (dpiReal >= dpi) return 'buena';
+    if (dpiReal >= minimo) return 'regular';
     return 'baja';
   }
 }
