@@ -56,8 +56,13 @@ svg .pieza { fill: #fff; stroke: var(--acento); stroke-width: 1.2; stroke-dashar
 .ti-datos { margin: .25rem 0 1rem; }
 .ti-medida-deseada { margin-top: 1.5rem; padding: 1.25rem; background: var(--suave); border-radius: var(--radio); }
 .ti-dato { font-weight: 700; margin: 0 0 .25rem; }
-.ti-tarjetas { display: grid; gap: 1rem; }
-@media (min-width: 40rem) { .ti-tarjetas { grid-template-columns: repeat(2, 1fr); } }
+.ti-usos { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.ti-uso-boton { font: inherit; padding: .5rem .9rem; border: 1px solid var(--linea); border-radius: 999px; background: var(--fondo); color: var(--tinta); cursor: pointer; }
+.ti-uso-boton:hover { border-color: var(--acento); }
+.ti-uso-boton[aria-pressed="true"] { border-color: var(--acento); background: #fff1e4; font-weight: 700; }
+.ti-uso-boton:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.ti-ayuda { font-size: .9rem; color: #4a5160; }
+.ti-subir.ti-arrastrando { border-color: var(--acento); background: #fff1e4; }
 .ti-tarjeta { border: 1px solid var(--linea); border-radius: var(--radio); padding: 1rem; background: var(--fondo); }
 .ti-tarjeta h3 { margin: 0 0 .25rem; }
 .ti-uso { font-size: .95rem; margin: 0 0 .5rem; }
