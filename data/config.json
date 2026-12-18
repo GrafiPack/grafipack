@@ -88,8 +88,10 @@
   },
   "tamanoImpresion": {
     "calidades": [
-      { "dpi": 300, "nombre": "Calidad máxima", "uso": "Para cosas que se miran de cerca: stickers, folletos, etiquetas, tarjetas." },
-      { "dpi": 150, "nombre": "Calidad para gran formato", "uso": "Para carteles, lonas y vinilos que se miran desde lejos: se ve bien a distancia." }
+      { "dpi": 300, "nombre": "Tarjetas y folletos", "uso": "Para cosas que se miran de cerca: tarjetas, folletos, etiquetas y stickers." },
+      { "dpi": 200, "nombre": "Afiches", "uso": "Para afiches y carteles que se miran a un par de metros." },
+      { "dpi": 150, "nombre": "Gigantografías", "uso": "Para carteles y vinilos grandes que se miran desde lejos." },
+      { "dpi": 100, "dpiMinimo": 72, "nombre": "Lonas de calle", "uso": "Para lonas y carteles de calle que se miran desde varios metros." }
     ]
   },
   "preguntasFrecuentes": [
