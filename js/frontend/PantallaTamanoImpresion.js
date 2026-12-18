@@ -138,8 +138,7 @@ export class PantallaTamanoImpresion {
   }
 
   mostrar(ancho, alto) {
-    const datos = crear('strong', '', `Tu imagen mide ${ancho.toLocaleString('es-AR')} × ${alto.toLocaleString('es-AR')} píxeles.`);
-    this.datos.replaceChildren(datos, ' Elegí qué vas a imprimir y te decimos hasta qué medida se ve bien.');
+    this.datos.textContent = 'Elegí el tipo de impresión y te decimos hasta qué medida se ve bien.';
 
     this.usos.replaceChildren(
       ...this.calidades.map((calidad) => {
@@ -164,7 +163,6 @@ export class PantallaTamanoImpresion {
     const m = this.calculadora.medidaMaxima(calidad.dpi);
     const tarjeta = crear('div', 'ti-tarjeta');
     tarjeta.append(
-      crear('h3', '', calidad.nombre),
       crear('p', 'ti-uso', calidad.uso),
       crear('p', 'ti-medida', `${fmt(m.ancho)} × ${fmt(m.alto)} cm`),
       crear('p', 'ti-detalle', `Medida máxima recomendada, a ${calidad.dpi} dpi.`)
