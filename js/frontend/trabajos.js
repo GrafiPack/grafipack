@@ -7,7 +7,6 @@ const config = await Configuracion.cargar();
 
 await new PantallaTrabajos({
   filtros: document.getElementById('filtros'),
-  filtrosTipo: document.getElementById('filtros-tipo'),
   lista: document.getElementById('trabajos-lista'),
   vacio: document.getElementById('trabajos-vacio'),
   aviso: document.getElementById('aviso-muestra'),
