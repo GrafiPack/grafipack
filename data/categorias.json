@@ -1,0 +1,15 @@
+[
+  { "id": "stickers", "nombre": "Stickers", "frase": "Stickers y etiquetas con la forma y la cantidad que necesites." },
+  { "id": "letras-corporeas", "nombre": "Letras corpóreas", "frase": "Letras y nombres en relieve, para interior y exterior." },
+  { "id": "rotulado-y-calcos", "nombre": "Rotulado y calcos", "frase": "Gráfica para vehículos, camiones y containers, y calcos de seguridad." },
+  { "id": "vidrios-y-decoracion", "nombre": "Vidrios y decoración", "frase": "Esmerilados y vinilos para ventanas, puertas y paredes." },
+  { "id": "portabanner", "nombre": "Portabanner", "frase": "Banners enrollables para mostrar tu marca donde quieras." },
+  { "id": "vendo-auto", "nombre": "Vendo auto", "frase": "Armá online tu cartel de «Vendo» para el vidrio del auto." },
+  { "id": "gran-formato", "nombre": "Gigantografías y gran formato", "frase": "Impresiones de gran tamaño para locales, obras y eventos." },
+  { "id": "carteles-comerciales", "nombre": "Carteles comerciales", "frase": "Carteles y frentes para tu local o tu empresa." },
+  { "id": "imprenta-digital", "nombre": "Imprenta digital", "frase": "Tarjetas, folletos y todo lo impreso del día a día." },
+  { "id": "corte-plotter", "nombre": "Corte plotter", "frase": "Vinilo y materiales cortados con la forma exacta de tu diseño." },
+  { "id": "laser-co2", "nombre": "Láser CO2", "frase": "Corte y grabado láser sobre madera, acrílico y otros materiales." },
+  { "id": "murales", "nombre": "Murales", "frase": "Gráfica de pared a medida para decorar o comunicar." },
+  { "id": "merchandising", "nombre": "Merchandising", "frase": "Productos con tu marca para regalar o vender." }
+]
