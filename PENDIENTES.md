@@ -16,6 +16,13 @@ Lista de lo que falta. Lo que dice `[COMPLETAR]` en el sitio es algo que tiene q
   - Revisar que no se vea ningún nombre de cliente, dato personal ni patente.
 - [ ] **Servicio de formularios** (Formspree o Web3Forms) si querés el envío por mail. El botón "Enviar por mail" está desactivado hasta entonces; WhatsApp ya funciona.
 
+## Categorías de productos
+Ya funcionan `productos.html` (categorías) y `categoria.html` (productos + trabajos realizados). Hay 13 categorías en `data/categorias.json`; solo se ven las que tienen productos (hoy 6). Falta:
+- [ ] **Cargar productos** en las categorías nuevas: Gigantografías y gran formato, Carteles comerciales, Imprenta digital, Corte plotter, Láser CO2, Murales y Merchandising (en `data/productos.json`, con su ícono en `imagenes/iconos/`).
+- [ ] **Ajustar las frases** de cada categoría (`data/categorias.json`).
+- [ ] **Íconos** para los productos nuevos (si no, la tarjeta queda sin dibujo).
+- [ ] Fotos de trabajos para Stickers y Rotulado de vehículos (hoy sus categorías no muestran trabajos realizados o muestran pocos).
+
 ## Calculadoras (NO se tocaron en esta etapa)
 Quedaron como estaban; solo se les puso el menú y el pie comunes. Siguen pendientes:
 - [ ] **Calculadora de tamaño de impresión**: revisarla y probarla con imágenes reales.

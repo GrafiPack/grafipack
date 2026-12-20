@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Productos y trabajos realizados de Grafipack por categoría.">
+  <title>Categoría – Grafipack</title>
+  <link rel="icon" href="imagenes/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <script type="module" src="js/frontend/sitio.js"></script>
+  <script type="module" src="js/frontend/categoria.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="sitio-cabecera" id="sitio-cabecera"></header>
+
+  <main id="contenido">
+    <section class="titulo-pagina">
+      <div class="contenedor">
+        <p class="migas"><a href="productos.html">← Todas las categorías</a></p>
+        <h1 id="categoria-titulo">Categoría</h1>
+        <p id="categoria-frase"></p>
+        <p class="acciones"><a class="boton boton--oscuro" href="presupuesto.html">Ver mi presupuesto</a></p>
+      </div>
+    </section>
+
+    <div id="categoria-contenido">
+      <section class="seccion seccion--suave">
+        <div class="contenedor">
+          <div class="rejilla-productos" id="productos-lista"></div>
+        </div>
+      </section>
+
+      <section class="seccion" id="categoria-trabajos" hidden>
+        <div class="contenedor">
+          <h2>Trabajos realizados</h2>
+          <div class="rejilla-trabajos" id="trabajos-lista"></div>
+        </div>
+      </section>
+
+      <section class="banda-cta">
+        <h2>¿Querés algo de esta categoría?</h2>
+        <p>Sumalo a tu presupuesto y te lo pasamos por WhatsApp.</p>
+        <div class="botones">
+          <a class="boton" href="presupuesto.html">Pedir presupuesto</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="seccion" id="categoria-no-existe" hidden>
+      <div class="contenedor">
+        <h2>No encontramos esa categoría</h2>
+        <p><a class="enlace-flecha" href="productos.html">Ver todas las categorías →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio-pie" id="sitio-pie"></footer>
+</body>
+</html>

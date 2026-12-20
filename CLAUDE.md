@@ -29,7 +29,7 @@ Dos sectores en un mismo sitio:
 
 ### Alcance de la primera versión (lo mínimo)
 1. **Inicio:** una frase clara de qué hace Grafipack y dos entradas: "Industria" y "Particulares".
-2. **Trabajos:** portfolio con filtro por sector (campo `sector` de cada trabajo). Cada trabajo lleva foto y una descripción corta de qué es y cómo se hizo. **No nombrar clientes**: no hay permiso general de ellos.
+2. **Trabajos:** portfolio con una sola fila de filtros que se pueden combinar: sector (campo `sector` de cada trabajo) y tipo de trabajo (`data/config.json` → `trabajos.tipos`, cada tipo agrupa carpetas de `categoria`). Las tarjetas no llevan botón de pedido. Cada trabajo lleva foto y una descripción corta de qué es y cómo se hizo. **No nombrar clientes**: no hay permiso general de ellos.
 3. **Pedir presupuesto:** sistema de presupuesto, sin carrito ni pago online. Formulario que llega por mail más un botón de WhatsApp con el mensaje ya armado.
 4. **Contacto:** mail, WhatsApp, redes y zona de trabajo.
 
@@ -48,6 +48,13 @@ Una página con cuatro bloques. Se pensó con referencia al sitio viejo, pero la
    5. **Guía de Canva** (`guia-canva.html`): guía rápida para descargar un diseño de Canva listo para imprimir (PDF de impresión, CMYK, sangrado y márgenes). Armada a partir del PDF "Tips Canvas" de Sergio, con esquema propio del sangrado.
 - Los estilos de `css/herramientas.css` usan colores provisorios; se reemplazan en la etapa 1 (Identidad).
 - Estas páginas usan módulos de JavaScript y `fetch`, así que se ven con Go Live o publicadas, no abriendo el archivo con doble clic.
+
+### Productos y categorías (`productos.html`, `categoria.html`)
+- `productos.html` muestra tarjetas de **categoría** (ícono, nombre, frase, cantidad de productos). Sin precios.
+- `categoria.html?c=<id>` es una sola plantilla para todas: descripción, productos (con botón de presupuesto) y "Trabajos realizados" (los trabajos vinculados en el campo `trabajos` de cada producto de `data/productos.json`; si no hay, la sección no aparece).
+- Las categorías están en `data/categorias.json` (`id`, `nombre`, `frase`, `icono` opcional: si falta, usa el ícono del primer producto). El `nombre` debe ser igual al campo `categoria` de los productos. Una categoría **sin productos no se muestra**; un producto con categoría que no figura en el archivo se agrega al final solo con su nombre.
+- Si una categoría tiene un único producto con página propia (Vendo auto), la tarjeta lleva directo a esa página.
+- Clases: `Categoria` y `RepositorioCategorias` (core), `TarjetaCategoria`, `PantallaProductos` y `PantallaCategoria` (frontend).
 
 ### Para más adelante (no hacer todavía)
 - Formulario guiado de calcos de seguridad personalizados (primero sin vista previa en vivo).
