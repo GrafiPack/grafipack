@@ -1,12 +1,9 @@
 import { RepositorioProductos } from '../core/RepositorioProductos.js';
+import { RepositorioCategorias } from '../core/RepositorioCategorias.js';
 import { PantallaProductos } from './PantallaProductos.js';
-import { carrito } from './carritoCompartido.js';
 
-// Punto de entrada de productos.html. Acepta ?categoria=Stickers (nombre de la categoría).
+// Punto de entrada de productos.html: las categorías. Cada una lleva a categoria.html?c=<id>.
 await new PantallaProductos({
-  filtros: document.getElementById('filtros'),
   lista: document.getElementById('productos-lista'),
-  repositorio: new RepositorioProductos(),
-  carrito,
-  categoriaInicial: new URLSearchParams(location.search).get('categoria') ?? ''
+  repositorio: new RepositorioCategorias(new RepositorioProductos())
 }).iniciar();

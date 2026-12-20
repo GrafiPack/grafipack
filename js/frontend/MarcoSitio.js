@@ -42,7 +42,9 @@ export class MarcoSitio {
     nav.setAttribute('aria-label', 'Principal');
     for (const item of this.sitio.menu.filter((i) => !i.soloPie)) {
       const a = enlace(item.texto, item.href, item.destacado ? 'destacado' : '');
-      if (item.href === this.archivoActual) a.setAttribute('aria-current', 'page');
+      // La página de una categoría cuenta como parte de "Productos".
+      const actual = this.archivoActual === 'categoria.html' ? 'productos.html' : this.archivoActual;
+      if (item.href === actual) a.setAttribute('aria-current', 'page');
       if (item.carrito) {
         this.#vincularContador(a, item.texto);
       }
