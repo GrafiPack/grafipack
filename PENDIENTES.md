@@ -19,6 +19,7 @@ Lista de lo que falta. Lo que dice `[COMPLETAR]` en el sitio es algo que tiene q
 ## Categorías de productos
 Ya funcionan `productos.html` (categorías) y `categoria.html` (productos + trabajos realizados). Hay 13 categorías en `data/categorias.json`; solo se ven las que tienen productos (hoy 6). Falta:
 - [ ] **Cargar productos** en las categorías nuevas: Gigantografías y gran formato, Carteles comerciales, Imprenta digital, Corte plotter, Láser CO2, Murales y Merchandising (en `data/productos.json`, con su ícono en `imagenes/iconos/`).
+- [ ] **Catálogo de diseños de esmerilados** (solo para "Vinilo esmerilado"; "Esmerilado liso" no lleva): el PDF actual tiene el logo, el teléfono y la web viejos. Re-exportarlo con los datos nuevos (que pese menos de 3,8 MB para subirlo desde acá, o copiarlo a `catalogos/esmerilados.pdf` con GitHub Desktop) y agregar el campo `catalogo` al producto (ver `CLAUDE.md`). El botón ya está preparado.
 - [ ] **Ajustar las frases** de cada categoría (`data/categorias.json`).
 - [ ] **Íconos** para los productos nuevos (si no, la tarjeta queda sin dibujo).
 - [ ] Fotos de trabajos para Stickers y Rotulado de vehículos (hoy sus categorías no muestran trabajos realizados o muestran pocos).
