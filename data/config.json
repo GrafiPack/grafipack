@@ -87,6 +87,15 @@
       ] }
     ]
   },
+  "trabajos": {
+    "tipos": [
+      { "texto": "Letras corpóreas", "categorias": ["corporeas"] },
+      { "texto": "Esmerilados y vinilos", "categorias": ["esmerilados", "decoracion"] },
+      { "texto": "Rotulado y calcos", "categorias": ["industrial"] },
+      { "texto": "Vinilo impreso", "categorias": ["microperforado"] },
+      { "texto": "Portabanner", "categorias": ["portabanner"] }
+    ]
+  },
   "tamanoImpresion": {
     "calidades": [
       { "dpi": 300, "nombre": "Tarjetas y folletos", "uso": "Impresiones que se ven de cerca: tarjetas, folletos, etiquetas, stickers, etc." },
