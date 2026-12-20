@@ -27,8 +27,20 @@ export class TarjetaProducto {
       descripcion.textContent = p.descripcion;
       tarjeta.append(descripcion);
     }
+    if (p.catalogo?.archivo) tarjeta.append(this.#botonCatalogo());
     tarjeta.append(this.#boton());
     return tarjeta;
+  }
+
+  /** Si el producto tiene catálogo de diseños (PDF), un botón lo abre en otra pestaña. */
+  #botonCatalogo() {
+    const enlace = document.createElement('a');
+    enlace.className = 'boton boton--borde';
+    enlace.href = this.producto.catalogo.archivo;
+    enlace.target = '_blank';
+    enlace.rel = 'noopener';
+    enlace.textContent = this.producto.catalogo.texto || 'Ver catálogo de diseños';
+    return enlace;
   }
 
   /** Productos con página propia (Vendo auto) llevan a esa página; el resto se suma al carrito. */
