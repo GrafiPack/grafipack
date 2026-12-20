@@ -9,7 +9,8 @@ Lista de lo que falta. Lo que dice `[COMPLETAR]` en el sitio es algo que tiene q
 - [x] **Redes**: por ahora solo Instagram (instagram.com/grafipack). Si suma otras, se agregan en `data/config.json` y en contacto.
 - [x] **WhatsApp**: confirmado, `299 4224621` tiene WhatsApp.
 - [x] **Dirección del local** (Remigio Bosch 655, Neuquén) y **horarios** (lunes a viernes de 9 a 17:30).
-- [ ] **Respuestas de las preguntas frecuentes**: faltan las de plazos de entrega y envíos fuera de Neuquén (están en `[COMPLETAR]` en `data/config.json` y no se muestran en el sitio hasta que se completen). Lo mismo pasa con las descripciones de productos y el "cómo se hizo" de los trabajos.
+- [x] **Preguntas frecuentes**: las 5 respuestas están completas. Plazos: trabajos personalizados sin tiempo fijo (se informa con el presupuesto); cartel de Vendo auto, 24 a 48 horas hábiles desde que se confirma el pago. Envíos: sí se hacen fuera de Neuquén, se coordinan por WhatsApp.
+- [ ] **Descripciones de 8 productos** (`data/productos.json`) y **"cómo se hizo" de los trabajos** (en el `info.txt` de cada trabajo, en `_material/fotos/`): hoy no se muestran en el sitio porque dicen `[COMPLETAR]`.
 - [ ] **Trabajos reales**: una carpeta por trabajo en `_material/fotos/<categoria>/<trabajo>/` con su `info.txt`; después doble clic en `herramientas/generar-trabajos.bat`. Mientras `data/trabajos.json` esté vacío, el sitio muestra 6 trabajos de muestra (`data/trabajos-muestra.json`) y un aviso. Cuando haya trabajos reales, la muestra desaparece sola.
   - Las fotos `.NEF` hay que exportarlas a JPG.
   - Revisar que no se vea ningún nombre de cliente, dato personal ni patente.
