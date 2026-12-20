@@ -35,6 +35,12 @@ export class RepositorioTrabajos {
     return Trabajo.SECTORES[sector] ? this.trabajos.filter((t) => t.sector === sector) : this.trabajos;
   }
 
+  /** Filtra por sector y/o por categorías. Sector vacío = todos; categorías vacías = todas. */
+  filtrar({ sector = '', categorias = [] } = {}) {
+    const buscadas = categorias.map((c) => c.toLowerCase());
+    return this.porSector(sector).filter((t) => buscadas.length === 0 || buscadas.includes(t.categoria.toLowerCase()));
+  }
+
   /** Trabajos de una o varias categorías (sin distinguir mayúsculas). Sirve para armar secciones destacadas. */
   porCategorias(categorias) {
     const buscadas = categorias.map((c) => c.toLowerCase());

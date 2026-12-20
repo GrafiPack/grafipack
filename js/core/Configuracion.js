@@ -37,6 +37,11 @@ export class Configuracion {
     return this.datos.calculadoraPliego.medidasComunes ?? [];
   }
 
+  /** Tipos de trabajo para filtrar en Trabajos: texto y carpetas (categorías) que agrupa. */
+  get tiposDeTrabajo() {
+    return this.datos.trabajos?.tipos ?? [];
+  }
+
   get tamanoImpresion() {
     return this.datos.tamanoImpresion;
   }
