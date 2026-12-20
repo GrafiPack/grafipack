@@ -17,10 +17,11 @@
     "whatsapp": "5492994224621",
     "whatsappVisible": "299 4224621",
     "mail": "grafipack@gmail.com",
-    "redes": "grafipack",
+    "redes": "Instagram @grafipack",
+    "instagram": "https://www.instagram.com/grafipack/",
     "zona": "Neuquén capital y alrededores",
-    "direccionLocal": "[COMPLETAR]",
-    "horarios": "[COMPLETAR]"
+    "direccionLocal": "Remigio Bosch 655, Neuquén",
+    "horarios": "Lunes a viernes de 9 a 17:30"
   },
   "calculadoraPliego": {
     "unidad": "cm",
@@ -101,7 +102,7 @@
     },
     {
       "pregunta": "¿Cómo pido un presupuesto?",
-      "respuesta": "[COMPLETAR: explicar el paso a paso para pedir presupuesto]"
+      "respuesta": "Elegí lo que necesitás en Productos o en Trabajos y sumalo a Mi presupuesto con el botón Agregar. Después completá tu nombre y para quién es, y enviá la lista por WhatsApp: el mensaje sale ya armado. Te respondemos con el presupuesto. No hay pago online."
     },
     {
       "pregunta": "¿Cuánto tarda un trabajo?",
@@ -113,7 +114,7 @@
     },
     {
       "pregunta": "¿Qué archivo tengo que mandar para imprimir?",
-      "respuesta": "[COMPLETAR: formatos y requisitos de los archivos]"
+      "respuesta": "Depende del trabajo. Para trabajos impresos, mandanos una imagen en buena calidad (JPG, PNG o PDF): en Herramientas, Tamaño de impresión, ves hasta qué medida se imprime bien. Para trabajos de corte (vinilo de corte, letras, calcos), hace falta un archivo vectorial (AI, EPS, SVG o PDF vectorial). Si diseñás en Canva, seguí la Guía de Canva de Herramientas. Si no sabés qué archivo tenés, mandanos lo que tengas por WhatsApp y te decimos si sirve."
     }
   ]
 }
