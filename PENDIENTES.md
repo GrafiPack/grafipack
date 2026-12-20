@@ -6,10 +6,10 @@ Lista de lo que falta. Lo que dice `[COMPLETAR]` en el sitio es algo que tiene q
 - [ ] **Logo en PNG o SVG** (hoy en `_material/logo/` solo hay PDF). Con eso se definen los colores y la tipografía reales.
 - [ ] **Mascota** (en `_material/mascota/` no hay archivos todavía).
 - [ ] **Frase de presentación** de Grafipack para el inicio (hoy hay una provisoria).
-- [ ] **Redes**: en cuáles está (Instagram, Facebook…) y los enlaces. Hoy solo sabemos que se llaman `grafipack`.
-- [ ] **WhatsApp**: confirmar que `299 4224621` es un celular con WhatsApp. El botón usa el formato `54 9 299 4224621`; si fuera otro formato, se corrige en `data/config.json` (`contacto.whatsapp`).
-- [ ] **Dirección del local** y **horarios** (`contacto.direccionLocal` y `contacto.horarios`).
-- [ ] **Respuestas de las preguntas frecuentes** (4 de las 5 están en `[COMPLETAR]`, en `data/config.json`).
+- [x] **Redes**: por ahora solo Instagram (instagram.com/grafipack). Si suma otras, se agregan en `data/config.json` y en contacto.
+- [x] **WhatsApp**: confirmado, `299 4224621` tiene WhatsApp.
+- [x] **Dirección del local** (Remigio Bosch 655, Neuquén) y **horarios** (lunes a viernes de 9 a 17:30).
+- [ ] **Respuestas de las preguntas frecuentes**: faltan las de plazos de entrega y envíos fuera de Neuquén (están en `[COMPLETAR]` en `data/config.json` y no se muestran en el sitio hasta que se completen). Lo mismo pasa con las descripciones de productos y el "cómo se hizo" de los trabajos.
 - [ ] **Trabajos reales**: una carpeta por trabajo en `_material/fotos/<categoria>/<trabajo>/` con su `info.txt`; después doble clic en `herramientas/generar-trabajos.bat`. Mientras `data/trabajos.json` esté vacío, el sitio muestra 6 trabajos de muestra (`data/trabajos-muestra.json`) y un aviso. Cuando haya trabajos reales, la muestra desaparece sola.
   - Las fotos `.NEF` hay que exportarlas a JPG.
   - Revisar que no se vea ningún nombre de cliente, dato personal ni patente.
@@ -31,9 +31,9 @@ Quedaron como estaban; solo se les puso el menú y el pie comunes. Siguen pendie
 
 ## Vendo auto
 La página `vendo-auto.html` ya funciona: el cliente elige modelo y tamaño, escribe sus datos y ve la vista previa en vivo. Falta:
-- [ ] **Links de Mercado Pago** del mediano, grande y pack: se cargan en `data/precios-vendo-auto.txt` (líneas `pago mediano:`, etc.). Ya están los precios y el link del chico.
+- [x] **Links de Mercado Pago**: se usa un solo link sin monto para todas las opciones y el cliente escribe el importe (decidido así). Los precios están en `data/precios-vendo-auto.txt`.
 - [x] **Color del vinilo**: solo se corta en blanco; otros colores se consultan (la página ya lo avisa). Más adelante se puede sumar la opción de elegir color.
-- [ ] **Retiro o envío** del cartel (para avisarle al cliente).
+- [x] **Retiro** del cartel: se avisa por WhatsApp para que pase a retirarlo en horario comercial (la página ya lo dice).
 - [ ] **Página del taller** (no está en el menú): `taller-vendo-auto.html`. Se pega el "Código de pedido" que llega por WhatsApp y se bajan los SVG para el plotter (el pack baja 3 archivos).
 - [x] El archivo de corte ya se probó y funciona. Si hace falta ajustar, las cajas de texto de cada modelo están en `data/vendo-auto.json`.
 - [ ] **Planilla de pedidos**: ya funciona (cuenta grafipack.gestion). Cada pedido se anota solo en la planilla "Pedidos" y el corte se descarga desde el enlace "Ver pedido" (no se guardan archivos en Drive). Se registra al tocar "Pagar" o "Enviar por WhatsApp"; la columna "Pagó" la completás vos. Hay que borrar las filas de prueba (las que dicen PRUEBA). El texto del programa está en `herramientas/vendo-auto-planilla.gs` y la dirección y la clave en `data/vendo-auto.json` (`planilla`).
