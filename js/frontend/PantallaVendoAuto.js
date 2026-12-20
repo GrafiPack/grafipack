@@ -217,7 +217,7 @@ export class PantallaVendoAuto {
     consultaColor.rel = 'noopener';
     avisoColor.append(consultaColor);
 
-    const avisoRetiro = crear('p', 'va-ayuda', 'Cuando el cartel esté listo te avisamos por WhatsApp, para que pases a retirarlo en horario comercial.');
+    const avisoRetiro = crear('p', 'va-ayuda', 'Se entrega entre 24 y 48 horas hábiles después de confirmado el pago. Cuando esté listo te avisamos por WhatsApp, para que pases a retirarlo en horario comercial.');
 
     paso.append(avisoColor, avisoRetiro, this.resumen, importe, this.errores, botones, this.avisoPago, this.avisoVolver, this.avisoWhatsApp);
     return paso;
