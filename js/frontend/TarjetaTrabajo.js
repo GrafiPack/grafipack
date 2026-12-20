@@ -1,12 +1,7 @@
-import { BotonAgregar } from './BotonAgregar.js';
-
 /** Arma la tarjeta de un trabajo (foto, sector, qué es). Solo presentación. */
 export class TarjetaTrabajo {
-  /** @param producto Producto del catálogo al que pertenece el trabajo (opcional) */
-  constructor(trabajo, producto = null, carrito = null) {
+  constructor(trabajo) {
     this.trabajo = trabajo;
-    this.producto = producto;
-    this.carrito = carrito;
   }
 
   crear() {
@@ -33,9 +28,6 @@ export class TarjetaTrabajo {
     queEs.textContent = t.queEs;
 
     cuerpo.append(etiqueta, titulo, queEs);
-    if (this.producto && this.carrito) {
-      cuerpo.append(new BotonAgregar(this.producto, this.carrito, 'boton boton--chico').crear('Pedir algo así'));
-    }
     tarjeta.append(foto, cuerpo);
     return tarjeta;
   }

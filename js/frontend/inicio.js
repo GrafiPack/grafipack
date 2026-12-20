@@ -18,7 +18,7 @@ document.getElementById('productos-lista').replaceChildren(
 
 const tarjetas = trabajos
   .destacados(4)
-  .map((t) => new TarjetaTrabajo(t, productos.porTrabajo(t.id), carrito).crear());
+  .map((t) => new TarjetaTrabajo(t).crear());
 document.getElementById('destacados-lista').replaceChildren(...tarjetas);
 document.getElementById('aviso-muestra').hidden = !trabajos.esMuestra;
 
