@@ -18,7 +18,7 @@
     <section class="titulo-pagina">
       <div class="contenedor">
         <h1>Trabajos</h1>
-        <p>Trabajos reales de Grafipack. Filtrá por industria o por particulares.</p>
+        <p>Trabajos reales de Grafipack. Filtrá por sector o por tipo de trabajo.</p>
       </div>
     </section>
 
@@ -30,6 +30,8 @@
           <button type="button" data-sector="industria" aria-pressed="false">Industria</button>
           <button type="button" data-sector="particulares" aria-pressed="false">Particulares</button>
         </div>
+        <div class="filtros" id="filtros-tipo" role="group" aria-label="Filtrar por tipo de trabajo" hidden></div>
+        <p class="aviso" id="trabajos-vacio" hidden>No hay trabajos con esa combinación. Probá con otro filtro.</p>
         <div class="rejilla-trabajos" id="trabajos-lista" aria-live="polite"></div>
       </div>
     </section>
