@@ -56,6 +56,11 @@ export class RepositorioTrabajos {
     return this.trabajos.filter((t) => lugar(t) >= 0).sort((a, b) => lugar(a) - lugar(b));
   }
 
+  /** Los trabajos con esos ids, en el orden pedido (los que no existen se ignoran). */
+  porIds(ids) {
+    return ids.map((id) => this.trabajos.find((t) => t.id === id)).filter(Boolean);
+  }
+
   /** Alterna industria y particulares, para que el inicio muestre los dos sectores. */
   destacados(cantidad = 4) {
     const industria = this.porSector('industria');
