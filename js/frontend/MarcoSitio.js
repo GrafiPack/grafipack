@@ -82,7 +82,8 @@ export class MarcoSitio {
     wa.append(enlace(`WhatsApp ${c.whatsappVisible}`, `https://wa.me/${c.whatsapp}`));
     const mail = crear('li');
     mail.append(enlace(c.mail, `mailto:${c.mail}`));
-    const redes = crear('li', '', `Redes: ${c.redes}`);
+    const redes = crear('li');
+    redes.append(enlace(c.redes, c.instagram));
     lista.append(wa, mail, redes);
     contactoCol.append(crear('h2', '', 'Contacto'), lista);
 

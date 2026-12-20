@@ -4,10 +4,10 @@ import { Configuracion } from '../core/Configuracion.js';
 const { contacto } = await Configuracion.cargar();
 const enlaces = {
   whatsapp: { texto: contacto.whatsappVisible, href: `https://wa.me/${contacto.whatsapp}` },
-  mail: { texto: contacto.mail, href: `mailto:${contacto.mail}` }
+  mail: { texto: contacto.mail, href: `mailto:${contacto.mail}` },
+  instagram: { texto: contacto.redes, href: contacto.instagram }
 };
 const textos = {
-  redes: contacto.redes,
   zona: contacto.zona,
   direccionLocal: contacto.direccionLocal,
   horarios: contacto.horarios

@@ -20,10 +20,14 @@ export class TarjetaProducto {
     const nombre = document.createElement('h3');
     nombre.textContent = p.nombre;
 
-    const descripcion = document.createElement('p');
-    descripcion.textContent = p.descripcion;
-
-    tarjeta.append(dibujo, nombre, descripcion, this.#boton());
+    tarjeta.append(dibujo, nombre);
+    // Si la descripción todavía dice [COMPLETAR], no se muestra en el sitio.
+    if (p.descripcion && !p.descripcion.includes('[COMPLETAR')) {
+      const descripcion = document.createElement('p');
+      descripcion.textContent = p.descripcion;
+      tarjeta.append(descripcion);
+    }
+    tarjeta.append(this.#boton());
     return tarjeta;
   }
 

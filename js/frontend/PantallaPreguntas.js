@@ -6,7 +6,8 @@ export class PantallaPreguntas {
   }
 
   iniciar() {
-    const items = this.preguntas.map(({ pregunta, respuesta }) => {
+    // Las preguntas cuya respuesta todavía dice [COMPLETAR] no se muestran en el sitio.
+    const items = this.preguntas.filter(({ respuesta }) => !respuesta.includes('[COMPLETAR')).map(({ pregunta, respuesta }) => {
       const detalle = document.createElement('details');
       const titulo = document.createElement('summary');
       titulo.textContent = pregunta;
