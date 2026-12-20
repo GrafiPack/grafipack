@@ -198,6 +198,14 @@ details li { margin-top: .35rem; }
 .tarjeta-producto { background: var(--fondo); border: 1px solid var(--linea); border-radius: var(--radio); padding: 1rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .35rem; }
 .tarjeta-producto img { width: 100%; max-width: 9rem; aspect-ratio: 1; }
 .tarjeta-producto h3 { margin: .25rem 0 0; }
+/* Tarjeta de categoría (Productos): es un enlace entero */
+.tarjeta-categoria { text-decoration: none; color: var(--tinta); }
+.tarjeta-categoria:hover { border-color: var(--marca); }
+.tarjeta-categoria .categoria-detalle { font-weight: 700; font-size: .88rem; color: var(--marca); }
+.rejilla-categorias { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 40rem) { .rejilla-categorias { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 60rem) { .rejilla-categorias { grid-template-columns: repeat(4, 1fr); } }
+.migas { margin: 0 0 .75rem; font-size: .95rem; }
 .tarjeta-producto p { margin: 0; font-size: .9rem; flex: 1; }
 .tarjeta-producto .boton, .tarjeta-trabajo .boton { margin-top: .5rem; padding: .5rem 1rem; font-size: .9rem; }
 .boton--chico { padding: .45rem 1rem; font-size: .9rem; }
