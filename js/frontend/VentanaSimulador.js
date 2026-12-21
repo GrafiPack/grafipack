@@ -147,10 +147,14 @@ export class VentanaSimulador {
     etiquetaGuarda.htmlFor = 'sim-guarda';
     this.grupoGuarda = this.#grupo(etiquetaGuarda, this.ubicacionGuarda);
 
+    // El alto ya no se pregunta: las fotos de ejemplo traen el suyo y en la foto propia el cliente lo escribió al marcar el vidrio.
+    this.grupoAlto = this.#grupo(etiquetaAlto, this.altoVidrio);
+    this.grupoAlto.hidden = true;
+
     const ajustes = crear('div', 'simulador-ajustes');
     ajustes.append(
       this.#grupo(etiquetaTamano, this.tamano),
-      this.#grupo(etiquetaAlto, this.altoVidrio),
+      this.grupoAlto,
       this.grupoEsquinas,
       this.grupoGuarda,
       this.grupoRepetir,
