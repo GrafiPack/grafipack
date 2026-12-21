@@ -1,6 +1,6 @@
 /** Un diseño del catálogo de vinilo esmerilado (data/disenos-esmerilados.json). No toca la pantalla. */
 export class DisenoEsmerilado {
-  constructor({ id, categoria, palabras = [], descripcion = '', anchoCm = null, altoCm = null, escalaReal = false, campo = false, ancho = 1, alto = 1 }) {
+  constructor({ id, categoria, palabras = [], descripcion = '', anchoCm = null, altoCm = null, escalaReal = false, campo = false, tipo = '', ancho = 1, alto = 1 }) {
     this.id = id;
     this.categoria = categoria;
     this.palabras = palabras;
@@ -11,6 +11,11 @@ export class DisenoEsmerilado {
     this.campo = campo;           // true si el archivo ya es un panel completo con el diseño calado
     this.ancho = ancho;           // medidas de la imagen liviana (px)
     this.alto = alto;
+    // Cómo se coloca en el vidrio (lo define Grafipack en su editor): '' normal, 'esquinero', 'guarda' o 'mosaico'.
+    this.tipo = tipo;
+    this.esquinero = tipo === 'esquinero';   // pieza pensada para una esquina: se puede repetir en las 4
+    this.guarda = tipo === 'guarda';         // tira larga para un borde del vidrio
+    this.mosaico = tipo === 'mosaico';       // módulo que se repite uno al lado del otro
   }
 
   get imagen() {

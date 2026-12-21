@@ -75,10 +75,72 @@ export class VentanaSimulador {
     });
     this.botonReal.title = 'Pone el diseño con su medida verdadera según el alto del vidrio';
 
+    this.botonEsquinas = this.#boton('Repetir en las 4 esquinas', () => {
+      const u = this.lienzo.ubicacion;
+      u.esquinas = !u.esquinas;
+      if (u.esquinas) { u.dx = 0; u.dy = 0; }
+      this.#pintarEsquinas();
+      this.lienzo.dibujar();
+    });
+    // "Lugar de origen": en qué esquina del vidrio está dibujado el esquinero (2 × 2 opciones).
+    this.origenes = [0, 1, 2, 3].map((n) => {
+      const radio = crear('input');
+      radio.type = 'radio';
+      radio.name = 'sim-origen';
+      radio.value = String(n);
+      radio.setAttribute('aria-label', ['arriba a la izquierda', 'arriba a la derecha', 'abajo a la izquierda', 'abajo a la derecha'][n]);
+      radio.addEventListener('change', () => { this.lienzo.ubicacion.origen = n; this.lienzo.dibujar(); });
+      return radio;
+    });
+    this.cuadroOrigen = crear('fieldset', 'simulador-origen');
+    this.cuadroOrigen.append(crear('legend', '', 'Lugar de origen'), ...this.origenes);
+    this.grupoEsquinas = this.#grupo(this.botonEsquinas, this.cuadroOrigen);
+
+    // Módulos: se repiten uno al lado del otro.
+    this.repeticion = crear('select');
+    this.repeticion.id = 'sim-repetir';
+    for (const [valor, texto] of [['0', 'Uno solo'], ['1', 'En fila'], ['2', 'En columna'], ['3', 'Mosaico (cubre el vidrio)']]) {
+      const opcion = crear('option', '', texto);
+      opcion.value = valor;
+      this.repeticion.append(opcion);
+    }
+    this.repeticion.addEventListener('change', () => {
+      const u = this.lienzo.ubicacion;
+      u.repetir = Number(this.repeticion.value);
+      u.dx = 0;
+      u.dy = 0;
+      this.lienzo.dibujar();
+    });
+    const etiquetaRepetir = crear('label', 'campo-chico', 'Repetir');
+    etiquetaRepetir.htmlFor = 'sim-repetir';
+    this.grupoRepetir = this.#grupo(etiquetaRepetir, this.repeticion);
+
+    // Guardas: se pegan a un borde del vidrio.
+    this.ubicacionGuarda = crear('select');
+    this.ubicacionGuarda.id = 'sim-guarda';
+    for (const [valor, texto] of [['', 'Libre (la muevo yo)'], ['0', 'Arriba'], ['1', 'Abajo'], ['2', 'Izquierda'], ['3', 'Derecha'], ['4', 'Arriba y abajo'], ['5', 'Izquierda y derecha']]) {
+      const opcion = crear('option', '', texto);
+      opcion.value = valor;
+      this.ubicacionGuarda.append(opcion);
+    }
+    this.ubicacionGuarda.addEventListener('change', () => {
+      const u = this.lienzo.ubicacion;
+      u.guarda = this.ubicacionGuarda.value === '' ? null : Number(this.ubicacionGuarda.value);
+      u.dx = 0;
+      u.dy = 0;
+      this.lienzo.dibujar();
+    });
+    const etiquetaGuarda = crear('label', 'campo-chico', 'Ubicación');
+    etiquetaGuarda.htmlFor = 'sim-guarda';
+    this.grupoGuarda = this.#grupo(etiquetaGuarda, this.ubicacionGuarda);
+
     const ajustes = crear('div', 'simulador-ajustes');
     ajustes.append(
       this.#grupo(etiquetaTamano, this.tamano),
       this.#grupo(etiquetaAlto, this.altoVidrio, this.botonReal),
+      this.grupoEsquinas,
+      this.grupoGuarda,
+      this.grupoRepetir,
       this.#grupo(
         this.#boton('Centrar', () => { this.lienzo.ubicacion.centrar(); this.lienzo.dibujar(); }),
         this.#boton('Invertir', () => this.lienzo.alternarInversion())
@@ -129,6 +191,9 @@ export class VentanaSimulador {
     this.detalle.textContent = [diseno.categoria, diseno.medidaTexto].filter(Boolean).join(' · ');
     this.lienzo.lienzo.setAttribute('aria-label', `Simulación del diseño ${diseno.id} sobre un vidrio`);
     this.botonReal.hidden = !diseno.escalaReal;
+    this.grupoEsquinas.hidden = !diseno.esquinero;
+    this.grupoGuarda.hidden = !diseno.guarda;
+    this.grupoRepetir.hidden = !diseno.mosaico;
     this.#pintarBotonPresupuesto();
     this.tamano.value = '100';
     if (!this.dialogo.open) this.dialogo.showModal();
@@ -139,12 +204,26 @@ export class VentanaSimulador {
       this.lienzo.ubicacion.dx = (codigo.dxMil / 1000) * fondo.ancho;
       this.lienzo.ubicacion.dy = (codigo.dyMil / 1000) * fondo.alto;
       this.lienzo.ubicacion.escala = codigo.escala;
+      this.lienzo.ubicacion.esquinas = !!codigo.esquinas;
+      this.lienzo.ubicacion.origen = codigo.origen;
+      this.lienzo.ubicacion.guarda = codigo.guarda;
+      this.lienzo.ubicacion.repetir = codigo.repetir;
       this.tamano.value = Math.round(codigo.escala * 100);
       this.altoVidrio.value = codigo.altoVidrioCm;
       this.lienzo.dibujar();
     } else {
       await this.#elegirFondo(this.fondoActual, false);
     }
+    this.#pintarEsquinas();
+  }
+
+  #pintarEsquinas() {
+    const u = this.lienzo.ubicacion;
+    this.botonEsquinas.setAttribute('aria-pressed', String(u.esquinas));
+    this.repeticion.value = String(u.repetir);
+    this.ubicacionGuarda.value = u.guarda === null ? '' : String(u.guarda);
+    this.cuadroOrigen.hidden = !u.esquinas;
+    this.origenes.forEach((r, n) => { r.checked = n === u.origen; });
   }
 
   /** Abre el simulador tal como lo dejó alguien, a partir de su código (ver CodigoSimulacion). */
@@ -180,7 +259,7 @@ export class VentanaSimulador {
     const u = this.lienzo.ubicacion;
     return CodigoSimulacion.armar({
       id: this.diseno.id, fondo: this.fondoActual, dx: u.dx, dy: u.dy, escala: u.escala,
-      invertido: this.lienzo.invertido, altoVidrioCm: Number(this.altoVidrio.value) || fondo.altoVidrioCm,
+      invertido: this.lienzo.invertido, esquinas: u.esquinas, origen: u.origen, guarda: u.guarda, repetir: u.repetir, altoVidrioCm: Number(this.altoVidrio.value) || fondo.altoVidrioCm,
       ancho: fondo.ancho, alto: fondo.alto
     });
   }

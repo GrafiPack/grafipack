@@ -106,23 +106,13 @@ export class LienzoSimulacion {
     this.lienzo.height = this.foto.naturalHeight;
     this.contexto.drawImage(this.foto, 0, 0);
 
-    const k = this.escalaBase * this.ubicacion.escala;
-    const w = dibujo.naturalWidth * k;
-    const h = dibujo.naturalHeight * k;
-    const ox = (ancho - w) / 2 + this.ubicacion.dx;
-    const oy = (alto - h) / 2 + this.ubicacion.dy;
-
     // Calado: lo que se ve a través del vidrio (transparente).
     const calado = this.#capa();
     const cc = calado.getContext('2d');
-    if (this.invertido) {
-      cc.drawImage(dibujo, ox, oy, w, h);
-    } else {
-      cc.fillStyle = '#000';
-      cc.fillRect(ox, oy, w, h);
-      cc.globalCompositeOperation = 'destination-out';
-      cc.drawImage(dibujo, ox, oy, w, h);
-    }
+    if (this.ubicacion.repetir > 0) this.#dibujarMosaico(cc, dibujo, ancho, alto);
+    else if (this.ubicacion.guarda !== null) this.#dibujarGuardas(cc, dibujo, ancho, alto);
+    else if (this.ubicacion.esquinas) this.#dibujarEsquinas(cc, dibujo, ancho, alto);
+    else this.#dibujarCalado(cc, dibujo, ...this.#posicion(dibujo, ancho, alto));
     // Esmerilado = todo el vidrio menos lo calado.
     const mascara = this.#capa();
     const mc = mascara.getContext('2d');
@@ -138,6 +128,96 @@ export class LienzoSimulacion {
     vc.drawImage(mascara, 0, 0);
     this.contexto.drawImage(vidrio, x, y);
     this.oyentes.forEach((f) => f());
+  }
+
+  /** Posición y tamaño del diseño suelto, en píxeles de la foto. */
+  #posicion(dibujo, ancho, alto) {
+    const k = this.escalaBase * this.ubicacion.escala;
+    const w = dibujo.naturalWidth * k;
+    const h = dibujo.naturalHeight * k;
+    return [(ancho - w) / 2 + this.ubicacion.dx, (alto - h) / 2 + this.ubicacion.dy, w, h];
+  }
+
+  /** Marca en cc la parte calada del diseño (el negro del dibujo, o el campo con huecos). */
+  #dibujarCalado(cc, dibujo, ox, oy, w, h) {
+    if (this.invertido) {
+      cc.drawImage(dibujo, ox, oy, w, h);
+    } else {
+      cc.save();
+      cc.globalCompositeOperation = 'source-over';
+      cc.fillStyle = '#000';
+      cc.fillRect(ox, oy, w, h);
+      cc.globalCompositeOperation = 'destination-out';
+      cc.drawImage(dibujo, ox, oy, w, h);
+      cc.restore();
+    }
+  }
+
+  /** Módulo repetido uno al lado del otro: en fila, en columna o cubriendo todo el vidrio, centrado. */
+  #dibujarMosaico(cc, dibujo, ancho, alto) {
+    const nw = dibujo.naturalWidth;
+    const nh = dibujo.naturalHeight;
+    const k = ((Math.min(ancho, alto) * 0.3) / Math.max(nw, nh)) * this.ubicacion.escala;
+    const w = nw * k;
+    const h = nh * k;
+    const modo = this.ubicacion.repetir;
+    const ox = ancho / 2 - w / 2 + this.ubicacion.dx;
+    const oy = alto / 2 - h / 2 + this.ubicacion.dy;
+    const colsMax = modo === 2 ? 0 : Math.ceil(ancho / w) + 1;
+    const filasMax = modo === 1 ? 0 : Math.ceil(alto / h) + 1;
+    for (let f = -filasMax; f <= filasMax; f++) {
+      for (let c = -colsMax; c <= colsMax; c++) {
+        this.#dibujarCalado(cc, dibujo, ox + c * w, oy + f * h, w, h);
+      }
+    }
+  }
+
+  /** Guarda pegada a un borde del vidrio (o a dos bordes opuestos): se acomoda a lo largo del borde y gira si hace falta. */
+  #dibujarGuardas(cc, dibujo, ancho, alto) {
+    const g = this.ubicacion.guarda;
+    const nw = dibujo.naturalWidth;
+    const nh = dibujo.naturalHeight;
+    const bordes = [[0], [1], [2], [3], [0, 1], [2, 3]][g];
+    const margen = Math.min(ancho, alto) * 0.02;
+    const { dx, dy, escala } = this.ubicacion;
+    for (const [i, borde] of bordes.entries()) {
+      const horizontal = borde < 2;                       // arriba / abajo
+      const largoBorde = horizontal ? ancho : alto;
+      const k = ((largoBorde * 0.92) / Math.max(nw, nh)) * escala;
+      const w = nw * k;
+      const h = nh * k;
+      const rotar = horizontal !== (nw >= nh);            // la tira es larga en el otro sentido: se gira 90°
+      const pantW = rotar ? h : w;
+      const pantH = rotar ? w : h;
+      const signo = i === 1 ? -1 : 1;                     // el segundo lado se mueve en espejo
+      const cx = borde === 2 ? margen + pantW / 2 : borde === 3 ? ancho - margen - pantW / 2 : ancho / 2 + dx * signo;
+      const cy = borde === 0 ? margen + pantH / 2 : borde === 1 ? alto - margen - pantH / 2 : alto / 2 + dy * signo;
+      cc.save();
+      cc.translate(cx + (horizontal ? 0 : dx * signo), cy + (horizontal ? dy * signo : 0));
+      if (rotar) cc.rotate(Math.PI / 2);
+      if (i === 1) cc.scale(horizontal ? 1 : -1, horizontal ? -1 : 1);   // el par queda reflejado
+      this.#dibujarCalado(cc, dibujo, -w / 2, -h / 2, w, h);
+      cc.restore();
+    }
+  }
+
+  /** Esquinero repetido en las 4 esquinas: el original en su esquina de origen y su reflejo en las otras. */
+  #dibujarEsquinas(cc, dibujo, ancho, alto) {
+    const lado = Math.min(ancho, alto);
+    const k = Math.min((ancho * 0.34) / dibujo.naturalWidth, (alto * 0.34) / dibujo.naturalHeight) * this.ubicacion.escala;
+    const w = dibujo.naturalWidth * k;
+    const h = dibujo.naturalHeight * k;
+    const margen = lado * 0.02;
+    const sx = this.ubicacion.origen % 2 === 0 ? -1 : 1;   // si el original está a la izquierda / abajo se refleja
+    const sy = this.ubicacion.origen < 2 ? 1 : -1;
+    for (const [fx, fy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+      cc.save();
+      cc.translate(ancho / 2, alto / 2);
+      cc.scale(fx * sx, fy * sy);
+      cc.translate(-ancho / 2, -alto / 2);
+      this.#dibujarCalado(cc, dibujo, ancho - w - margen + this.ubicacion.dx * fx * sx, margen + this.ubicacion.dy * fy * sy, w, h);
+      cc.restore();
+    }
   }
 
   /** Imagen final para descargar: la simulación con una marca discreta en una esquina. */
