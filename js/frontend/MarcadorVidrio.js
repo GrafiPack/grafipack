@@ -247,9 +247,7 @@ export class MarcadorVidrio {
     const medidas = anchoVidrioCm / altoVidrioCm;
     if (!this.avisado && Math.max(forma, medidas) / Math.min(forma, medidas) > 1.35) {
       this.avisado = true;
-      const marco = forma < 1 ? 'más alto que ancho' : 'más ancho que alto';
-      const dicen = medidas < 1 ? 'más alto que ancho' : 'más ancho que alto';
-      this.error.textContent = `Revisá las medidas: el marco que dibujaste es ${marco}, pero los centímetros que escribiste dan un vidrio ${dicen}. ¿Cambiaste ancho y alto? Si están bien, tocá “Usar esta foto” otra vez.`;
+      this.error.textContent = 'Las medidas no coinciden con la forma del marco. Revisalas, o tocá “Usar esta foto” otra vez si están bien.';
       return;
     }
     this.#terminar({
