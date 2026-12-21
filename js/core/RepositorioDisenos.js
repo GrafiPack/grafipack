@@ -9,8 +9,8 @@ export class RepositorioDisenos {
 
   async #cargar() {
     if (!this.datos) {
-      // 'no-cache': el navegador consulta si hay una versión nueva antes de usar la que guardó (así se ven al instante los diseños recién publicados).
-      const respuesta = await fetch(this.ruta, { cache: 'no-cache' });
+      // Siempre se piden los datos al día (con un número distinto cada vez): así se ven al instante los diseños recién publicados.
+      const respuesta = await fetch(`${this.ruta}?v=${Date.now()}`, { cache: 'no-store' });
       if (!respuesta.ok) throw new Error(`No se pudo leer ${this.ruta} (${respuesta.status})`);
       this.datos = await respuesta.json();
     }
@@ -19,6 +19,12 @@ export class RepositorioDisenos {
 
   async disenos() {
     return (await this.#cargar()).disenos.map((d) => new DisenoEsmerilado(d));
+  }
+
+  /** Fecha en que se generó el catálogo publicado (texto corto) o ''. */
+  async version() {
+    const generado = (await this.#cargar()).generado;
+    return generado ? new Date(generado).toLocaleString('es-AR', { dateStyle: 'short', timeStyle: 'short' }) : '';
   }
 
   async categorias() {

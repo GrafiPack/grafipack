@@ -11,7 +11,7 @@ export class UbicacionDiseno {
     this.dx = 0;
     this.dy = 0;
     this.escala = 1; // 1 = el diseño entra justo en el vidrio (con un pequeño margen)
-    this.esquinas = false; // true: el esquinero se repite en las 4 esquinas del vidrio
+    this.esquinas = null;  // esquinero: en qué esquinas se ve, [sup. izq., sup. der., inf. izq., inf. der.] (true/false); null = no es esquinero
     this.repetir = 0;      // módulo repetido uno al lado del otro: 0 una sola, 1 fila, 2 columna, 3 mosaico que cubre el vidrio
     this.guarda = null;    // ubicación de una guarda: 0 arriba, 1 abajo, 2 izquierda, 3 derecha, 4 arriba y abajo, 5 izquierda y derecha; null = libre
     this.origen = 1;       // esquina donde está dibujado el esquinero: 0 sup. izq., 1 sup. der., 2 inf. izq., 3 inf. der.

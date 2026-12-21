@@ -1,4 +1,5 @@
 {
+ "generado": "2026-12-21T04:20:02+00:00",
  "fondos": [
   {
    "id": "fondo-1",
@@ -79,6 +80,7 @@
    "escalaReal": true,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 544,
    "alto": 640
   },
@@ -97,6 +99,7 @@
    "escalaReal": true,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 540,
    "alto": 640
   },
@@ -115,6 +118,7 @@
    "escalaReal": true,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 345,
    "alto": 640
   },
@@ -133,6 +137,7 @@
    "escalaReal": true,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 345,
    "alto": 640
   },
@@ -151,6 +156,7 @@
    "escalaReal": true,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 361,
    "alto": 640
   },
@@ -169,6 +175,7 @@
    "escalaReal": true,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 270,
    "alto": 640
   },
@@ -187,6 +194,7 @@
    "escalaReal": true,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 240,
    "alto": 640
   },
@@ -205,6 +213,7 @@
    "escalaReal": true,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 361,
    "alto": 640
   },
@@ -221,6 +230,7 @@
    "escalaReal": true,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 240,
    "alto": 640
   },
@@ -239,6 +249,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 230,
    "alto": 640
   },
@@ -257,6 +268,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 392,
    "alto": 640
   },
@@ -275,6 +287,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 380,
    "alto": 640
   },
@@ -293,6 +306,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 373,
    "alto": 640
   },
@@ -311,6 +325,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 381,
    "alto": 640
   },
@@ -328,6 +343,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 382,
    "alto": 640
   },
@@ -345,6 +361,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "guarda",
+   "origen": 1,
    "ancho": 490,
    "alto": 640
   },
@@ -363,6 +380,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 640,
    "alto": 640
   },
@@ -381,6 +399,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 399,
    "alto": 640
   },
@@ -398,6 +417,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 381,
    "alto": 640
   },
@@ -415,6 +435,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 374,
    "alto": 640
   },
@@ -432,6 +453,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "guarda",
+   "origen": 1,
    "ancho": 253,
    "alto": 640
   },
@@ -449,6 +471,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 636,
    "alto": 640
   },
@@ -466,6 +489,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 374,
    "alto": 640
   },
@@ -483,6 +507,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 374,
    "alto": 640
   },
@@ -500,6 +525,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 395,
    "alto": 640
   },
@@ -517,6 +543,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 494,
    "alto": 640
   },
@@ -534,6 +561,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 377,
    "alto": 640
   },
@@ -552,6 +580,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 504,
    "alto": 640
   },
@@ -569,6 +598,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 377,
    "alto": 640
   },
@@ -587,6 +617,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 640,
    "alto": 390
   },
@@ -604,6 +635,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 347,
    "alto": 640
   },
@@ -621,6 +653,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 370,
    "alto": 640
   },
@@ -638,6 +671,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 257,
    "alto": 640
   },
@@ -655,6 +689,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 384,
    "alto": 640
   },
@@ -672,6 +707,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 378,
    "alto": 640
   },
@@ -689,6 +725,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 209,
    "alto": 640
   },
@@ -706,6 +743,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 640,
    "alto": 279
   },
@@ -723,6 +761,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 640,
    "alto": 255
   },
@@ -743,6 +782,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 180,
    "alto": 640
   },
@@ -763,6 +803,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 354,
    "alto": 640
   },
@@ -784,6 +825,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 325,
    "alto": 640
   },
@@ -802,6 +844,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "",
+   "origen": 1,
    "ancho": 355,
    "alto": 640
   },
@@ -824,6 +867,7 @@
    "escalaReal": true,
    "campo": true,
    "tipo": "",
+   "origen": 1,
    "ancho": 358,
    "alto": 640
   },
@@ -844,6 +888,7 @@
    "escalaReal": false,
    "campo": false,
    "tipo": "esquinero",
+   "origen": 1,
    "ancho": 640,
    "alto": 548
   }

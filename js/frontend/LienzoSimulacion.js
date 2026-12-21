@@ -111,7 +111,7 @@ export class LienzoSimulacion {
     const cc = calado.getContext('2d');
     if (this.ubicacion.repetir > 0) this.#dibujarMosaico(cc, dibujo, ancho, alto);
     else if (this.ubicacion.guarda !== null) this.#dibujarGuardas(cc, dibujo, ancho, alto);
-    else if (this.ubicacion.esquinas) this.#dibujarEsquinas(cc, dibujo, ancho, alto);
+    else if (this.ubicacion.esquinas !== null) this.#dibujarEsquinas(cc, dibujo, ancho, alto);
     else this.#dibujarCalado(cc, dibujo, ...this.#posicion(dibujo, ancho, alto));
     // Esmerilado = todo el vidrio menos lo calado.
     const mascara = this.#capa();
@@ -201,7 +201,7 @@ export class LienzoSimulacion {
     }
   }
 
-  /** Esquinero repetido en las 4 esquinas: el original en su esquina de origen y su reflejo en las otras. */
+  /** Esquinero en las esquinas elegidas: el dibujo está en su esquina de origen y se refleja en las otras. */
   #dibujarEsquinas(cc, dibujo, ancho, alto) {
     const lado = Math.min(ancho, alto);
     const k = Math.min((ancho * 0.34) / dibujo.naturalWidth, (alto * 0.34) / dibujo.naturalHeight) * this.ubicacion.escala;
@@ -210,7 +210,9 @@ export class LienzoSimulacion {
     const margen = lado * 0.02;
     const sx = this.ubicacion.origen % 2 === 0 ? -1 : 1;   // si el original está a la izquierda / abajo se refleja
     const sy = this.ubicacion.origen < 2 ? 1 : -1;
-    for (const [fx, fy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+    const esquinas = [[-1, 1], [1, 1], [-1, -1], [1, -1]];   // sup. izq., sup. der., inf. izq., inf. der.
+    for (const [n, [fx, fy]] of esquinas.entries()) {
+      if (!this.ubicacion.esquinas[n]) continue;
       cc.save();
       cc.translate(ancho / 2, alto / 2);
       cc.scale(fx * sx, fy * sy);

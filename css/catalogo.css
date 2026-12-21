@@ -53,3 +53,5 @@
 .simulador-origen { display: grid; grid-template-columns: repeat(2, 1.6rem); gap: .2rem .6rem; border: 1px solid #aaa; border-radius: 4px; padding: .2rem .8rem .5rem; margin: 0; }
 .simulador-origen legend { font-size: .85rem; padding: 0 .3rem; }
 .simulador-origen[hidden] { display: none; }
+
+.catalogo-version { text-align: center; font-size: .75rem; color: #888; margin: .5rem 0 0; }

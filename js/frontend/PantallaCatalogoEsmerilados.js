@@ -15,6 +15,7 @@ export class PantallaCatalogoEsmerilados {
     this.filtros = raiz.querySelector('[data-filtros]');
     this.rejilla = raiz.querySelector('[data-rejilla]');
     this.contador = raiz.querySelector('[data-contador]');
+    this.versionEl = raiz.querySelector('[data-version]');
     this.masBoton = raiz.querySelector('[data-mas]');
     this.vacio = raiz.querySelector('[data-vacio]');
     this.repositorio = repositorio;
@@ -27,6 +28,8 @@ export class PantallaCatalogoEsmerilados {
 
   async iniciar() {
     this.disenos = await this.repositorio.disenos();
+    const version = await this.repositorio.version();
+    if (this.versionEl && version) this.versionEl.textContent = `Catálogo actualizado el ${version}`;
     const categorias = await this.repositorio.categorias();
     this.filtros.replaceChildren(
       this.#chip('', `Todos (${this.disenos.length})`),
