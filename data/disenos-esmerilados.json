@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21T05:44:21+00:00",
+ "generado": "2026-12-21T15:09:21+00:00",
  "fondos": [
   {
    "id": "fondo-1",
@@ -60,6 +60,7 @@
   "Geométrico y abstracto",
   "Infantil",
   "Música",
+  "Náutico",
   "Patrones",
   "Texto y frases"
  ],
@@ -500,6 +501,27 @@
    "alto": 640
   },
   {
+   "id": "ESM-068",
+   "categoria": "Geométrico y abstracto",
+   "categorias": [
+    "Geométrico y abstracto"
+   ],
+   "palabras": [
+    "líneas curvas",
+    "flor",
+    "abstracto"
+   ],
+   "descripcion": "Motivo de líneas curvas y flor. Uso sugerido: mampara, ventana.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "",
+   "origen": 1,
+   "ancho": 439,
+   "alto": 640
+  },
+  {
    "id": "ESM-070",
    "categoria": "Geométrico y abstracto",
    "categorias": [
@@ -582,6 +604,27 @@
    "origen": 1,
    "ancho": 278,
    "alto": 640
+  },
+  {
+   "id": "ESM-077",
+   "categoria": "Esquineros y guardas",
+   "categorias": [
+    "Esquineros y guardas"
+   ],
+   "palabras": [
+    "esquinero",
+    "flores",
+    "delicado"
+   ],
+   "descripcion": "Motivo de esquinero y flores. Uso sugerido: puerta, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "esquinero",
+   "origen": 3,
+   "ancho": 640,
+   "alto": 564
   },
   {
    "id": "ESM-078",
@@ -944,6 +987,27 @@
    "alto": 640
   },
   {
+   "id": "ESM-132",
+   "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
+   "palabras": [
+    "flores",
+    "contorno",
+    "simple"
+   ],
+   "descripcion": "Motivo de flores y contorno. Uso sugerido: ventana, baño.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "mosaico",
+   "origen": 1,
+   "ancho": 640,
+   "alto": 442
+  },
+  {
    "id": "ESM-147",
    "categoria": "Geométrico y abstracto",
    "categorias": [
@@ -963,6 +1027,27 @@
    "tipo": "",
    "origen": 1,
    "ancho": 381,
+   "alto": 640
+  },
+  {
+   "id": "ESM-161",
+   "categoria": "Náutico",
+   "categorias": [
+    "Náutico"
+   ],
+   "palabras": [
+    "anclas",
+    "náutico",
+    "patrón"
+   ],
+   "descripcion": "Motivo de anclas y náutico. Uso sugerido: dormitorio infantil, ventana.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "mosaico",
+   "origen": 1,
+   "ancho": 467,
    "alto": 640
   },
   {
