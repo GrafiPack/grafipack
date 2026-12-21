@@ -144,9 +144,8 @@ export class MarcadorVidrio {
     entrada.inputMode = 'decimal';
     entrada.min = '20';
     entrada.max = '500';
-    entrada.placeholder = clase;
     entrada.setAttribute('aria-label', nombre);
-    etiqueta.append(entrada, 'cm');
+    etiqueta.append(clase === 'ancho' ? 'Ancho' : 'Alto', entrada, 'cm');
     return { etiqueta, entrada };
   }
 
@@ -174,12 +173,12 @@ export class MarcadorVidrio {
     c.clip();
     c.drawImage(this.foto, 0, 0);
     c.restore();
-    c.lineWidth = 3 * k;
+    c.lineWidth = 2 * k;
     c.strokeStyle = '#f97316';
     c.strokeRect(x0, y0, x1 - x0, y1 - y0);
     for (const [x, y] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) {
       c.beginPath();
-      c.arc(x, y, 13 * k, 0, Math.PI * 2);
+      c.arc(x, y, 7 * k, 0, Math.PI * 2);
       c.fillStyle = '#fff';
       c.fill();
       c.stroke();
@@ -198,7 +197,7 @@ export class MarcadorVidrio {
     const esquinas = [[x0, y0, 'x0', 'y0'], [x1, y0, 'x1', 'y0'], [x0, y1, 'x0', 'y1'], [x1, y1, 'x1', 'y1']];
     const cerca = esquinas
       .map(([x, y, ex, ey]) => ({ ex, ey, d: Math.hypot(p.x - x, p.y - y) }))
-      .filter((c) => c.d <= 34 * p.k)
+      .filter((c) => c.d <= 26 * p.k)
       .sort((a, b) => a.d - b.d)[0];
     if (cerca) this.arrastre = { tipo: 'esquina', ex: cerca.ex, ey: cerca.ey };
     else if (p.x > x0 && p.x < x1 && p.y > y0 && p.y < y1) this.arrastre = { tipo: 'marco', dx: p.x - x0, dy: p.y - y0 };
