@@ -70,3 +70,4 @@
 .marcador-medida input:focus { outline: 2px solid var(--acento); }
 .marcador-error { color: #b42318; margin: 0; }
 .marcador-error:empty { display: none; }
+.simulador-fondos .simulador-quitar { width: auto; height: 4.6rem; padding: 0 .6rem; border: 0; background: none; color: #b42318; font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; }

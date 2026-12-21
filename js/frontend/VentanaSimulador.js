@@ -63,8 +63,11 @@ export class VentanaSimulador {
     this.botonSubir = crear('button', 'simulador-subir', '📷 Probar en mi ventana');
     this.botonSubir.type = 'button';
     this.botonSubir.addEventListener('click', () => this.#subirFoto());
+    this.botonQuitar = crear('button', 'simulador-quitar', '✕ Quitar mi foto');
+    this.botonQuitar.type = 'button';
+    this.botonQuitar.addEventListener('click', () => this.#quitarFoto());
     this.#pintarFotoPropia();
-    this.fondosEl.append(...this.fondoBotones, this.botonPropio, this.botonSubir);
+    this.fondosEl.append(...this.fondoBotones, this.botonPropio, this.botonSubir, this.botonQuitar);
 
     this.tamano = crear('input');
     this.tamano.type = 'range';
@@ -190,8 +193,18 @@ export class VentanaSimulador {
 
   #pintarFotoPropia() {
     this.botonPropio.hidden = !this.fondoPropio;
+    this.botonQuitar.hidden = !this.fondoPropio;
     if (this.fondoPropio) this.miniaturaPropia.src = this.fondoPropio.archivo;
     this.botonSubir.textContent = this.fondoPropio ? '📷 Cambiar mi foto' : '📷 Probar en mi ventana';
+  }
+
+  /** Descarta la foto propia: se borra del navegador y el diseño vuelve a verse sobre una foto del sitio. */
+  async #quitarFoto() {
+    this.almacenFoto.borrar();
+    this.fondoPropio = null;
+    this.#pintarFotoPropia();
+    if (this.fondoActual === -1) await this.#elegirFondo(0, false);
+    this.ayuda.textContent = 'Arrastrá el diseño para moverlo y usá “Tamaño” para agrandarlo o achicarlo.';
   }
 
   async #subirFoto() {
