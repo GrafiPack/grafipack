@@ -1,0 +1,17 @@
+/* Página del esmerilado liso */
+.liso { display: grid; gap: 2rem; align-items: start; }
+@media (min-width: 60rem) { .liso { grid-template-columns: minmax(18rem, 26rem) 1fr; } }
+.liso__ancho { border: 0; padding: 0; margin: 0; }
+.liso__ancho legend { font-weight: 600; padding: 0; margin-bottom: .4rem; }
+.liso__opciones { display: flex; gap: .75rem; }
+.opcion-ancho { flex: 1; cursor: pointer; }
+.opcion-ancho input { position: absolute; opacity: 0; }
+.opcion-ancho span {
+  display: block; text-align: center; padding: .8rem; border: 2px solid var(--linea);
+  border-radius: .5rem; font-weight: 700; background: #fff;
+}
+.opcion-ancho input:checked + span { border-color: var(--marca); color: var(--marca); }
+.opcion-ancho input:focus-visible + span { outline: 3px solid var(--marca); outline-offset: 2px; }
+.liso__fotos { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+.liso__fotos img { width: 100%; height: 100%; object-fit: cover; border-radius: .6rem; aspect-ratio: 4 / 3; }
+.liso__fotos img:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
