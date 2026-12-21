@@ -24,14 +24,21 @@ export class LienzoSimulacion {
     this.fotos = new Map();
     this.esmerilados = new Map();
     this.pendiente = 0;
+    this.oyentes = [];
     this.#activarArrastre();
   }
 
-  async mostrar(fondo, diseno, { conservarUbicacion = false } = {}) {
+  /** Avisa cada vez que cambia lo que se ve (mover, escalar, invertir, cambiar de foto). */
+  alCambiar(funcion) {
+    this.oyentes.push(funcion);
+  }
+
+  async mostrar(fondo, diseno, { conservarUbicacion = false, invertido = null } = {}) {
     if (!conservarUbicacion) this.ubicacion.reiniciar();
     this.fondo = fondo;
     if (this.diseno?.id !== diseno.id) this.invertido = !diseno.campo;
     this.diseno = diseno;
+    if (invertido !== null) this.invertido = invertido;
     this.foto = await this.#foto(fondo.archivo);
     this.dibujoImagen = await this.#foto(diseno.imagen);
     this.dibujar();
@@ -130,6 +137,7 @@ export class LienzoSimulacion {
     vc.globalCompositeOperation = 'destination-in';
     vc.drawImage(mascara, 0, 0);
     this.contexto.drawImage(vidrio, x, y);
+    this.oyentes.forEach((f) => f());
   }
 
   /** Imagen final para descargar: la simulación con una marca discreta en una esquina. */

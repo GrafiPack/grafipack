@@ -1,3 +1,4 @@
+import { CodigoSimulacion } from '../core/CodigoSimulacion.js';
 import { LienzoSimulacion } from './LienzoSimulacion.js';
 
 function crear(etiqueta, clase, texto) {
@@ -8,8 +9,8 @@ function crear(etiqueta, clase, texto) {
 }
 
 /**
- * Ventana con el simulador: foto de fondo a elegir, mover y escalar el diseño, y botones para
- * descargar la muestra, consultar por WhatsApp y sumar el diseño al presupuesto. Solo presentación.
+ * Ventana con el simulador: foto de fondo a elegir, mover y escalar el diseño, y botón para
+ * sumarlo al presupuesto con un código que permite recrear lo que vio la persona. Solo presentación.
  */
 export class VentanaSimulador {
   /** @param {{dialogo:HTMLDialogElement, fondos:object[], carrito:object, mensajes:object}} partes */
@@ -28,6 +29,7 @@ export class VentanaSimulador {
     const lienzo = crear('canvas', 'simulador-lienzo');
     lienzo.setAttribute('role', 'img');
     this.lienzo = new LienzoSimulacion(lienzo);
+    this.lienzo.alCambiar(() => this.#actualizarCodigo());
 
     this.titulo = crear('h2');
     this.detalle = crear('p', 'simulador-detalle');
@@ -84,15 +86,11 @@ export class VentanaSimulador {
     );
     this.ayuda = crear('p', 'simulador-ayuda', 'Arrastrá el diseño para moverlo y usá “Tamaño” para agrandarlo o achicarlo.');
 
-    this.botonDescargar = this.#boton('Descargar muestra', () => this.#descargar(), 'boton');
     this.botonPresupuesto = crear('button', 'boton boton--borde');
     this.botonPresupuesto.type = 'button';
     this.botonPresupuesto.addEventListener('click', () => this.#alternarPresupuesto());
-    this.enlaceWhatsApp = crear('a', 'boton boton--whatsapp', 'Consultar por WhatsApp');
-    this.enlaceWhatsApp.target = '_blank';
-    this.enlaceWhatsApp.rel = 'noopener';
     const acciones = crear('div', 'simulador-acciones');
-    acciones.append(this.botonDescargar, this.botonPresupuesto, this.enlaceWhatsApp);
+    acciones.append(this.botonPresupuesto);
 
     const cerrar = crear('button', 'simulador-cerrar', '×');
     cerrar.type = 'button';
@@ -121,37 +119,50 @@ export class VentanaSimulador {
     return boton;
   }
 
-  async abrir(diseno) {
+  async abrir(diseno, codigo = null) {
     this.diseno = diseno;
+    if (!codigo) {   // si ya lo había agregado al presupuesto, vuelve a verlo como lo dejó
+      const item = this.carrito.items.find((i) => i.id === this.#idPresupuesto());
+      codigo = CodigoSimulacion.leer(CodigoSimulacion.buscarEn(item?.notas));
+    }
     this.titulo.textContent = `Diseño ${diseno.id}`;
     this.detalle.textContent = [diseno.categoria, diseno.medidaTexto].filter(Boolean).join(' · ');
     this.lienzo.lienzo.setAttribute('aria-label', `Simulación del diseño ${diseno.id} sobre un vidrio`);
     this.botonReal.hidden = !diseno.escalaReal;
-    this.enlaceWhatsApp.href = this.mensajes.armarConsultaDiseno(diseno.id);
     this.#pintarBotonPresupuesto();
     this.tamano.value = '100';
     if (!this.dialogo.open) this.dialogo.showModal();
-    await this.#elegirFondo(this.fondoActual, false);
+    if (codigo) {
+      this.fondoActual = Math.min(Math.max(codigo.fondo, 0), this.fondos.length - 1);
+      await this.#elegirFondo(this.fondoActual, false, codigo.invertido);
+      const fondo = this.fondos[this.fondoActual];
+      this.lienzo.ubicacion.dx = (codigo.dxMil / 1000) * fondo.ancho;
+      this.lienzo.ubicacion.dy = (codigo.dyMil / 1000) * fondo.alto;
+      this.lienzo.ubicacion.escala = codigo.escala;
+      this.tamano.value = Math.round(codigo.escala * 100);
+      this.altoVidrio.value = codigo.altoVidrioCm;
+      this.lienzo.dibujar();
+    } else {
+      await this.#elegirFondo(this.fondoActual, false);
+    }
   }
 
-  async #elegirFondo(n, conservar = true) {
+  /** Abre el simulador tal como lo dejó alguien, a partir de su código (ver CodigoSimulacion). */
+  async abrirDesdeCodigo(texto, disenos) {
+    const codigo = CodigoSimulacion.leer(texto);
+    const diseno = codigo && disenos.find((d) => d.id === codigo.id);
+    if (!diseno) return false;
+    await this.abrir(diseno, codigo);
+    return true;
+  }
+
+  async #elegirFondo(n, conservar = true, invertido = null) {
     this.fondoActual = n;
     const fondo = this.fondos[n];
     this.fondoBotones.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
     this.altoVidrio.value = fondo.altoVidrioCm;
     if (!conservar) this.tamano.value = '100';
-    await this.lienzo.mostrar(fondo, this.diseno, { conservarUbicacion: conservar });
-  }
-
-  #descargar() {
-    const copia = this.lienzo.descargable('Simulación · Grafipack');
-    copia.toBlob((blob) => {
-      const enlace = document.createElement('a');
-      enlace.href = URL.createObjectURL(blob);
-      enlace.download = `Muestra-${this.diseno.id}.png`;
-      enlace.click();
-      setTimeout(() => URL.revokeObjectURL(enlace.href), 2000);
-    }, 'image/png');
+    await this.lienzo.mostrar(fondo, this.diseno, { conservarUbicacion: conservar, invertido });
   }
 
   #idPresupuesto() {
@@ -163,13 +174,40 @@ export class VentanaSimulador {
     this.botonPresupuesto.textContent = esta ? 'Agregado al presupuesto ✓ (quitar)' : 'Agregar al presupuesto';
   }
 
+  /** Código de lo que se ve ahora en el simulador. */
+  #codigoActual() {
+    const fondo = this.fondos[this.fondoActual];
+    const u = this.lienzo.ubicacion;
+    return CodigoSimulacion.armar({
+      id: this.diseno.id, fondo: this.fondoActual, dx: u.dx, dy: u.dy, escala: u.escala,
+      invertido: this.lienzo.invertido, altoVidrioCm: Number(this.altoVidrio.value) || fondo.altoVidrioCm,
+      ancho: fondo.ancho, alto: fondo.alto
+    });
+  }
+
+  #notaPresupuesto() {
+    const codigo = this.#codigoActual();
+    const enlace = `${location.origin}${location.pathname}?sim=${codigo}`;
+    return `Diseño ${this.diseno.id} del catálogo de esmerilados. Simulación: ${codigo} (${enlace})`;
+  }
+
+  /** Si el diseño ya está en el presupuesto, mantiene el código al día con lo que ve la persona. */
+  #actualizarCodigo() {
+    if (!this.diseno) return;
+    const id = this.#idPresupuesto();
+    const item = this.carrito.items.find((i) => i.id === id);
+    if (!item || !CodigoSimulacion.buscarEn(item.notas)) return;   // si editó la nota a mano, no la pisamos
+    const nueva = this.#notaPresupuesto();
+    if (item.notas !== nueva) this.carrito.actualizar(id, { notas: nueva });
+  }
+
   #alternarPresupuesto() {
     const id = this.#idPresupuesto();
     if (this.carrito.contiene(id)) {
       this.carrito.quitar(id);
     } else {
       this.carrito.agregar({ id, nombre: `Vinilo esmerilado – diseño ${this.diseno.id}`, precio: null });
-      this.carrito.actualizar(id, { notas: `Diseño ${this.diseno.id} del catálogo de esmerilados` });
+      this.carrito.actualizar(id, { notas: this.#notaPresupuesto() });
     }
     this.#pintarBotonPresupuesto();
   }

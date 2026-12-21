@@ -16,4 +16,8 @@ const ventana = new VentanaSimulador({
   mensajes: new ConstructorMensajeWhatsApp(configuracion.contacto.whatsapp)
 });
 dialogo.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
-await new PantallaCatalogoEsmerilados({ raiz: document.getElementById('catalogo'), repositorio, ventana }).iniciar();
+const pantalla = new PantallaCatalogoEsmerilados({ raiz: document.getElementById('catalogo'), repositorio, ventana });
+await pantalla.iniciar();
+// ?sim=CODIGO recrea la simulación tal como la dejó una persona al pedir su presupuesto.
+const codigoSim = new URLSearchParams(location.search).get('sim');
+if (codigoSim) await ventana.abrirDesdeCodigo(codigoSim, pantalla.disenos);
