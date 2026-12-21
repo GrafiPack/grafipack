@@ -27,15 +27,17 @@ export class TarjetaProducto {
       descripcion.textContent = p.descripcion;
       tarjeta.append(descripcion);
     }
-    if (p.catalogo?.archivo) tarjeta.append(this.#botonCatalogo());
-    tarjeta.append(this.#boton());
+    // Con catalogo.solo el catálogo es el único botón (el pedido se arma ahí, eligiendo el diseño).
+    const solo = Boolean(p.catalogo?.archivo && p.catalogo.solo);
+    if (p.catalogo?.archivo) tarjeta.append(this.#botonCatalogo(solo));
+    if (!solo) tarjeta.append(this.#boton());
     return tarjeta;
   }
 
-  /** Si el producto tiene catálogo de diseños (PDF), un botón lo abre en otra pestaña. */
-  #botonCatalogo() {
+  /** Si el producto tiene catálogo de diseños (PDF), un botón lo abre en otra pestaña. Si es el único botón, se ve como botón principal. */
+  #botonCatalogo(principal) {
     const enlace = document.createElement('a');
-    enlace.className = 'boton boton--borde';
+    enlace.className = principal ? 'boton' : 'boton boton--borde';
     enlace.href = this.producto.catalogo.archivo;
     enlace.target = '_blank';
     enlace.rel = 'noopener';
