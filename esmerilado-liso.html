@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vinilo esmerilado liso en rollos de 60 y 120 cm de ancho. Elegí el ancho, los metros y pedí tu presupuesto.">
+  <title>Esmerilado liso – Grafipack</title>
+  <link rel="icon" href="imagenes/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/esmerilado-liso.css">
+  <script type="module" src="js/frontend/sitio.js"></script>
+  <script type="module" src="js/frontend/esmerilado-liso.js"></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+  <header class="sitio-cabecera" id="sitio-cabecera"></header>
+
+  <main id="contenido">
+    <section class="titulo-pagina">
+      <div class="contenedor">
+        <h1>Esmerilado liso</h1>
+        <p>Vinilo esmerilado sin diseño, por metro.</p>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor liso">
+        <form class="formulario-presupuesto liso__form" id="form-liso" novalidate>
+          <fieldset class="liso__ancho">
+            <legend>Ancho del rollo</legend>
+            <div class="liso__opciones" id="liso-anchos"></div>
+          </fieldset>
+          <label class="campo">Metros a consultar
+            <input type="text" name="metros" inputmode="decimal" placeholder="Ej.: 5" autocomplete="off">
+            <small>Podés poner decimales, por ejemplo 2,5.</small>
+          </label>
+          <ul class="errores" id="liso-errores" role="alert"></ul>
+          <div class="botones-form">
+            <button class="boton" type="submit">Agregar a mi presupuesto</button>
+          </div>
+        </form>
+
+        <div class="liso__fotos">
+          <img src="imagenes/esmerilado-liso/ventana-cocina.jpg" alt="Ventana de cocina con el vidrio esmerilado" loading="lazy">
+          <img src="imagenes/esmerilado-liso/ventanal-bano.jpg" alt="Ventanal de baño con vidrio esmerilado" loading="lazy">
+          <img src="imagenes/esmerilado-liso/puerta-corrediza.jpg" alt="Puerta corrediza con el vidrio esmerilado" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio-pie" id="sitio-pie"></footer>
+</body>
+</html>
