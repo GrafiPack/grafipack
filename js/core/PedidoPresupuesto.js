@@ -17,7 +17,6 @@ export class PedidoPresupuesto {
   validar({ paraMail = false, cantidadDeProductos = 0 } = {}) {
     const errores = {};
     if (!this.nombre) errores.nombre = 'Escribí tu nombre.';
-    if (!this.sector) errores.sector = 'Elegí si es para industria o particulares.';
     if (!this.queNecesita && cantidadDeProductos === 0) {
       errores.queNecesita = 'Sumá productos a tu presupuesto o contanos qué necesitás.';
     }

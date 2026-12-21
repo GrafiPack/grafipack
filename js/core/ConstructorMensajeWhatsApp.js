@@ -7,12 +7,11 @@ export class ConstructorMensajeWhatsApp {
 
   /** @param pedido PedidoPresupuesto  @param items lista de ItemPedido (del carrito) */
   armarTexto(pedido, items = []) {
-    const sector = pedido.sector === 'industria' ? 'Industria' : 'Particulares';
     const lineas = [
       'Hola Grafipack, quiero pedir un presupuesto.',
-      `Nombre: ${pedido.nombre}`,
-      `Para: ${sector}`
+      `Nombre: ${pedido.nombre}`
     ];
+    if (pedido.sector) lineas.push(`Para: ${pedido.sector === 'industria' ? 'Industria' : 'Particulares'}`);
     if (items.length > 0) {
       lineas.push('', 'Quiero presupuesto de:');
       items.forEach((item, i) => {
