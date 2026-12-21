@@ -27,7 +27,6 @@ export class VentanaSimulador {
     this.fondoPropio = this.#fondoDeFoto(this.almacenFoto.leer());
     this.diseno = null;
     this.#armar();
-    this.dialogo.addEventListener('click', (e) => { if (e.target === this.dialogo) this.dialogo.close(); });
   }
 
   #armar() {
