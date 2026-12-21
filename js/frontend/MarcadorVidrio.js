@@ -145,7 +145,8 @@ export class MarcadorVidrio {
     entrada.min = '20';
     entrada.max = '500';
     entrada.setAttribute('aria-label', nombre);
-    etiqueta.append(clase === 'ancho' ? 'Ancho' : 'Alto', entrada, 'cm');
+    etiqueta.title = nombre;
+    etiqueta.append(entrada, 'cm');
     return { etiqueta, entrada };
   }
 
