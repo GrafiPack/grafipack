@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21T05:13:47+00:00",
+ "generado": "2026-12-21T05:44:21+00:00",
  "fondos": [
   {
    "id": "fondo-1",
@@ -67,6 +67,9 @@
   {
    "id": "ESM-001",
    "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "mariposas",
     "dientes de león",
@@ -85,8 +88,33 @@
    "alto": 640
   },
   {
+   "id": "ESM-004",
+   "categoria": "Esquineros y guardas",
+   "categorias": [
+    "Esquineros y guardas"
+   ],
+   "palabras": [
+    "esquinero",
+    "hojas",
+    "enredadera",
+    "floral"
+   ],
+   "descripcion": "Motivo de esquinero y hojas. Uso sugerido: puerta, ventana.",
+   "anchoCm": 77,
+   "altoCm": 161,
+   "escalaReal": true,
+   "campo": false,
+   "tipo": "esquinero",
+   "origen": 2,
+   "ancho": 482,
+   "alto": 640
+  },
+  {
    "id": "ESM-006",
    "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "árbol",
     "hojas",
@@ -106,6 +134,9 @@
   {
    "id": "ESM-007",
    "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "bambú",
     "cañas",
@@ -125,6 +156,9 @@
   {
    "id": "ESM-010",
    "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "bambú",
     "hojas",
@@ -142,8 +176,32 @@
    "alto": 640
   },
   {
+   "id": "ESM-012",
+   "categoria": "Esquineros y guardas",
+   "categorias": [
+    "Esquineros y guardas"
+   ],
+   "palabras": [
+    "enredadera",
+    "flores pequeñas",
+    "franja vertical"
+   ],
+   "descripcion": "Motivo de enredadera y flores pequeñas. Uso sugerido: puerta, lateral de puerta.",
+   "anchoCm": 12.1,
+   "altoCm": 82.5,
+   "escalaReal": true,
+   "campo": false,
+   "tipo": "",
+   "origen": 1,
+   "ancho": 115,
+   "alto": 640
+  },
+  {
    "id": "ESM-025",
    "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "flor",
     "lirio",
@@ -163,6 +221,9 @@
   {
    "id": "ESM-026",
    "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "rama",
     "hojas",
@@ -182,6 +243,9 @@
   {
    "id": "ESM-027",
    "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "dientes de león",
     "semillas al viento"
@@ -197,8 +261,33 @@
    "alto": 640
   },
   {
+   "id": "ESM-034",
+   "categoria": "Esquineros y guardas",
+   "categorias": [
+    "Esquineros y guardas"
+   ],
+   "palabras": [
+    "esquinero",
+    "rosas",
+    "floral",
+    "marco"
+   ],
+   "descripcion": "Motivo de esquinero y rosas. Uso sugerido: puerta, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "esquinero",
+   "origen": 0,
+   "ancho": 635,
+   "alto": 640
+  },
+  {
    "id": "ESM-038",
    "categoria": "Geométrico y abstracto",
+   "categorias": [
+    "Geométrico y abstracto"
+   ],
    "palabras": [
     "líneas",
     "círculos",
@@ -218,6 +307,9 @@
   {
    "id": "ESM-053",
    "categoria": "Patrones",
+   "categorias": [
+    "Patrones"
+   ],
    "palabras": [
     "volutas",
     "patrón",
@@ -237,6 +329,9 @@
   {
    "id": "ESM-058",
    "categoria": "Patrones",
+   "categorias": [
+    "Patrones"
+   ],
    "palabras": [
     "círculos",
     "espirales",
@@ -256,6 +351,9 @@
   {
    "id": "ESM-059",
    "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "hierbas",
     "juncos",
@@ -275,6 +373,9 @@
   {
    "id": "ESM-061",
    "categoria": "Patrones",
+   "categorias": [
+    "Patrones"
+   ],
    "palabras": [
     "volutas",
     "patrón",
@@ -293,6 +394,9 @@
   {
    "id": "ESM-062",
    "categoria": "Patrones",
+   "categorias": [
+    "Patrones"
+   ],
    "palabras": [
     "guarda",
     "chevron",
@@ -311,6 +415,9 @@
   {
    "id": "ESM-063",
    "categoria": "Geométrico y abstracto",
+   "categorias": [
+    "Geométrico y abstracto"
+   ],
    "palabras": [
     "red",
     "puntos",
@@ -330,6 +437,9 @@
   {
    "id": "ESM-065",
    "categoria": "Patrones",
+   "categorias": [
+    "Patrones"
+   ],
    "palabras": [
     "puntos",
     "dientes de león",
@@ -349,6 +459,9 @@
   {
    "id": "ESM-066",
    "categoria": "Patrones",
+   "categorias": [
+    "Patrones"
+   ],
    "palabras": [
     "cebra",
     "rayas",
@@ -368,6 +481,9 @@
   {
    "id": "ESM-067",
    "categoria": "Geométrico y abstracto",
+   "categorias": [
+    "Geométrico y abstracto"
+   ],
    "palabras": [
     "círculos entrelazados",
     "geométrico",
@@ -386,6 +502,9 @@
   {
    "id": "ESM-070",
    "categoria": "Geométrico y abstracto",
+   "categorias": [
+    "Geométrico y abstracto"
+   ],
    "palabras": [
     "líneas onduladas",
     "hierbas",
@@ -404,6 +523,9 @@
   {
    "id": "ESM-071",
    "categoria": "Patrones",
+   "categorias": [
+    "Patrones"
+   ],
    "palabras": [
     "ondas finas",
     "líneas",
@@ -420,8 +542,53 @@
    "alto": 640
   },
   {
-   "id": "ESM-078",
+   "id": "ESM-074",
    "categoria": "Esquineros y guardas",
+   "categorias": [
+    "Esquineros y guardas"
+   ],
+   "palabras": [
+    "guarda",
+    "rama",
+    "franja fina"
+   ],
+   "descripcion": "Motivo de guarda y rama. Uso sugerido: puerta, lateral.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "guarda",
+   "origen": 1,
+   "ancho": 74,
+   "alto": 640
+  },
+  {
+   "id": "ESM-076",
+   "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
+   "palabras": [
+    "enredadera",
+    "flores pequeñas",
+    "franja"
+   ],
+   "descripcion": "Motivo de enredadera y flores pequeñas. Uso sugerido: puerta, lateral.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "guarda",
+   "origen": 1,
+   "ancho": 278,
+   "alto": 640
+  },
+  {
+   "id": "ESM-078",
+   "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "franja",
     "rosas",
@@ -432,14 +599,17 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
-   "tipo": "esquinero",
+   "tipo": "",
    "origen": 1,
-   "ancho": 253,
+   "ancho": 319,
    "alto": 640
   },
   {
    "id": "ESM-079",
    "categoria": "Patrones",
+   "categorias": [
+    "Patrones"
+   ],
    "palabras": [
     "flores pequeñas",
     "tallos",
@@ -458,6 +628,9 @@
   {
    "id": "ESM-080",
    "categoria": "Geométrico y abstracto",
+   "categorias": [
+    "Geométrico y abstracto"
+   ],
    "palabras": [
     "ondas",
     "líneas",
@@ -476,6 +649,9 @@
   {
    "id": "ESM-084",
    "categoria": "Patrones",
+   "categorias": [
+    "Patrones"
+   ],
    "palabras": [
     "formas orgánicas",
     "retícula",
@@ -494,6 +670,9 @@
   {
    "id": "ESM-087",
    "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "hojas",
     "contorno",
@@ -510,8 +689,32 @@
    "alto": 640
   },
   {
+   "id": "ESM-092",
+   "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
+   "palabras": [
+    "flores silvestres",
+    "tallos",
+    "minimalista"
+   ],
+   "descripcion": "Motivo de flores silvestres y tallos. Uso sugerido: ventana, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "",
+   "origen": 1,
+   "ancho": 395,
+   "alto": 640
+  },
+  {
    "id": "ESM-094",
    "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "dientes de león",
     "viento",
@@ -530,6 +733,9 @@
   {
    "id": "ESM-097",
    "categoria": "Patrones",
+   "categorias": [
+    "Patrones"
+   ],
    "palabras": [
     "hojas",
     "patrón",
@@ -549,6 +755,9 @@
   {
    "id": "ESM-099",
    "categoria": "Geométrico y abstracto",
+   "categorias": [
+    "Geométrico y abstracto"
+   ],
    "palabras": [
     "espirales",
     "círculos",
@@ -567,6 +776,9 @@
   {
    "id": "ESM-100",
    "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "tulipanes",
     "flores",
@@ -586,6 +798,9 @@
   {
    "id": "ESM-101",
    "categoria": "Patrones",
+   "categorias": [
+    "Patrones"
+   ],
    "palabras": [
     "flores",
     "floral denso",
@@ -604,6 +819,9 @@
   {
    "id": "ESM-102",
    "categoria": "Infantil",
+   "categorias": [
+    "Infantil"
+   ],
    "palabras": [
     "corazones",
     "flores",
@@ -623,6 +841,9 @@
   {
    "id": "ESM-110",
    "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "bambú",
     "caña",
@@ -641,6 +862,9 @@
   {
    "id": "ESM-111",
    "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "bambú",
     "cañas",
@@ -659,6 +883,9 @@
   {
    "id": "ESM-112",
    "categoria": "Geométrico y abstracto",
+   "categorias": [
+    "Geométrico y abstracto"
+   ],
    "palabras": [
     "garabatos",
     "trazos libres",
@@ -677,6 +904,9 @@
   {
    "id": "ESM-118",
    "categoria": "Patrones",
+   "categorias": [
+    "Patrones"
+   ],
    "palabras": [
     "puntos",
     "lunares",
@@ -693,8 +923,54 @@
    "alto": 640
   },
   {
+   "id": "ESM-121",
+   "categoria": "Geométrico y abstracto",
+   "categorias": [
+    "Geométrico y abstracto"
+   ],
+   "palabras": [
+    "círculos",
+    "aros",
+    "trazos"
+   ],
+   "descripcion": "Motivo de círculos y aros. Uso sugerido: mampara, ventana.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "",
+   "origen": 1,
+   "ancho": 269,
+   "alto": 640
+  },
+  {
+   "id": "ESM-147",
+   "categoria": "Geométrico y abstracto",
+   "categorias": [
+    "Geométrico y abstracto"
+   ],
+   "palabras": [
+    "red",
+    "triángulos",
+    "polígonos",
+    "geométrico"
+   ],
+   "descripcion": "Motivo de red y triángulos. Uso sugerido: oficina, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "",
+   "origen": 1,
+   "ancho": 381,
+   "alto": 640
+  },
+  {
    "id": "ESM-186",
    "categoria": "Geométrico y abstracto",
+   "categorias": [
+    "Geométrico y abstracto"
+   ],
    "palabras": [
     "hexágonos",
     "líneas",
@@ -713,6 +989,9 @@
   {
    "id": "ESM-204",
    "categoria": "Texto y frases",
+   "categorias": [
+    "Texto y frases"
+   ],
    "palabras": [
     "palabras",
     "conceptos",
@@ -731,6 +1010,9 @@
   {
    "id": "ESM-205",
    "categoria": "Texto y frases",
+   "categorias": [
+    "Texto y frases"
+   ],
    "palabras": [
     "frase",
     "verbos",
@@ -749,6 +1031,9 @@
   {
    "id": "ESM-211",
    "categoria": "Música",
+   "categorias": [
+    "Música"
+   ],
    "palabras": [
     "pentagrama",
     "notas",
@@ -767,6 +1052,9 @@
   {
    "id": "ESM-235",
    "categoria": "Gastronomía",
+   "categorias": [
+    "Gastronomía"
+   ],
    "palabras": [
     "cocina",
     "palabras",
@@ -785,6 +1073,9 @@
   {
    "id": "ESM-269",
    "categoria": "Celosías",
+   "categorias": [
+    "Celosías"
+   ],
    "palabras": [
     "celosía",
     "calado",
@@ -806,6 +1097,9 @@
   {
    "id": "ESM-287",
    "categoria": "Celosías",
+   "categorias": [
+    "Celosías"
+   ],
    "palabras": [
     "celosía",
     "calado",
@@ -827,6 +1121,9 @@
   {
    "id": "ESM-300",
    "categoria": "Celosías",
+   "categorias": [
+    "Celosías"
+   ],
    "palabras": [
     "celosía",
     "calado",
@@ -848,6 +1145,9 @@
   {
    "id": "ESM-404",
    "categoria": "Geométrico y abstracto",
+   "categorias": [
+    "Geométrico y abstracto"
+   ],
    "palabras": [
     "geométrico",
     "chevrones",
@@ -870,6 +1170,9 @@
   {
    "id": "ESM-426",
    "categoria": "Gastronomía",
+   "categorias": [
+    "Gastronomía"
+   ],
    "palabras": [
     "ducha",
     "baño",
@@ -889,6 +1192,9 @@
   {
    "id": "ESM-439",
    "categoria": "Geométrico y abstracto",
+   "categorias": [
+    "Geométrico y abstracto"
+   ],
    "palabras": [
     "circuito",
     "líneas",
@@ -911,7 +1217,11 @@
   },
   {
    "id": "ESM-442",
-   "categoria": "Floral y naturaleza",
+   "categoria": "Esquineros y guardas",
+   "categorias": [
+    "Esquineros y guardas",
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "rosas",
     "flores",
@@ -933,6 +1243,9 @@
   {
    "id": "ESM-443",
    "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "rosas",
     "flores",
@@ -950,12 +1263,15 @@
    "campo": false,
    "tipo": "guarda",
    "origen": 1,
-   "ancho": 321,
+   "ancho": 342,
    "alto": 640
   },
   {
    "id": "ESM-448",
    "categoria": "Floral y naturaleza",
+   "categorias": [
+    "Floral y naturaleza"
+   ],
    "palabras": [
     "tulipán",
     "flores",
@@ -969,10 +1285,10 @@
    "anchoCm": 24.4,
    "altoCm": 69.8,
    "escalaReal": true,
-   "campo": true,
+   "campo": false,
    "tipo": "",
    "origen": 1,
-   "ancho": 224,
+   "ancho": 289,
    "alto": 640
   }
  ]
