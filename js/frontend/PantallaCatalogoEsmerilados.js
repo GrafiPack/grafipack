@@ -33,12 +33,18 @@ export class PantallaCatalogoEsmerilados {
     const categorias = await this.repositorio.categorias();
     this.filtros.replaceChildren(
       this.#chip('', `Todos (${this.disenos.length})`),
-      ...categorias.map((c) => this.#chip(c, `${c} (${this.disenos.filter((d) => d.categoria === c).length})`))
+      ...categorias.map((c) => this.#chip(c, `${c} (${this.disenos.filter((d) => this.#pertenece(d, c)).length})`))
     );
     this.buscador.addEventListener('input', () => { this.texto = this.buscador.value; this.#aplicar(); });
     this.masBoton.addEventListener('click', () => this.#mostrarMas());
     this.#aplicar();
     this.#abrirDesdeEnlace();
+  }
+
+  /** Un diseño entra en su categoría; esquineros y guardas también entran en "Esquineros y guardas". */
+  #pertenece(diseno, categoria) {
+    if (diseno.categoria === categoria) return true;
+    return categoria === 'Esquineros y guardas' && (diseno.esquinero || diseno.guarda);
   }
 
   #chip(categoria, texto) {
@@ -51,7 +57,7 @@ export class PantallaCatalogoEsmerilados {
 
   #aplicar() {
     for (const b of this.filtros.children) b.setAttribute('aria-pressed', String(b.dataset.categoria === this.categoria));
-    this.visibles = this.disenos.filter((d) => (!this.categoria || d.categoria === this.categoria) && d.coincide(this.texto));
+    this.visibles = this.disenos.filter((d) => (!this.categoria || this.#pertenece(d, this.categoria)) && d.coincide(this.texto));
     this.rejilla.replaceChildren();
     this.mostrados = 0;
     this.vacio.hidden = this.visibles.length > 0;
