@@ -42,6 +42,11 @@ export class Configuracion {
     return this.datos.trabajos?.tipos ?? [];
   }
 
+  /** Anchos de rollo del esmerilado liso, en cm. */
+  get anchosEsmeriladoLiso() {
+    return this.datos.esmeriladoLiso?.anchos ?? [60, 120];
+  }
+
   get tamanoImpresion() {
     return this.datos.tamanoImpresion;
   }
