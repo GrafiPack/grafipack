@@ -113,6 +113,10 @@ export class MarcadorVidrio {
     // Medidas escritas sobre las líneas del marco: ancho arriba, alto al costado.
     this.inAncho = this.#casillaMedida('Ancho del vidrio en centímetros', 'ancho');
     this.inAlto = this.#casillaMedida('Alto del vidrio en centímetros', 'alto');
+    for (const { entrada } of [this.inAncho, this.inAlto]) {
+      entrada.addEventListener('input', () => { this.error.textContent = ''; this.avisado = false; });
+    }
+    this.avisado = false;
     this.caja = crear('div', 'marcador-caja');
     this.caja.append(this.lienzo, this.inAncho.etiqueta, this.inAlto.etiqueta);
 
@@ -211,6 +215,7 @@ export class MarcadorVidrio {
     if (!this.arrastre) return;
     const p = this.#punto(e);
     const m = this.marco;
+    this.avisado = false;
     const { width: W, height: H } = this.foto;
     const limitar = (v, a, b) => Math.min(Math.max(v, a), b);
     if (this.arrastre.tipo === 'marco') {
@@ -237,6 +242,16 @@ export class MarcadorVidrio {
       return;
     }
     const { x0, y0, x1, y1 } = this.marco;
+    // Si la forma del marco no se parece a las medidas (por ejemplo ancho y alto invertidos), avisa una vez.
+    const forma = (x1 - x0) / (y1 - y0);
+    const medidas = anchoVidrioCm / altoVidrioCm;
+    if (!this.avisado && Math.max(forma, medidas) / Math.min(forma, medidas) > 1.35) {
+      this.avisado = true;
+      const marco = forma < 1 ? 'más alto que ancho' : 'más ancho que alto';
+      const dicen = medidas < 1 ? 'más alto que ancho' : 'más ancho que alto';
+      this.error.textContent = `Revisá las medidas: el marco que dibujaste es ${marco}, pero los centímetros que escribiste dan un vidrio ${dicen}. ¿Cambiaste ancho y alto? Si están bien, tocá “Usar esta foto” otra vez.`;
+      return;
+    }
     this.#terminar({
       dataUrl: this.foto.toDataURL('image/jpeg', 0.82),
       x: Math.round(x0), y: Math.round(y0), ancho: Math.round(x1 - x0), alto: Math.round(y1 - y0),
