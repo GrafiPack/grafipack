@@ -4,10 +4,12 @@ import { carrito } from './carritoCompartido.js';
 
 // Punto de entrada de esmerilado-liso.html.
 const configuracion = await Configuracion.cargar();
-new PantallaEsmeriladoLiso({
+const pantalla = new PantallaEsmeriladoLiso({
   formulario: document.getElementById('form-liso'),
   anchos: document.getElementById('liso-anchos'),
   errores: document.getElementById('liso-errores'),
   carrito,
   destino: 'presupuesto.html'
-}).iniciar(configuracion.anchosEsmeriladoLiso);
+});
+pantalla.iniciar(configuracion.anchosEsmeriladoLiso);
+pantalla.activarGaleria(document.getElementById('liso-galeria'), document.getElementById('liso-visor'));

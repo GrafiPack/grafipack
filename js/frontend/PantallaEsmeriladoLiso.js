@@ -10,6 +10,18 @@ export class PantallaEsmeriladoLiso {
     this.destino = destino;
   }
 
+  /** Galería: al tocar una miniatura se muestra esa foto en grande. */
+  activarGaleria(galeria, visor) {
+    const botones = [...galeria.querySelectorAll('.liso__mini')];
+    botones.forEach((b) =>
+      b.addEventListener('click', () => {
+        visor.src = b.dataset.src;
+        visor.alt = b.dataset.alt;
+        botones.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+      })
+    );
+  }
+
   iniciar(anchos) {
     this.consulta = new ConsultaEsmeriladoLiso(anchos);
     this.contenedorAnchos.replaceChildren(...anchos.map((a, i) => this.#opcion(a, i === 0)));
