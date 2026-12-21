@@ -242,12 +242,12 @@ export class VentanaSimulador {
       codigo = CodigoSimulacion.leer(CodigoSimulacion.buscarEn(item?.notas));
     }
     this.titulo.textContent = `Diseño ${diseno.id}`;
-    this.detalle.textContent = [diseno.categoria, diseno.medidaTexto].filter(Boolean).join(' · ');
+    this.detalle.textContent = [diseno.categorias.join(', '), diseno.medidaTexto].filter(Boolean).join(' · ');
     this.lienzo.lienzo.setAttribute('aria-label', `Simulación del diseño ${diseno.id} sobre un vidrio`);
     this.grupoEsquinas.hidden = !diseno.esquinero;
     this.grupoGuarda.hidden = !diseno.guarda;
     this.grupoRepetir.hidden = !diseno.mosaico;
-    this.botonReflejar.hidden = !!diseno.tipo || diseno.categoria === 'Texto y frases';   // un texto reflejado se lee al revés
+    this.botonReflejar.hidden = !!diseno.tipo || diseno.categorias.includes('Texto y frases');   // un texto reflejado se lee al revés
     this.#pintarBotonPresupuesto();
     this.tamano.value = '100';
     if (!this.dialogo.open) this.dialogo.showModal();

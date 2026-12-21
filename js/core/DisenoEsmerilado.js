@@ -1,8 +1,9 @@
 /** Un diseño del catálogo de vinilo esmerilado (data/disenos-esmerilados.json). No toca la pantalla. */
 export class DisenoEsmerilado {
-  constructor({ id, categoria, palabras = [], descripcion = '', anchoCm = null, altoCm = null, escalaReal = false, campo = false, tipo = '', origen = 1, ancho = 1, alto = 1 }) {
+  constructor({ id, categoria, categorias = null, palabras = [], descripcion = '', anchoCm = null, altoCm = null, escalaReal = false, campo = false, tipo = '', origen = 1, ancho = 1, alto = 1 }) {
     this.id = id;
-    this.categoria = categoria;
+    this.categorias = categorias?.length ? categorias : [categoria];   // puede estar en varias; la primera es la principal
+    this.categoria = this.categorias[0];
     this.palabras = palabras;
     this.descripcion = descripcion;
     this.anchoCm = anchoCm;
@@ -33,7 +34,7 @@ export class DisenoEsmerilado {
   coincide(texto) {
     const buscado = DisenoEsmerilado.normalizar(texto);
     if (!buscado) return true;
-    const pajar = DisenoEsmerilado.normalizar([this.id, this.categoria, this.palabras.join(' '), this.descripcion].join(' '));
+    const pajar = DisenoEsmerilado.normalizar([this.id, ...this.categorias, this.palabras.join(' '), this.descripcion].join(' '));
     return buscado.split(/\s+/).every((palabra) => pajar.includes(palabra));
   }
 

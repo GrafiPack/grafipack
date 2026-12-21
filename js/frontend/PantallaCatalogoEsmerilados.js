@@ -43,7 +43,7 @@ export class PantallaCatalogoEsmerilados {
 
   /** Un diseño entra en su categoría; esquineros y guardas también entran en "Esquineros y guardas". */
   #pertenece(diseno, categoria) {
-    if (diseno.categoria === categoria) return true;
+    if (diseno.categorias.includes(categoria)) return true;
     return categoria === 'Esquineros y guardas' && (diseno.esquinero || diseno.guarda);
   }
 
