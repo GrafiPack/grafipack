@@ -181,7 +181,7 @@ export class VentanaSimulador {
 
   /** Arma el fondo (con su zona de vidrio) a partir de la foto guardada, o null. */
   #fondoDeFoto(foto) {
-    return foto ? { id: `propio-${foto.id}`, nombre: 'Mi ventana', archivo: foto.dataUrl, x: foto.x, y: foto.y, ancho: foto.ancho, alto: foto.alto, altoVidrioCm: foto.altoVidrioCm, propio: true } : null;
+    return foto ? { id: `propio-${foto.id}`, nombre: 'Mi ventana', archivo: foto.dataUrl, x: foto.x, y: foto.y, ancho: foto.ancho, alto: foto.alto, anchoVidrioCm: foto.anchoVidrioCm, altoVidrioCm: foto.altoVidrioCm, propio: true } : null;
   }
 
   #fondoDe(n) {
@@ -314,7 +314,8 @@ export class VentanaSimulador {
   #notaPresupuesto() {
     const codigo = this.#codigoActual();
     const enlace = `${location.origin}${location.pathname}?sim=${codigo}`;
-    const foto = this.fondoActual === -1 ? ' Foto propia del cliente: la manda por WhatsApp.' : '';
+    const vidrio = this.fondoPropio?.anchoVidrioCm ? ` (vidrio de ${this.fondoPropio.anchoVidrioCm} × ${Number(this.altoVidrio.value) || this.fondoPropio.altoVidrioCm} cm)` : '';
+    const foto = this.fondoActual === -1 ? ` Foto propia del cliente${vidrio}: la manda por WhatsApp.` : '';
     return `Diseño ${this.diseno.id} del catálogo de esmerilados. Simulación: ${codigo} (${enlace})${foto}`;
   }
 

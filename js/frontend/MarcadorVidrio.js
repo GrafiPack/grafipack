@@ -10,7 +10,7 @@ function crear(etiqueta, clase, texto) {
 
 /**
  * Ventana para usar la foto propia: explica cómo sacarla, la achica y deja marcar el vidrio
- * arrastrando las 4 esquinas de un marco. Devuelve { dataUrl, x, y, ancho, alto, altoVidrioCm } o null. Solo presentación.
+ * arrastrando las 4 esquinas de un marco. Devuelve { dataUrl, x, y, ancho, alto, anchoVidrioCm, altoVidrioCm } o null. Solo presentación.
  */
 export class MarcadorVidrio {
   constructor() {
@@ -110,15 +110,11 @@ export class MarcadorVidrio {
     this.lienzo.addEventListener('pointerup', () => { this.arrastre = null; });
     this.lienzo.addEventListener('pointercancel', () => { this.arrastre = null; });
 
-    const alto = crear('input');
-    alto.type = 'number';
-    alto.min = '30';
-    alto.max = '500';
-    alto.value = '200';
-    alto.id = 'marcador-alto';
-    const etiqueta = crear('label', 'campo-chico', 'Alto del vidrio (cm)');
-    etiqueta.htmlFor = 'marcador-alto';
-    this.alto = alto;
+    // Medidas escritas sobre las líneas del marco: ancho arriba, alto al costado.
+    this.inAncho = this.#casillaMedida('Ancho del vidrio en centímetros', 'ancho');
+    this.inAlto = this.#casillaMedida('Alto del vidrio en centímetros', 'alto');
+    this.caja = crear('div', 'marcador-caja');
+    this.caja.append(this.lienzo, this.inAncho.etiqueta, this.inAlto.etiqueta);
 
     const usar = crear('button', 'boton', 'Usar esta foto');
     usar.type = 'button';
@@ -128,23 +124,43 @@ export class MarcadorVidrio {
     otra.addEventListener('click', () => this.#pasoFoto());
     this.error = crear('p', 'marcador-error');
 
-    const medida = crear('div', 'simulador-grupo');
-    medida.append(etiqueta, alto);
     const acciones = crear('div', 'simulador-acciones');
     acciones.append(usar, otra);
     const cuerpo = crear('div', 'marcador-cuerpo');
     cuerpo.append(
       crear('h2', '', 'Marcá tu vidrio'),
-      crear('p', 'simulador-ayuda', 'Arrastrá las 4 esquinas del marco naranja hasta que quede justo sobre el vidrio (solo la parte de vidrio, sin el marco de la ventana).'),
-      this.lienzo, medida,
-      crear('p', 'simulador-ayuda', 'Medilo con una cinta y escribí el alto del vidrio. Si no lo sabés, poné un número aproximado: después lo vemos con vos.'),
-      this.error, acciones
+      crear('p', 'simulador-ayuda', '1) Arrastrá las 4 esquinas del marco naranja hasta que quede justo sobre el vidrio (sin el marco de la ventana).'),
+      crear('p', 'simulador-ayuda', '2) Escribí el ancho (arriba) y el alto (al costado) del vidrio en centímetros, sobre las líneas del marco. Medilo con una cinta.'),
+      this.caja, this.error, acciones
     );
     this.dialogo.replaceChildren(this.#cerrar(), cuerpo);
     this.#pintar();
   }
 
+  #casillaMedida(nombre, clase) {
+    const etiqueta = crear('label', `marcador-medida marcador-medida--${clase}`);
+    const entrada = crear('input');
+    entrada.type = 'number';
+    entrada.inputMode = 'decimal';
+    entrada.min = '20';
+    entrada.max = '500';
+    entrada.placeholder = clase;
+    entrada.setAttribute('aria-label', nombre);
+    etiqueta.append(entrada, 'cm');
+    return { etiqueta, entrada };
+  }
+
+  /** Pone las casillas de medida sobre la línea de arriba y la del costado del marco. */
+  #ubicarMedidas() {
+    const { x0, y0, x1, y1 } = this.marco;
+    const { width: W, height: H } = this.foto;
+    const entre = (v, a, b) => Math.min(Math.max(v, a), b);
+    Object.assign(this.inAncho.etiqueta.style, { left: `${entre(((x0 + x1) / 2 / W) * 100, 12, 88)}%`, top: `${entre((y0 / H) * 100, 3, 97)}%` });
+    Object.assign(this.inAlto.etiqueta.style, { left: `${entre((x0 / W) * 100, 9, 91)}%`, top: `${entre(((y0 + y1) / 2 / H) * 100, 6, 94)}%` });
+  }
+
   #pintar() {
+    this.#ubicarMedidas();
     const c = this.lienzo.getContext('2d');
     const { x0, y0, x1, y1 } = this.marco;
     const k = this.lienzo.width / (this.lienzo.clientWidth || this.lienzo.width);
@@ -213,16 +229,18 @@ export class MarcadorVidrio {
   }
 
   #confirmar() {
-    const altoVidrioCm = Number(this.alto.value);
-    if (!(altoVidrioCm >= 30 && altoVidrioCm <= 500)) {
-      this.error.textContent = 'Escribí el alto del vidrio en centímetros (entre 30 y 500).';
+    const anchoVidrioCm = Number(this.inAncho.entrada.value);
+    const altoVidrioCm = Number(this.inAlto.entrada.value);
+    const bien = (n) => n >= 20 && n <= 500;
+    if (!bien(anchoVidrioCm) || !bien(altoVidrioCm)) {
+      this.error.textContent = 'Escribí el ancho y el alto del vidrio en centímetros (entre 20 y 500), sobre las líneas del marco.';
       return;
     }
     const { x0, y0, x1, y1 } = this.marco;
     this.#terminar({
       dataUrl: this.foto.toDataURL('image/jpeg', 0.82),
       x: Math.round(x0), y: Math.round(y0), ancho: Math.round(x1 - x0), alto: Math.round(y1 - y0),
-      altoVidrioCm
+      anchoVidrioCm, altoVidrioCm
     });
   }
 }

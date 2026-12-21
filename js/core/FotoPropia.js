@@ -1,7 +1,7 @@
 /**
  * Foto de la ventana del cliente, con la zona de vidrio marcada, guardada en su navegador
  * (localStorage). No se sube a ningún servidor. Guarda una sola foto: la última que usó.
- * Datos: { id, dataUrl, x, y, ancho, alto, altoVidrioCm } (medidas en píxeles de la foto).
+ * Datos: { id, dataUrl, x, y, ancho, alto, anchoVidrioCm, altoVidrioCm } (x, y, ancho y alto en píxeles de la foto; las otras en cm).
  */
 export class FotoPropia {
   constructor(clave = 'grafipack.fotoPropia') {
