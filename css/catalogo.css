@@ -1,0 +1,48 @@
+/* Catálogo de esmerilados y simulador (catalogo-esmerilados.html). Usa las variables de base.css. */
+.catalogo-barra { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem 1.5rem; margin-bottom: 1rem; }
+.campo-buscador { display: grid; gap: .3rem; font-weight: 600; flex: 1 1 18rem; max-width: 28rem; }
+.campo-buscador input { font: inherit; font-weight: 400; padding: .6rem .8rem; border: 1px solid var(--linea); border-radius: 999px; width: 100%; }
+.catalogo-contador { margin: 0; color: #4a5160; font-size: .95rem; }
+
+.rejilla-disenos { display: grid; gap: .75rem; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 40rem) { .rejilla-disenos { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 60rem) { .rejilla-disenos { grid-template-columns: repeat(5, 1fr); } }
+.tarjeta-diseno {
+  font: inherit; cursor: pointer; padding: .6rem; background: var(--fondo); color: var(--tinta);
+  border: 1px solid var(--linea); border-radius: var(--radio); display: flex; flex-direction: column; align-items: center; gap: .4rem;
+}
+.tarjeta-diseno:hover { border-color: var(--marca); }
+.tarjeta-diseno img { width: 100%; height: 11rem; object-fit: contain; }
+.tarjeta-diseno-codigo { font-size: .85rem; font-weight: 700; color: #4a5160; }
+.catalogo-mas { text-align: center; margin: 1.5rem 0 0; }
+
+/* Simulador */
+.simulador { width: min(72rem, 96vw); max-height: 94vh; padding: 0; border: 0; border-radius: var(--radio); overflow: auto; }
+.simulador::backdrop { background: rgba(0,0,0,.6); }
+.simulador-cerrar {
+  position: absolute; top: .4rem; right: .6rem; z-index: 2; width: 2.4rem; height: 2.4rem; font-size: 1.6rem; line-height: 1;
+  border-radius: 50%; border: 0; background: var(--tinta); color: #fff; cursor: pointer;
+}
+.simulador-cuerpo { display: grid; gap: 1rem; padding: 1rem; }
+@media (min-width: 52rem) { .simulador-cuerpo { grid-template-columns: 1.3fr 1fr; padding: 1.25rem; } }
+.simulador-izquierda { background: var(--suave); border-radius: var(--radio); display: flex; align-items: center; justify-content: center; min-height: 14rem; }
+.simulador-lienzo { max-width: 100%; max-height: 78vh; width: auto; height: auto; touch-action: none; cursor: grab; border-radius: .4rem; }
+.simulador-lienzo:active { cursor: grabbing; }
+.simulador-derecha h2 { margin-bottom: .1rem; padding-right: 2.5rem; }
+.simulador-derecha h3 { margin: .9rem 0 .4rem; font-size: 1rem; }
+.simulador-detalle { color: #4a5160; margin-bottom: .5rem; }
+.simulador-fondos { display: flex; flex-wrap: wrap; gap: .5rem; }
+.simulador-fondos button { padding: 0; width: 4.6rem; height: 4.6rem; border: 3px solid transparent; border-radius: 8px; overflow: hidden; background: none; cursor: pointer; }
+.simulador-fondos img { width: 100%; height: 100%; object-fit: cover; }
+.simulador-fondos button[aria-pressed="true"] { border-color: var(--acento); }
+.simulador-ajustes { display: grid; gap: .6rem; margin-top: .9rem; }
+.simulador-grupo { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.campo-chico { font-weight: 600; font-size: .92rem; }
+.simulador-grupo input[type="number"] { width: 5rem; font: inherit; padding: .35rem; border: 1px solid var(--linea); border-radius: .5rem; }
+.simulador-grupo input[type="range"] { flex: 1 1 8rem; accent-color: var(--acento); }
+.simulador-ayuda { font-size: .88rem; color: #4a5160; margin: .6rem 0; }
+.simulador-acciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.simulador-acciones .boton { padding: .55rem 1.1rem; font-size: .95rem; }
+
+/* El atributo hidden debe ganar sobre los estilos de botón */
+#catalogo-esmerilados [hidden], .catalogo-mas[hidden], [hidden] { display: none !important; }

@@ -37,4 +37,10 @@ export class ConstructorMensajeWhatsApp {
   enlaceDirecto() {
     return `https://wa.me/${this.numero}`;
   }
+
+  /** Enlace para consultar por un diseño del catálogo de esmerilados (código, ej. ESM-123). */
+  armarConsultaDiseno(codigo) {
+    const texto = `Hola Grafipack, me interesa el diseño ${codigo} en vinilo esmerilado. ¿Me pasan un presupuesto?`;
+    return `https://wa.me/${this.numero}?text=${encodeURIComponent(texto)}`;
+  }
 }

@@ -1,0 +1,37 @@
+/** Un diseño del catálogo de vinilo esmerilado (data/disenos-esmerilados.json). No toca la pantalla. */
+export class DisenoEsmerilado {
+  constructor({ id, categoria, palabras = [], descripcion = '', anchoCm = null, altoCm = null, escalaReal = false, campo = false, ancho = 1, alto = 1 }) {
+    this.id = id;
+    this.categoria = categoria;
+    this.palabras = palabras;
+    this.descripcion = descripcion;
+    this.anchoCm = anchoCm;
+    this.altoCm = altoCm;
+    this.escalaReal = escalaReal; // true si la medida es la real del diseño (no una estimación)
+    this.campo = campo;           // true si el archivo ya es un panel completo con el diseño calado
+    this.ancho = ancho;           // medidas de la imagen liviana (px)
+    this.alto = alto;
+  }
+
+  get imagen() {
+    return `imagenes/catalogo/${this.id}.png`;
+  }
+
+  /** Texto de la medida para mostrar, o '' si no hay medida confiable. */
+  get medidaTexto() {
+    if (!this.escalaReal || !this.anchoCm || !this.altoCm) return '';
+    return `${String(this.anchoCm).replace('.', ',')} × ${String(this.altoCm).replace('.', ',')} cm`;
+  }
+
+  /** ¿Coincide con lo que escribió la persona (código, categoría, palabras clave o descripción)? */
+  coincide(texto) {
+    const buscado = DisenoEsmerilado.normalizar(texto);
+    if (!buscado) return true;
+    const pajar = DisenoEsmerilado.normalizar([this.id, this.categoria, this.palabras.join(' '), this.descripcion].join(' '));
+    return buscado.split(/\s+/).every((palabra) => pajar.includes(palabra));
+  }
+
+  static normalizar(texto) {
+    return String(texto).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  }
+}

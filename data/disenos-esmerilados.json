@@ -1,0 +1,127 @@
+{
+ "fondos": [
+  {
+   "id": "fondo-1",
+   "nombre": "Puerta corrediza de madera",
+   "archivo": "imagenes/simulacion/fondo-1.jpg",
+   "x": 262,
+   "y": 86,
+   "ancho": 504,
+   "alto": 1072,
+   "altoVidrioCm": 210
+  },
+  {
+   "id": "fondo-2",
+   "nombre": "Ventana de cocina",
+   "archivo": "imagenes/simulacion/fondo-2.jpg",
+   "x": 588,
+   "y": 200,
+   "ancho": 427,
+   "alto": 452,
+   "altoVidrioCm": 90
+  },
+  {
+   "id": "fondo-3",
+   "nombre": "Puerta corrediza negra",
+   "archivo": "imagenes/simulacion/fondo-3.jpg",
+   "x": 452,
+   "y": 120,
+   "ancho": 327,
+   "alto": 932,
+   "altoVidrioCm": 220
+  },
+  {
+   "id": "fondo-4",
+   "nombre": "Ventanal de baño",
+   "archivo": "imagenes/simulacion/fondo-4.jpg",
+   "x": 162,
+   "y": 128,
+   "ancho": 538,
+   "alto": 897,
+   "altoVidrioCm": 230
+  },
+  {
+   "id": "fondo-5",
+   "nombre": "Mampara de oficina",
+   "archivo": "imagenes/simulacion/fondo-5.jpg",
+   "x": 95,
+   "y": 105,
+   "ancho": 453,
+   "alto": 547,
+   "altoVidrioCm": 250
+  }
+ ],
+ "categorias": [
+  "Floral y naturaleza",
+  "Geométrico y abstracto",
+  "Patrones"
+ ],
+ "disenos": [
+  {
+   "id": "ESM-038",
+   "categoria": "Geométrico y abstracto",
+   "palabras": [
+    "líneas",
+    "círculos",
+    "burbujas",
+    "moderno"
+   ],
+   "descripcion": "Motivo de líneas y círculos. Uso sugerido: baño, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 230,
+   "alto": 640
+  },
+  {
+   "id": "ESM-053",
+   "categoria": "Patrones",
+   "palabras": [
+    "volutas",
+    "patrón",
+    "repetición",
+    "elegante"
+   ],
+   "descripcion": "Motivo de volutas y patrón. Uso sugerido: puerta, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 380,
+   "alto": 640
+  },
+  {
+   "id": "ESM-087",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "hojas",
+    "contorno",
+    "naturaleza"
+   ],
+   "descripcion": "Motivo de hojas y contorno. Uso sugerido: ventana, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 395,
+   "alto": 640
+  },
+  {
+   "id": "ESM-094",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "dientes de león",
+    "viento",
+    "delicado"
+   ],
+   "descripcion": "Motivo de dientes de león y viento. Uso sugerido: ventana, living.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 494,
+   "alto": 640
+  }
+ ]
+}
