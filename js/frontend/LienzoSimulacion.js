@@ -219,16 +219,21 @@ export class LienzoSimulacion {
     const w = dibujo.naturalWidth * k;
     const h = dibujo.naturalHeight * k;
     const margen = lado * 0.02;
-    const sx = this.ubicacion.origen % 2 === 0 ? -1 : 1;   // si el original está a la izquierda / abajo se refleja
+    const sx = this.ubicacion.origen % 2 === 0 ? -1 : 1;   // el original está a la izquierda / abajo: se lo da vuelta sobre sí mismo
     const sy = this.ubicacion.origen < 2 ? 1 : -1;
     const esquinas = [[-1, 1], [1, 1], [-1, -1], [1, -1]];   // sup. izq., sup. der., inf. izq., inf. der.
     for (const [n, [fx, fy]] of esquinas.entries()) {
       if (!this.ubicacion.esquinas[n]) continue;
+      const x0 = ancho - w - margen + this.ubicacion.dx * fx;
+      const y0 = margen + this.ubicacion.dy * fy;
       cc.save();
       cc.translate(ancho / 2, alto / 2);
-      cc.scale(fx * sx, fy * sy);
+      cc.scale(fx, fy);                                     // lleva la pieza (pensada arriba a la derecha) a la esquina n
       cc.translate(-ancho / 2, -alto / 2);
-      this.#dibujarCalado(cc, dibujo, ancho - w - margen + this.ubicacion.dx * fx * sx, margen + this.ubicacion.dy * fy * sy, w, h);
+      cc.translate(x0 + w / 2, y0 + h / 2);
+      cc.scale(sx, sy);                                     // endereza el original según su esquina de origen
+      cc.translate(-(x0 + w / 2), -(y0 + h / 2));
+      this.#dibujarCalado(cc, dibujo, x0, y0, w, h);
       cc.restore();
     }
   }
