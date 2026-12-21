@@ -113,13 +113,17 @@ export class LienzoSimulacion {
     else if (this.ubicacion.guarda !== null) this.#dibujarGuardas(cc, dibujo, ancho, alto);
     else if (this.ubicacion.esquinas !== null) this.#dibujarEsquinas(cc, dibujo, ancho, alto);
     else this.#dibujarCalado(cc, dibujo, ...this.#posicion(dibujo, ancho, alto));
-    // Esmerilado = todo el vidrio menos lo calado.
+    // Esmerilado = todo el vidrio menos lo calado (o solo el dibujo, si se pide el dibujo esmerilado).
     const mascara = this.#capa();
     const mc = mascara.getContext('2d');
-    mc.fillStyle = '#000';
-    mc.fillRect(0, 0, ancho, alto);
-    mc.globalCompositeOperation = 'destination-out';
-    mc.drawImage(calado, 0, 0);
+    if (this.#dibujoEsmerilado()) {
+      mc.drawImage(calado, 0, 0);
+    } else {
+      mc.fillStyle = '#000';
+      mc.fillRect(0, 0, ancho, alto);
+      mc.globalCompositeOperation = 'destination-out';
+      mc.drawImage(calado, 0, 0);
+    }
 
     const vidrio = this.#capa();
     const vc = vidrio.getContext('2d');
@@ -128,6 +132,11 @@ export class LienzoSimulacion {
     vc.drawImage(mascara, 0, 0);
     this.contexto.drawImage(vidrio, x, y);
     this.oyentes.forEach((f) => f());
+  }
+
+  /** Invertido en un diseño normal: solo el dibujo queda esmerilado y el resto del vidrio, transparente. */
+  #dibujoEsmerilado() {
+    return !this.invertido && !this.diseno?.campo;
   }
 
   /** Posición y tamaño del diseño suelto, en píxeles de la foto. */
@@ -140,7 +149,7 @@ export class LienzoSimulacion {
 
   /** Marca en cc la parte calada del diseño (el negro del dibujo, o el campo con huecos). */
   #dibujarCalado(cc, dibujo, ox, oy, w, h) {
-    if (this.invertido) {
+    if (this.invertido || this.#dibujoEsmerilado()) {
       cc.drawImage(dibujo, ox, oy, w, h);
     } else {
       cc.save();
