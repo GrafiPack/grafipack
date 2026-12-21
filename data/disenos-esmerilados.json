@@ -52,11 +52,168 @@
   }
  ],
  "categorias": [
+  "Esquineros y guardas",
   "Floral y naturaleza",
+  "Gastronomía",
   "Geométrico y abstracto",
-  "Patrones"
+  "Infantil",
+  "Música",
+  "Patrones",
+  "Texto y frases"
  ],
  "disenos": [
+  {
+   "id": "ESM-001",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "mariposas",
+    "dientes de león",
+    "hojas",
+    "tallos",
+    "naturaleza"
+   ],
+   "descripcion": "Motivo de mariposas y dientes de león. Uso sugerido: ventana, mampara, living.",
+   "anchoCm": 92,
+   "altoCm": 109,
+   "escalaReal": true,
+   "campo": false,
+   "ancho": 544,
+   "alto": 640
+  },
+  {
+   "id": "ESM-006",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "árbol",
+    "hojas",
+    "copa",
+    "naturaleza"
+   ],
+   "descripcion": "Motivo de árbol y hojas. Uso sugerido: living, dormitorio, mampara.",
+   "anchoCm": 88,
+   "altoCm": 105.1,
+   "escalaReal": true,
+   "campo": false,
+   "ancho": 540,
+   "alto": 640
+  },
+  {
+   "id": "ESM-007",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "bambú",
+    "cañas",
+    "oriental",
+    "patrón"
+   ],
+   "descripcion": "Motivo de bambú y cañas. Uso sugerido: baño, mampara.",
+   "anchoCm": 8.8,
+   "altoCm": 16.9,
+   "escalaReal": true,
+   "campo": false,
+   "ancho": 345,
+   "alto": 640
+  },
+  {
+   "id": "ESM-010",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "bambú",
+    "hojas",
+    "naturaleza",
+    "patrón"
+   ],
+   "descripcion": "Motivo de bambú y hojas. Uso sugerido: ventana, mampara.",
+   "anchoCm": 8.8,
+   "altoCm": 16.9,
+   "escalaReal": true,
+   "campo": false,
+   "ancho": 345,
+   "alto": 640
+  },
+  {
+   "id": "ESM-016",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "rama",
+    "hojas",
+    "voluta",
+    "elegante"
+   ],
+   "descripcion": "Motivo de rama y hojas. Uso sugerido: puerta, mampara.",
+   "anchoCm": 58.1,
+   "altoCm": 106.3,
+   "escalaReal": true,
+   "campo": false,
+   "ancho": 361,
+   "alto": 640
+  },
+  {
+   "id": "ESM-023",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "flor",
+    "lirio",
+    "hojas",
+    "vertical"
+   ],
+   "descripcion": "Motivo de flor y lirio. Uso sugerido: puerta, mampara.",
+   "anchoCm": 60,
+   "altoCm": 150.3,
+   "escalaReal": true,
+   "campo": false,
+   "ancho": 270,
+   "alto": 640
+  },
+  {
+   "id": "ESM-025",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "flor",
+    "lirio",
+    "hojas",
+    "vertical"
+   ],
+   "descripcion": "Motivo de flor y lirio. Uso sugerido: puerta, mampara.",
+   "anchoCm": 60,
+   "altoCm": 171.7,
+   "escalaReal": true,
+   "campo": false,
+   "ancho": 240,
+   "alto": 640
+  },
+  {
+   "id": "ESM-026",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "rama",
+    "hojas",
+    "floral",
+    "elegante"
+   ],
+   "descripcion": "Motivo de rama y hojas. Uso sugerido: puerta, mampara.",
+   "anchoCm": 58.1,
+   "altoCm": 106.3,
+   "escalaReal": true,
+   "campo": false,
+   "ancho": 361,
+   "alto": 640
+  },
+  {
+   "id": "ESM-027",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "dientes de león",
+    "semillas al viento"
+   ],
+   "descripcion": "Motivo de dientes de león y semillas al viento. Uso sugerido: ventana, living.",
+   "anchoCm": 33.9,
+   "altoCm": 97,
+   "escalaReal": true,
+   "campo": false,
+   "ancho": 240,
+   "alto": 640
+  },
   {
    "id": "ESM-038",
    "categoria": "Geométrico y abstracto",
@@ -75,6 +232,23 @@
    "alto": 640
   },
   {
+   "id": "ESM-051",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "rama",
+    "hojas",
+    "floral",
+    "elegante"
+   ],
+   "descripcion": "Motivo de rama y hojas. Uso sugerido: puerta, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 392,
+   "alto": 640
+  },
+  {
    "id": "ESM-053",
    "categoria": "Patrones",
    "palabras": [
@@ -89,6 +263,202 @@
    "escalaReal": false,
    "campo": false,
    "ancho": 380,
+   "alto": 640
+  },
+  {
+   "id": "ESM-058",
+   "categoria": "Patrones",
+   "palabras": [
+    "círculos",
+    "espirales",
+    "abstracto",
+    "patrón"
+   ],
+   "descripcion": "Motivo de círculos y espirales. Uso sugerido: mampara, ventana.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 373,
+   "alto": 640
+  },
+  {
+   "id": "ESM-059",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "hierbas",
+    "juncos",
+    "líneas",
+    "curvas"
+   ],
+   "descripcion": "Motivo de hierbas y juncos. Uso sugerido: mampara, baño.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 381,
+   "alto": 640
+  },
+  {
+   "id": "ESM-061",
+   "categoria": "Patrones",
+   "palabras": [
+    "volutas",
+    "patrón",
+    "repetición"
+   ],
+   "descripcion": "Motivo de volutas y patrón. Uso sugerido: puerta, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 382,
+   "alto": 640
+  },
+  {
+   "id": "ESM-062",
+   "categoria": "Patrones",
+   "palabras": [
+    "guarda",
+    "chevron",
+    "hojas geométricas"
+   ],
+   "descripcion": "Motivo de guarda y chevron. Uso sugerido: puerta, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 490,
+   "alto": 640
+  },
+  {
+   "id": "ESM-063",
+   "categoria": "Geométrico y abstracto",
+   "palabras": [
+    "red",
+    "puntos",
+    "polígonos",
+    "moderno"
+   ],
+   "descripcion": "Motivo de red y puntos. Uso sugerido: oficina, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 640,
+   "alto": 640
+  },
+  {
+   "id": "ESM-065",
+   "categoria": "Patrones",
+   "palabras": [
+    "puntos",
+    "dientes de león",
+    "fondo",
+    "patrón"
+   ],
+   "descripcion": "Motivo de puntos y dientes de león. Uso sugerido: mampara, baño.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 399,
+   "alto": 640
+  },
+  {
+   "id": "ESM-067",
+   "categoria": "Geométrico y abstracto",
+   "palabras": [
+    "círculos entrelazados",
+    "geométrico",
+    "moderno"
+   ],
+   "descripcion": "Motivo de círculos entrelazados y geométrico. Uso sugerido: oficina, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 381,
+   "alto": 640
+  },
+  {
+   "id": "ESM-070",
+   "categoria": "Geométrico y abstracto",
+   "palabras": [
+    "líneas onduladas",
+    "hierbas",
+    "abstracto"
+   ],
+   "descripcion": "Motivo de líneas onduladas y hierbas. Uso sugerido: mampara, oficina.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 374,
+   "alto": 640
+  },
+  {
+   "id": "ESM-078",
+   "categoria": "Esquineros y guardas",
+   "palabras": [
+    "franja",
+    "rosas",
+    "vertical"
+   ],
+   "descripcion": "Motivo de franja y rosas. Uso sugerido: puerta, lateral.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 253,
+   "alto": 640
+  },
+  {
+   "id": "ESM-079",
+   "categoria": "Patrones",
+   "palabras": [
+    "flores pequeñas",
+    "tallos",
+    "patrón repetido"
+   ],
+   "descripcion": "Motivo de flores pequeñas y tallos. Uso sugerido: ventana, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 636,
+   "alto": 640
+  },
+  {
+   "id": "ESM-080",
+   "categoria": "Geométrico y abstracto",
+   "palabras": [
+    "ondas",
+    "líneas",
+    "agua"
+   ],
+   "descripcion": "Motivo de ondas y líneas. Uso sugerido: baño, ventana.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 374,
+   "alto": 640
+  },
+  {
+   "id": "ESM-084",
+   "categoria": "Patrones",
+   "palabras": [
+    "formas orgánicas",
+    "retícula",
+    "moderno"
+   ],
+   "descripcion": "Motivo de formas orgánicas y retícula. Uso sugerido: mampara, oficina.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 374,
    "alto": 640
   },
   {
@@ -122,6 +492,200 @@
    "campo": false,
    "ancho": 494,
    "alto": 640
+  },
+  {
+   "id": "ESM-099",
+   "categoria": "Geométrico y abstracto",
+   "palabras": [
+    "espirales",
+    "círculos",
+    "abstracto"
+   ],
+   "descripcion": "Motivo de espirales y círculos. Uso sugerido: mampara, ventana.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 377,
+   "alto": 640
+  },
+  {
+   "id": "ESM-100",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "tulipanes",
+    "flores",
+    "tallos",
+    "minimalista"
+   ],
+   "descripcion": "Motivo de tulipanes y flores. Uso sugerido: ventana, cocina.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 504,
+   "alto": 640
+  },
+  {
+   "id": "ESM-101",
+   "categoria": "Patrones",
+   "palabras": [
+    "flores",
+    "floral denso",
+    "patrón"
+   ],
+   "descripcion": "Motivo de flores y floral denso. Uso sugerido: mampara, ventana.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 377,
+   "alto": 640
+  },
+  {
+   "id": "ESM-102",
+   "categoria": "Infantil",
+   "palabras": [
+    "corazones",
+    "flores",
+    "infantil",
+    "romántico"
+   ],
+   "descripcion": "Motivo de corazones y flores. Uso sugerido: dormitorio infantil, ventana.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 640,
+   "alto": 390
+  },
+  {
+   "id": "ESM-110",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "bambú",
+    "caña",
+    "hojas"
+   ],
+   "descripcion": "Motivo de bambú y caña. Uso sugerido: baño, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 347,
+   "alto": 640
+  },
+  {
+   "id": "ESM-111",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "bambú",
+    "cañas",
+    "oriental"
+   ],
+   "descripcion": "Motivo de bambú y cañas. Uso sugerido: baño, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 370,
+   "alto": 640
+  },
+  {
+   "id": "ESM-112",
+   "categoria": "Geométrico y abstracto",
+   "palabras": [
+    "garabatos",
+    "trazos libres",
+    "líneas"
+   ],
+   "descripcion": "Motivo de garabatos y trazos libres. Uso sugerido: mampara, oficina.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 257,
+   "alto": 640
+  },
+  {
+   "id": "ESM-186",
+   "categoria": "Geométrico y abstracto",
+   "palabras": [
+    "hexágonos",
+    "líneas",
+    "moderno"
+   ],
+   "descripcion": "Motivo de hexágonos y líneas. Uso sugerido: oficina, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 384,
+   "alto": 640
+  },
+  {
+   "id": "ESM-204",
+   "categoria": "Texto y frases",
+   "palabras": [
+    "palabras",
+    "conceptos",
+    "tipografía"
+   ],
+   "descripcion": "Motivo de palabras y conceptos. Uso sugerido: oficina, ventana.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 378,
+   "alto": 640
+  },
+  {
+   "id": "ESM-205",
+   "categoria": "Texto y frases",
+   "palabras": [
+    "frase",
+    "verbos",
+    "tipografía"
+   ],
+   "descripcion": "Motivo de frase y verbos. Uso sugerido: oficina, ventana.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 209,
+   "alto": 640
+  },
+  {
+   "id": "ESM-211",
+   "categoria": "Música",
+   "palabras": [
+    "pentagrama",
+    "notas",
+    "música"
+   ],
+   "descripcion": "Motivo de pentagrama y notas. Uso sugerido: local, ventana.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 640,
+   "alto": 279
+  },
+  {
+   "id": "ESM-235",
+   "categoria": "Gastronomía",
+   "palabras": [
+    "cocina",
+    "palabras",
+    "tipografía"
+   ],
+   "descripcion": "Motivo de cocina y palabras. Uso sugerido: cocina, local.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "ancho": 640,
+   "alto": 255
   }
  ]
 }
