@@ -112,7 +112,7 @@ export class LienzoSimulacion {
     if (this.ubicacion.repetir > 0) this.#dibujarMosaico(cc, dibujo, ancho, alto);
     else if (this.ubicacion.guarda !== null) this.#dibujarGuardas(cc, dibujo, ancho, alto);
     else if (this.ubicacion.esquinas !== null) this.#dibujarEsquinas(cc, dibujo, ancho, alto);
-    else this.#dibujarCalado(cc, dibujo, ...this.#posicion(dibujo, ancho, alto));
+    else this.#dibujarSuelto(cc, dibujo, ancho, alto);
     // Esmerilado = todo el vidrio menos lo calado (o solo el dibujo, si se pide el dibujo esmerilado).
     const mascara = this.#capa();
     const mc = mascara.getContext('2d');
@@ -208,6 +208,19 @@ export class LienzoSimulacion {
       this.#dibujarCalado(cc, dibujo, -w / 2, -h / 2, w, h);
       cc.restore();
     }
+  }
+
+  /** Diseño suelto; si está reflejado, se da vuelta sobre su propio centro. */
+  #dibujarSuelto(cc, dibujo, ancho, alto) {
+    const [ox, oy, w, h] = this.#posicion(dibujo, ancho, alto);
+    cc.save();
+    if (this.ubicacion.reflejo) {
+      cc.translate(ox + w / 2, 0);
+      cc.scale(-1, 1);
+      cc.translate(-(ox + w / 2), 0);
+    }
+    this.#dibujarCalado(cc, dibujo, ox, oy, w, h);
+    cc.restore();
   }
 
   /** Esquinero en las esquinas elegidas: el dibujo está en su esquina de origen y se refleja en las otras. */

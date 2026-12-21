@@ -141,6 +141,7 @@ export class VentanaSimulador {
       this.grupoRepetir,
       this.#grupo(
         this.#boton('Centrar', () => { this.lienzo.ubicacion.centrar(); this.lienzo.dibujar(); }),
+        this.botonReflejar = this.#boton('Reflejar', () => { this.lienzo.ubicacion.reflejar(); this.lienzo.dibujar(); }),
         this.#boton('Invertir', () => this.lienzo.alternarInversion())
       )
     );
@@ -192,6 +193,7 @@ export class VentanaSimulador {
     this.grupoEsquinas.hidden = !diseno.esquinero;
     this.grupoGuarda.hidden = !diseno.guarda;
     this.grupoRepetir.hidden = !diseno.mosaico;
+    this.botonReflejar.hidden = !!diseno.tipo || diseno.categoria === 'Texto y frases';   // un texto reflejado se lee al revés
     this.#pintarBotonPresupuesto();
     this.tamano.value = '100';
     if (!this.dialogo.open) this.dialogo.showModal();
@@ -206,6 +208,7 @@ export class VentanaSimulador {
       this.lienzo.ubicacion.origen = codigo.origen;
       this.lienzo.ubicacion.guarda = codigo.guarda;
       this.lienzo.ubicacion.repetir = codigo.repetir;
+      this.lienzo.ubicacion.reflejo = codigo.reflejo;
       this.tamano.value = Math.round(codigo.escala * 100);
       this.altoVidrio.value = codigo.altoVidrioCm;
       this.lienzo.dibujar();
@@ -261,7 +264,7 @@ export class VentanaSimulador {
     const u = this.lienzo.ubicacion;
     return CodigoSimulacion.armar({
       id: this.diseno.id, fondo: this.fondoActual, dx: u.dx, dy: u.dy, escala: u.escala,
-      invertido: this.lienzo.invertido, esquinas: u.esquinas, origen: u.origen, guarda: u.guarda, repetir: u.repetir, altoVidrioCm: Number(this.altoVidrio.value) || fondo.altoVidrioCm,
+      invertido: this.lienzo.invertido, esquinas: u.esquinas, origen: u.origen, guarda: u.guarda, repetir: u.repetir, reflejo: u.reflejo, altoVidrioCm: Number(this.altoVidrio.value) || fondo.altoVidrioCm,
       ancho: fondo.ancho, alto: fondo.alto
     });
   }
