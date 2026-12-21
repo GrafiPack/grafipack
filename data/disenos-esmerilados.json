@@ -52,6 +52,7 @@
   }
  ],
  "categorias": [
+  "Celosías",
   "Esquineros y guardas",
   "Floral y naturaleza",
   "Gastronomía",
@@ -77,6 +78,7 @@
    "altoCm": 109,
    "escalaReal": true,
    "campo": false,
+   "tipo": "",
    "ancho": 544,
    "alto": 640
   },
@@ -94,6 +96,7 @@
    "altoCm": 105.1,
    "escalaReal": true,
    "campo": false,
+   "tipo": "",
    "ancho": 540,
    "alto": 640
   },
@@ -111,6 +114,7 @@
    "altoCm": 16.9,
    "escalaReal": true,
    "campo": false,
+   "tipo": "",
    "ancho": 345,
    "alto": 640
   },
@@ -128,6 +132,7 @@
    "altoCm": 16.9,
    "escalaReal": true,
    "campo": false,
+   "tipo": "",
    "ancho": 345,
    "alto": 640
   },
@@ -145,6 +150,7 @@
    "altoCm": 106.3,
    "escalaReal": true,
    "campo": false,
+   "tipo": "",
    "ancho": 361,
    "alto": 640
   },
@@ -162,6 +168,7 @@
    "altoCm": 150.3,
    "escalaReal": true,
    "campo": false,
+   "tipo": "",
    "ancho": 270,
    "alto": 640
   },
@@ -179,6 +186,7 @@
    "altoCm": 171.7,
    "escalaReal": true,
    "campo": false,
+   "tipo": "",
    "ancho": 240,
    "alto": 640
   },
@@ -196,6 +204,7 @@
    "altoCm": 106.3,
    "escalaReal": true,
    "campo": false,
+   "tipo": "",
    "ancho": 361,
    "alto": 640
   },
@@ -211,6 +220,7 @@
    "altoCm": 97,
    "escalaReal": true,
    "campo": false,
+   "tipo": "",
    "ancho": 240,
    "alto": 640
   },
@@ -228,6 +238,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 230,
    "alto": 640
   },
@@ -245,6 +256,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 392,
    "alto": 640
   },
@@ -262,6 +274,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 380,
    "alto": 640
   },
@@ -279,6 +292,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 373,
    "alto": 640
   },
@@ -296,6 +310,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 381,
    "alto": 640
   },
@@ -312,6 +327,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 382,
    "alto": 640
   },
@@ -328,6 +344,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "guarda",
    "ancho": 490,
    "alto": 640
   },
@@ -345,6 +362,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 640,
    "alto": 640
   },
@@ -362,6 +380,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 399,
    "alto": 640
   },
@@ -378,6 +397,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 381,
    "alto": 640
   },
@@ -394,6 +414,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 374,
    "alto": 640
   },
@@ -410,6 +431,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "guarda",
    "ancho": 253,
    "alto": 640
   },
@@ -426,6 +448,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 636,
    "alto": 640
   },
@@ -442,6 +465,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 374,
    "alto": 640
   },
@@ -458,6 +482,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 374,
    "alto": 640
   },
@@ -474,6 +499,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 395,
    "alto": 640
   },
@@ -490,6 +516,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 494,
    "alto": 640
   },
@@ -506,6 +533,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 377,
    "alto": 640
   },
@@ -523,6 +551,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 504,
    "alto": 640
   },
@@ -539,6 +568,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 377,
    "alto": 640
   },
@@ -556,6 +586,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 640,
    "alto": 390
   },
@@ -572,6 +603,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 347,
    "alto": 640
   },
@@ -588,6 +620,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 370,
    "alto": 640
   },
@@ -604,6 +637,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 257,
    "alto": 640
   },
@@ -620,6 +654,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 384,
    "alto": 640
   },
@@ -636,6 +671,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 378,
    "alto": 640
   },
@@ -652,6 +688,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 209,
    "alto": 640
   },
@@ -668,6 +705,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 640,
    "alto": 279
   },
@@ -684,8 +722,130 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
+   "tipo": "",
    "ancho": 640,
    "alto": 255
+  },
+  {
+   "id": "ESM-287",
+   "categoria": "Celosías",
+   "palabras": [
+    "celosía",
+    "calado",
+    "geométrico",
+    "oriental",
+    "panel decorativo",
+    "vertical alargado"
+   ],
+   "descripcion": "Motivo de celosía y calado. Uso sugerido: separador de ambientes, puerta, mampara, cielorraso.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "",
+   "ancho": 180,
+   "alto": 640
+  },
+  {
+   "id": "ESM-300",
+   "categoria": "Celosías",
+   "palabras": [
+    "celosía",
+    "calado",
+    "geométrico",
+    "oriental",
+    "panel decorativo",
+    "vertical alargado"
+   ],
+   "descripcion": "Motivo de celosía y calado. Uso sugerido: separador de ambientes, puerta, mampara, cielorraso.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "",
+   "ancho": 354,
+   "alto": 640
+  },
+  {
+   "id": "ESM-404",
+   "categoria": "Geométrico y abstracto",
+   "palabras": [
+    "geométrico",
+    "chevrones",
+    "rayas",
+    "zigzag",
+    "moderno",
+    "panel decorativo",
+    "vertical"
+   ],
+   "descripcion": "Motivo de geométrico y chevrones. Uso sugerido: separador de ambientes, puerta, mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "",
+   "ancho": 325,
+   "alto": 640
+  },
+  {
+   "id": "ESM-426",
+   "categoria": "Gastronomía",
+   "palabras": [
+    "ducha",
+    "baño",
+    "agua",
+    "pictograma"
+   ],
+   "descripcion": "Motivo de ducha y baño. Uso sugerido: baño, mampara de ducha.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "",
+   "ancho": 355,
+   "alto": 640
+  },
+  {
+   "id": "ESM-439",
+   "categoria": "Geométrico y abstracto",
+   "palabras": [
+    "circuito",
+    "líneas",
+    "puntos",
+    "nodos",
+    "tecnología",
+    "moderno",
+    "vertical",
+    "privacidad"
+   ],
+   "descripcion": "Motivo de circuito y líneas con nodos. Uso sugerido: mampara, puerta de vidrio, oficina.",
+   "anchoCm": 84,
+   "altoCm": 150,
+   "escalaReal": true,
+   "campo": true,
+   "tipo": "",
+   "ancho": 358,
+   "alto": 640
+  },
+  {
+   "id": "ESM-442",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "rosas",
+    "flores",
+    "esquina",
+    "ornamento",
+    "clásico",
+    "romántico"
+   ],
+   "descripcion": "Grupo de tres rosas para esquina. Uso sugerido: puerta de vidrio, mampara, cuadro.",
+   "anchoCm": 10.8,
+   "altoCm": 9.2,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "esquinero",
+   "ancho": 640,
+   "alto": 548
   }
  ]
 }
