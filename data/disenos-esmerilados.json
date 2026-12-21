@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21T04:20:02+00:00",
+ "generado": "2026-12-21T04:58:37+00:00",
  "fondos": [
   {
    "id": "fondo-1",
@@ -360,7 +360,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
-   "tipo": "guarda",
+   "tipo": "",
    "origen": 1,
    "ancho": 490,
    "alto": 640
@@ -764,6 +764,27 @@
    "origen": 1,
    "ancho": 640,
    "alto": 255
+  },
+  {
+   "id": "ESM-269",
+   "categoria": "Celosías",
+   "palabras": [
+    "celosía",
+    "calado",
+    "geométrico",
+    "oriental",
+    "panel decorativo",
+    "cuadrado"
+   ],
+   "descripcion": "Motivo de celosía y calado. Uso sugerido: separador de ambientes, puerta, mampara, cielorraso.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "mosaico",
+   "origen": 1,
+   "ancho": 640,
+   "alto": 616
   },
   {
    "id": "ESM-287",
