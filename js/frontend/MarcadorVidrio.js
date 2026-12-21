@@ -253,7 +253,8 @@ export class MarcadorVidrio {
     this.#terminar({
       dataUrl: this.foto.toDataURL('image/jpeg', 0.82),
       x: Math.round(x0), y: Math.round(y0), ancho: Math.round(x1 - x0), alto: Math.round(y1 - y0),
-      anchoVidrioCm, altoVidrioCm
+      anchoVidrioCm, altoVidrioCm,
+      medidasDudosas: this.avisado   // siguió aunque se le avisó que no coincidían con la forma del marco
     });
   }
 }
