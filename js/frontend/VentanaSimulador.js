@@ -1,5 +1,7 @@
 import { CodigoSimulacion } from '../core/CodigoSimulacion.js';
+import { FotoPropia } from '../core/FotoPropia.js';
 import { LienzoSimulacion } from './LienzoSimulacion.js';
+import { MarcadorVidrio } from './MarcadorVidrio.js';
 
 function crear(etiqueta, clase, texto) {
   const el = document.createElement(etiqueta);
@@ -19,7 +21,10 @@ export class VentanaSimulador {
     this.fondos = fondos;
     this.carrito = carrito;
     this.mensajes = mensajes;
-    this.fondoActual = 0;
+    this.fondoActual = 0;   // 0 a 4: fotos del sitio; -1: la foto propia del cliente
+    this.almacenFoto = new FotoPropia();
+    this.marcador = null;
+    this.fondoPropio = this.#fondoDeFoto(this.almacenFoto.leer());
     this.diseno = null;
     this.#armar();
     this.dialogo.addEventListener('click', (e) => { if (e.target === this.dialogo) this.dialogo.close(); });
@@ -47,7 +52,20 @@ export class VentanaSimulador {
       boton.addEventListener('click', () => this.#elegirFondo(n));
       return boton;
     });
-    this.fondosEl.append(...this.fondoBotones);
+    // Foto propia: miniatura (si ya hay una) y botón para sacar o elegir otra.
+    this.botonPropio = crear('button');
+    this.botonPropio.type = 'button';
+    this.botonPropio.title = 'Mi ventana';
+    this.botonPropio.setAttribute('aria-label', 'Probar sobre: mi ventana');
+    this.miniaturaPropia = crear('img');
+    this.miniaturaPropia.alt = '';
+    this.botonPropio.append(this.miniaturaPropia);
+    this.botonPropio.addEventListener('click', () => this.#elegirFondo(-1));
+    this.botonSubir = crear('button', 'simulador-subir', '📷 Probar en mi ventana');
+    this.botonSubir.type = 'button';
+    this.botonSubir.addEventListener('click', () => this.#subirFoto());
+    this.#pintarFotoPropia();
+    this.fondosEl.append(...this.fondoBotones, this.botonPropio, this.botonSubir);
 
     this.tamano = crear('input');
     this.tamano.type = 'range';
@@ -167,6 +185,36 @@ export class VentanaSimulador {
     this.dialogo.replaceChildren(cerrar, cuerpo);
   }
 
+  /** Arma el fondo (con su zona de vidrio) a partir de la foto guardada, o null. */
+  #fondoDeFoto(foto) {
+    return foto ? { id: `propio-${foto.id}`, nombre: 'Mi ventana', archivo: foto.dataUrl, x: foto.x, y: foto.y, ancho: foto.ancho, alto: foto.alto, altoVidrioCm: foto.altoVidrioCm, propio: true } : null;
+  }
+
+  #fondoDe(n) {
+    return n === -1 ? this.fondoPropio : this.fondos[n];
+  }
+
+  #pintarFotoPropia() {
+    this.botonPropio.hidden = !this.fondoPropio;
+    if (this.fondoPropio) this.miniaturaPropia.src = this.fondoPropio.archivo;
+    this.botonSubir.textContent = this.fondoPropio ? '📷 Cambiar mi foto' : '📷 Probar en mi ventana';
+  }
+
+  async #subirFoto() {
+    this.marcador ??= new MarcadorVidrio();
+    const marcada = await this.marcador.pedir();
+    if (!marcada) return;
+    const foto = { ...marcada, id: Date.now() };
+    const guardada = this.almacenFoto.guardar(foto);
+    this.fondoPropio = this.#fondoDeFoto(foto);
+    this.#pintarFotoPropia();
+    this.altoVidrio.value = foto.altoVidrioCm;
+    await this.#elegirFondo(-1, false);
+    this.ayuda.textContent = guardada
+      ? 'Arrastrá el diseño para moverlo y usá “Tamaño” para agrandarlo o achicarlo.'
+      : 'Tu navegador no pudo guardar la foto para el presupuesto: mandala directo por WhatsApp.';
+  }
+
   #grupo(...hijos) {
     const grupo = crear('div', 'simulador-grupo');
     grupo.append(...hijos);
@@ -198,9 +246,9 @@ export class VentanaSimulador {
     this.tamano.value = '100';
     if (!this.dialogo.open) this.dialogo.showModal();
     if (codigo) {
-      this.fondoActual = Math.min(Math.max(codigo.fondo, 0), this.fondos.length - 1);
+      this.fondoActual = codigo.fondo === -1 && this.fondoPropio ? -1 : Math.min(Math.max(codigo.fondo, 0), this.fondos.length - 1);
       await this.#elegirFondo(this.fondoActual, false, codigo.invertido);
-      const fondo = this.fondos[this.fondoActual];
+      const fondo = this.#fondoDe(this.fondoActual);
       this.lienzo.ubicacion.dx = (codigo.dxMil / 1000) * fondo.ancho;
       this.lienzo.ubicacion.dy = (codigo.dyMil / 1000) * fondo.alto;
       this.lienzo.ubicacion.escala = codigo.escala;
@@ -242,8 +290,9 @@ export class VentanaSimulador {
 
   async #elegirFondo(n, conservar = true, invertido = null) {
     this.fondoActual = n;
-    const fondo = this.fondos[n];
+    const fondo = this.#fondoDe(n);
     this.fondoBotones.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+    this.botonPropio.setAttribute('aria-pressed', String(n === -1));
     this.altoVidrio.value = fondo.altoVidrioCm;
     if (!conservar) this.tamano.value = '100';
     await this.lienzo.mostrar(fondo, this.diseno, { conservarUbicacion: conservar, invertido });
@@ -260,7 +309,7 @@ export class VentanaSimulador {
 
   /** Código de lo que se ve ahora en el simulador. */
   #codigoActual() {
-    const fondo = this.fondos[this.fondoActual];
+    const fondo = this.#fondoDe(this.fondoActual);
     const u = this.lienzo.ubicacion;
     return CodigoSimulacion.armar({
       id: this.diseno.id, fondo: this.fondoActual, dx: u.dx, dy: u.dy, escala: u.escala,
@@ -272,7 +321,8 @@ export class VentanaSimulador {
   #notaPresupuesto() {
     const codigo = this.#codigoActual();
     const enlace = `${location.origin}${location.pathname}?sim=${codigo}`;
-    return `Diseño ${this.diseno.id} del catálogo de esmerilados. Simulación: ${codigo} (${enlace})`;
+    const foto = this.fondoActual === -1 ? ' Foto propia del cliente: la manda por WhatsApp.' : '';
+    return `Diseño ${this.diseno.id} del catálogo de esmerilados. Simulación: ${codigo} (${enlace})${foto}`;
   }
 
   /** Si el diseño ya está en el presupuesto, mantiene el código al día con lo que ve la persona. */

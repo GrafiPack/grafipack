@@ -55,3 +55,14 @@
 .simulador-origen[hidden] { display: none; }
 
 .catalogo-version { text-align: center; font-size: .75rem; color: #888; margin: .5rem 0 0; }
+
+/* Foto propia del cliente */
+.simulador-fondos .simulador-subir { width: auto; height: 4.6rem; padding: 0 .8rem; border: 2px dashed var(--acento); background: #fff; color: var(--acento); font: inherit; font-weight: 600; }
+.marcador { width: min(44rem, 96vw); }
+.marcador-cuerpo { display: grid; gap: .8rem; padding: 1.25rem; justify-items: start; }
+.marcador-cuerpo h2 { padding-right: 2.5rem; margin: 0; }
+.marcador-aviso { background: #fff4e5; border-left: 4px solid var(--acento); padding: .6rem .8rem; margin: 0; }
+.marcador-consejos { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+.marcador-lienzo { width: 100%; max-height: 42vh; object-fit: contain; touch-action: none; cursor: crosshair; border-radius: .4rem; background: #222; }
+.marcador-error { color: #b42318; margin: 0; }
+.marcador-error:empty { display: none; }

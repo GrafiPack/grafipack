@@ -1,5 +1,7 @@
 import { PedidoPresupuesto } from '../core/PedidoPresupuesto.js';
 import { ConstructorMensajeWhatsApp } from '../core/ConstructorMensajeWhatsApp.js';
+import { CodigoSimulacion } from '../core/CodigoSimulacion.js';
+import { FotoPropia } from '../core/FotoPropia.js';
 
 function crear(etiqueta, clase, texto) {
   const el = document.createElement(etiqueta);
@@ -18,6 +20,7 @@ export class PantallaPresupuesto {
     this.contenedorLista = contenedorLista;
     this.carrito = carrito;
     this.mensaje = new ConstructorMensajeWhatsApp(numeroWhatsApp);
+    this.fotoPropia = new FotoPropia();
     this.errores = formulario.querySelector('[data-errores]');
     this.firmaLista = null;
     if (['industria', 'particulares'].includes(sectorInicial)) {
@@ -33,7 +36,7 @@ export class PantallaPresupuesto {
   }
 
   dibujarLista() {
-    const firma = this.carrito.items.map((i) => i.id).join('|');
+    const firma = `${this.carrito.items.map((i) => i.id).join('|')}#${this.fotoPropia.leer()?.id ?? ''}`;
     if (firma === this.firmaLista) return;
     this.firmaLista = firma;
 
@@ -50,8 +53,45 @@ export class PantallaPresupuesto {
     const filas = this.carrito.items.map((item) => this.#fila(item));
     const vaciar = crear('button', 'boton boton--borde boton--chico', 'Vaciar la lista');
     vaciar.type = 'button';
-    vaciar.addEventListener('click', () => this.carrito.vaciar());
-    this.contenedorLista.replaceChildren(...filas, vaciar);
+    vaciar.addEventListener('click', () => { this.carrito.vaciar(); this.fotoPropia.borrar(); });
+    this.contenedorLista.replaceChildren(...filas, ...[this.#bloqueFoto()].filter(Boolean), vaciar);
+  }
+
+  /** Si algún diseño se probó en la foto propia, muestra esa foto con botones para mandarla por WhatsApp. */
+  #bloqueFoto() {
+    const foto = this.fotoPropia.leer();
+    const usada = this.carrito.items.some((i) => CodigoSimulacion.leer(CodigoSimulacion.buscarEn(i.notas))?.fondo === -1);
+    if (!foto || !usada) return null;
+
+    const caja = crear('div', 'foto-propia');
+    const imagen = crear('img');
+    imagen.src = foto.dataUrl;
+    imagen.alt = 'La foto de tu ventana';
+    const texto = crear('div');
+    texto.append(
+      crear('h3', '', 'La foto de tu ventana'),
+      crear('p', '', 'WhatsApp no deja adjuntar la foto junto con el presupuesto. Mandala en el mismo chat, después de enviar el pedido.')
+    );
+    const acciones = crear('div', 'acciones-foto');
+    const puedeCompartir = typeof navigator.canShare === 'function' && navigator.canShare({ files: [new File([''], 'a.jpg', { type: 'image/jpeg' })] });
+    if (puedeCompartir) {
+      const compartir = crear('button', 'boton boton--chico', 'Compartir la foto por WhatsApp');
+      compartir.type = 'button';
+      compartir.addEventListener('click', async () => {
+        try {
+          const blob = await (await fetch(foto.dataUrl)).blob();
+          await navigator.share({ files: [new File([blob], 'ventana-grafipack.jpg', { type: 'image/jpeg' })], text: 'Foto de mi ventana para el presupuesto de esmerilado' });
+        } catch { /* la persona canceló */ }
+      });
+      acciones.append(compartir);
+    }
+    const guardar = crear('a', 'boton boton--borde boton--chico', 'Guardar la foto');
+    guardar.href = foto.dataUrl;
+    guardar.download = 'ventana-grafipack.jpg';
+    acciones.append(guardar);
+    texto.append(acciones);
+    caja.append(imagen, texto);
+    return caja;
   }
 
   #fila(item) {

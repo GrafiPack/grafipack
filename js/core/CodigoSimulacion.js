@@ -6,7 +6,7 @@
  *   G0..G5 (opcional) = guarda pegada al borde: 0 arriba, 1 abajo, 2 izquierda, 3 derecha, 4 arriba y abajo, 5 izquierda y derecha
  *   R1..R3 (opcional) = módulo repetido: 1 en fila, 2 en columna, 3 mosaico
  *   M1 (opcional) = diseño suelto reflejado como en un espejo
- *   F = número de foto (1 a 5)      X, Y = corrimiento en milésimas del ancho / alto del vidrio
+ *   F = número de foto (1 a 5; F0 = la foto propia del cliente, que no viaja en el código)      X, Y = corrimiento en milésimas del ancho / alto del vidrio
  *   E = tamaño en % (100 = entra justo)   I = 1 invertido, 0 no   H = alto del vidrio en cm
  * No toca la pantalla.
  */

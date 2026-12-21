@@ -251,3 +251,11 @@ details li { margin-top: .35rem; }
 .aparece { opacity: 0; transform: translateY(14px); transition: opacity .5s ease var(--demora, 0ms), transform .5s ease var(--demora, 0ms); }
 .aparece--visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .aparece { opacity: 1; transform: none; transition: none; } }
+
+/* Foto propia del cliente (esmerilados) */
+.foto-propia { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: 1rem; margin: 1rem 0; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--suave); }
+.foto-propia img { max-width: 9rem; max-height: 9rem; border-radius: .4rem; object-fit: cover; }
+.foto-propia h3 { margin: 0 0 .3rem; }
+.foto-propia p { margin: 0 0 .6rem; }
+.foto-propia > div { flex: 1 1 14rem; }
+.acciones-foto { display: flex; flex-wrap: wrap; gap: .5rem; }
