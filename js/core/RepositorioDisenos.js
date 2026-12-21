@@ -9,7 +9,8 @@ export class RepositorioDisenos {
 
   async #cargar() {
     if (!this.datos) {
-      const respuesta = await fetch(this.ruta);
+      // 'no-cache': el navegador consulta si hay una versión nueva antes de usar la que guardó (así se ven al instante los diseños recién publicados).
+      const respuesta = await fetch(this.ruta, { cache: 'no-cache' });
       if (!respuesta.ok) throw new Error(`No se pudo leer ${this.ruta} (${respuesta.status})`);
       this.datos = await respuesta.json();
     }
