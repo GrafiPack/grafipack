@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-21T04:58:37+00:00",
+ "generado": "2026-12-21T05:13:47+00:00",
  "fondos": [
   {
    "id": "fondo-1",
@@ -142,44 +142,6 @@
    "alto": 640
   },
   {
-   "id": "ESM-016",
-   "categoria": "Floral y naturaleza",
-   "palabras": [
-    "rama",
-    "hojas",
-    "voluta",
-    "elegante"
-   ],
-   "descripcion": "Motivo de rama y hojas. Uso sugerido: puerta, mampara.",
-   "anchoCm": 58.1,
-   "altoCm": 106.3,
-   "escalaReal": true,
-   "campo": false,
-   "tipo": "",
-   "origen": 1,
-   "ancho": 361,
-   "alto": 640
-  },
-  {
-   "id": "ESM-023",
-   "categoria": "Floral y naturaleza",
-   "palabras": [
-    "flor",
-    "lirio",
-    "hojas",
-    "vertical"
-   ],
-   "descripcion": "Motivo de flor y lirio. Uso sugerido: puerta, mampara.",
-   "anchoCm": 60,
-   "altoCm": 150.3,
-   "escalaReal": true,
-   "campo": false,
-   "tipo": "",
-   "origen": 1,
-   "ancho": 270,
-   "alto": 640
-  },
-  {
    "id": "ESM-025",
    "categoria": "Floral y naturaleza",
    "palabras": [
@@ -251,25 +213,6 @@
    "tipo": "",
    "origen": 1,
    "ancho": 230,
-   "alto": 640
-  },
-  {
-   "id": "ESM-051",
-   "categoria": "Floral y naturaleza",
-   "palabras": [
-    "rama",
-    "hojas",
-    "floral",
-    "elegante"
-   ],
-   "descripcion": "Motivo de rama y hojas. Uso sugerido: puerta, mampara.",
-   "anchoCm": null,
-   "altoCm": null,
-   "escalaReal": false,
-   "campo": false,
-   "tipo": "",
-   "origen": 1,
-   "ancho": 392,
    "alto": 640
   },
   {
@@ -404,6 +347,25 @@
    "alto": 640
   },
   {
+   "id": "ESM-066",
+   "categoria": "Patrones",
+   "palabras": [
+    "cebra",
+    "rayas",
+    "animal print",
+    "patrón"
+   ],
+   "descripcion": "Motivo de cebra y rayas. Uso sugerido: mampara.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "",
+   "origen": 1,
+   "ancho": 401,
+   "alto": 640
+  },
+  {
    "id": "ESM-067",
    "categoria": "Geométrico y abstracto",
    "palabras": [
@@ -440,6 +402,24 @@
    "alto": 640
   },
   {
+   "id": "ESM-071",
+   "categoria": "Patrones",
+   "palabras": [
+    "ondas finas",
+    "líneas",
+    "patrón"
+   ],
+   "descripcion": "Motivo de ondas finas y líneas. Uso sugerido: mampara, baño.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "",
+   "origen": 1,
+   "ancho": 376,
+   "alto": 640
+  },
+  {
    "id": "ESM-078",
    "categoria": "Esquineros y guardas",
    "palabras": [
@@ -452,7 +432,7 @@
    "altoCm": null,
    "escalaReal": false,
    "campo": false,
-   "tipo": "guarda",
+   "tipo": "esquinero",
    "origen": 1,
    "ancho": 253,
    "alto": 640
@@ -545,6 +525,25 @@
    "tipo": "",
    "origen": 1,
    "ancho": 494,
+   "alto": 640
+  },
+  {
+   "id": "ESM-097",
+   "categoria": "Patrones",
+   "palabras": [
+    "hojas",
+    "patrón",
+    "repetición",
+    "naturaleza"
+   ],
+   "descripcion": "Motivo de hojas y patrón. Uso sugerido: mampara, ventana.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "",
+   "origen": 1,
+   "ancho": 569,
    "alto": 640
   },
   {
@@ -673,6 +672,24 @@
    "tipo": "",
    "origen": 1,
    "ancho": 257,
+   "alto": 640
+  },
+  {
+   "id": "ESM-118",
+   "categoria": "Patrones",
+   "palabras": [
+    "puntos",
+    "lunares",
+    "patrón simple"
+   ],
+   "descripcion": "Motivo de puntos y lunares. Uso sugerido: ventana, baño.",
+   "anchoCm": null,
+   "altoCm": null,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "mosaico",
+   "origen": 1,
+   "ancho": 211,
    "alto": 640
   },
   {
@@ -912,6 +929,51 @@
    "origen": 1,
    "ancho": 640,
    "alto": 548
+  },
+  {
+   "id": "ESM-443",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "rosas",
+    "flores",
+    "marco",
+    "esquinas",
+    "puerta",
+    "clásico",
+    "romántico",
+    "vertical"
+   ],
+   "descripcion": "Marco con una rosa en cada esquina. Uso sugerido: puerta de vidrio, mampara, ventana.",
+   "anchoCm": 37.7,
+   "altoCm": 75.1,
+   "escalaReal": false,
+   "campo": false,
+   "tipo": "guarda",
+   "origen": 1,
+   "ancho": 321,
+   "alto": 640
+  },
+  {
+   "id": "ESM-448",
+   "categoria": "Floral y naturaleza",
+   "palabras": [
+    "tulipán",
+    "flores",
+    "tallos",
+    "enredadera",
+    "campo esmerilado",
+    "puerta",
+    "vertical"
+   ],
+   "descripcion": "Panel esmerilado con tulipanes y enredadera calado. Uso sugerido: puerta de vidrio, mampara.",
+   "anchoCm": 24.4,
+   "altoCm": 69.8,
+   "escalaReal": true,
+   "campo": true,
+   "tipo": "",
+   "origen": 1,
+   "ancho": 224,
+   "alto": 640
   }
  ]
 }
