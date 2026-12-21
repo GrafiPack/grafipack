@@ -59,17 +59,6 @@ export class LienzoSimulacion {
     this.dibujar();
   }
 
-  aplicarTamanoReal(altoVidrioCm) {
-    this.ubicacion.escalaParaTamanoReal({
-      altoDisenoCm: this.diseno.altoCm,
-      altoVidrioCm,
-      altoVidrioPx: this.fondo.alto,
-      altoDisenoPx: this.dibujoImagen.naturalHeight,
-      escalaBase: this.escalaBase
-    });
-    this.dibujar();
-  }
-
   #capa() {
     const capa = document.createElement('canvas');
     capa.width = this.fondo.ancho;

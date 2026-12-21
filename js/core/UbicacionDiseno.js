@@ -38,12 +38,4 @@ export class UbicacionDiseno {
     this.dx = 0;
     this.dy = 0;
   }
-
-  /** Escala (relativa a la base) con la que el diseño mide su alto real dentro de un vidrio de altoVidrioCm. */
-  escalaParaTamanoReal({ altoDisenoCm, altoVidrioCm, altoVidrioPx, altoDisenoPx, escalaBase }) {
-    if (!altoDisenoCm || !altoVidrioCm) return this.escala;
-    const pixeles = (altoDisenoCm / altoVidrioCm) * altoVidrioPx;
-    this.escala = Math.max(0.05, Math.min(3, pixeles / (altoDisenoPx * escalaBase)));
-    return this.escala;
-  }
 }

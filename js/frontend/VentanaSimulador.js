@@ -86,11 +86,6 @@ export class VentanaSimulador {
     this.altoVidrio.id = 'sim-alto-vidrio';
     const etiquetaAlto = crear('label', 'campo-chico', 'Alto del vidrio (cm)');
     etiquetaAlto.htmlFor = 'sim-alto-vidrio';
-    this.botonReal = this.#boton('Medida real', () => {
-      this.lienzo.aplicarTamanoReal(Number(this.altoVidrio.value));
-      this.tamano.value = Math.round(this.lienzo.ubicacion.escala * 100);
-    });
-    this.botonReal.title = 'Pone el diseño con su medida verdadera según el alto del vidrio';
 
     // Esquinas donde se ve el esquinero: cuatro casillas en cuadrícula de 2 × 2 (se puede elegir de 1 a 4).
     this.casillasEsquinas = [0, 1, 2, 3].map((n) => {
@@ -152,7 +147,7 @@ export class VentanaSimulador {
     const ajustes = crear('div', 'simulador-ajustes');
     ajustes.append(
       this.#grupo(etiquetaTamano, this.tamano),
-      this.#grupo(etiquetaAlto, this.altoVidrio, this.botonReal),
+      this.#grupo(etiquetaAlto, this.altoVidrio),
       this.grupoEsquinas,
       this.grupoGuarda,
       this.grupoRepetir,
@@ -236,7 +231,6 @@ export class VentanaSimulador {
     this.titulo.textContent = `Diseño ${diseno.id}`;
     this.detalle.textContent = [diseno.categoria, diseno.medidaTexto].filter(Boolean).join(' · ');
     this.lienzo.lienzo.setAttribute('aria-label', `Simulación del diseño ${diseno.id} sobre un vidrio`);
-    this.botonReal.hidden = !diseno.escalaReal;
     this.grupoEsquinas.hidden = !diseno.esquinero;
     this.grupoGuarda.hidden = !diseno.guarda;
     this.grupoRepetir.hidden = !diseno.mosaico;
