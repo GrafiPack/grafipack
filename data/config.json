@@ -87,6 +87,7 @@
       ] }
     ]
   },
+  "esmeriladoLiso": { "anchos": [60, 120] },
   "trabajos": {
     "tipos": [
       { "texto": "Letras corpóreas", "categorias": ["corporeas"] },
