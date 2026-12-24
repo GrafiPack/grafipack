@@ -51,7 +51,8 @@ export class LienzoSimulacion {
 
   /** Alto, en píxeles de la foto, que ocupa el diseño con la ubicación actual. */
   get escalaBase() {
-    return UbicacionDiseno.escalaBase(this.dibujoImagen.naturalWidth, this.dibujoImagen.naturalHeight, this.fondo.ancho, this.fondo.alto);
+    const d = this.#dibujoGirado();
+    return UbicacionDiseno.escalaBase(d.naturalWidth, d.naturalHeight, this.fondo.ancho, this.fondo.alto);
   }
 
   alternarInversion() {
@@ -90,7 +91,7 @@ export class LienzoSimulacion {
 
   #pintar() {
     const { x, y, ancho, alto } = this.fondo;
-    const dibujo = this.dibujoImagen;
+    const dibujo = this.#dibujoGirado();
     this.lienzo.width = this.foto.naturalWidth;
     this.lienzo.height = this.foto.naturalHeight;
     this.contexto.drawImage(this.foto, 0, 0);
@@ -121,6 +122,26 @@ export class LienzoSimulacion {
     vc.drawImage(mascara, 0, 0);
     this.contexto.drawImage(vidrio, x, y);
     this.oyentes.forEach((f) => f());
+  }
+
+  /** El dibujo con los giros de 90° pedidos; si no hay giro, el original. */
+  #dibujoGirado() {
+    const giro = this.ubicacion.giro || 0;
+    const origen = this.dibujoImagen;
+    if (!giro) return origen;
+    if (this.girado?.origen === origen && this.girado.giro === giro) return this.girado.lienzo;
+    const impar = giro % 2 === 1;
+    const c = document.createElement('canvas');
+    c.width = impar ? origen.naturalHeight : origen.naturalWidth;
+    c.height = impar ? origen.naturalWidth : origen.naturalHeight;
+    const g = c.getContext('2d');
+    g.translate(c.width / 2, c.height / 2);
+    g.rotate((giro * Math.PI) / 2);
+    g.drawImage(origen, -origen.naturalWidth / 2, -origen.naturalHeight / 2);
+    c.naturalWidth = c.width;
+    c.naturalHeight = c.height;
+    this.girado = { origen, giro, lienzo: c };
+    return c;
   }
 
   /** Invertido en un diseño normal: solo el dibujo queda esmerilado y el resto del vidrio, transparente. */
